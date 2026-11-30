@@ -65,9 +65,13 @@ export default function PluggyConectarConta({ conta, userId, itemIdParaAtualizar
     onConectado();
   };
 
+  // Conexão feita fora do escritório (ex.: Meu Pluggy + "Connect Account" no Dashboard da Pluggy):
+  // basta colar o itemId, que não é segredo.
+  const [itemIdManual, setItemIdManual] = useState("");
+
   const aoConectar = async (dados: any) => {
     setConnectToken(null);
-    const novoItemId = dados?.item?.id;
+    const novoItemId = String(dados?.item?.id || "").trim();
     if (!novoItemId) return;
     setCarregando(true);
     try {
@@ -115,6 +119,32 @@ export default function PluggyConectarConta({ conta, userId, itemIdParaAtualizar
           {carregando ? <Icons.BsHourglassSplit /> : <Icons.BsLink45Deg />}
           {carregando ? "Aguarde..." : (textoBotao || "Conectar conta pelo Open Finance")}
         </button>
+      )}
+
+      {!itemIdParaAtualizar && !(contasPluggy.length > 0 && itemId) && (
+        <div style={{ display: "flex", flexDirection: "column", gap: "6px", marginTop: "4px" }}>
+          <span style={{ fontSize: "1.1rem", color: "#64748b" }}>
+            Já conectou pelo Meu Pluggy? Cole o Item ID que aparece no Dashboard da Pluggy (Applications → Demo → Connected Items):
+          </span>
+          <div style={{ display: "flex", gap: "8px" }}>
+            <input
+              type="text"
+              value={itemIdManual}
+              onChange={(e) => setItemIdManual(e.target.value)}
+              placeholder="Item ID"
+              style={{ flex: 1, padding: "8px", borderRadius: "6px", border: "1px solid #cbd5e1", fontSize: "1.2rem" }}
+            />
+            <button
+              type="button"
+              className="primary-btn"
+              disabled={carregando || !conta || !itemIdManual.trim()}
+              onClick={() => aoConectar({ item: { id: itemIdManual } })}
+              style={{ padding: "8px 12px", fontSize: "1.2rem", opacity: (carregando || !conta || !itemIdManual.trim()) ? 0.6 : 1 }}
+            >
+              Usar este Item
+            </button>
+          </div>
+        </div>
       )}
 
       {connectToken && (
