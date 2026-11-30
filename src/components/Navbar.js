@@ -30,6 +30,22 @@ function NavBar() {
               <span className="text">Início</span>
             </NavLink>
           </li>
+          <li className={activeMenu ? "list active" : "list"}>
+            <NavLink to="/tarefas">
+              <span className="icon">
+                <Icons.BsListCheck />
+              </span>
+              <span className="text">Tarefas</span>
+            </NavLink>
+          </li>
+          <li className={activeMenu ? "list active" : "list"}>
+            <NavLink to="/checklist">
+              <span className="icon">
+                <Icons.BsCheck2Square />
+              </span>
+              <span className="text">Checklist</span>
+            </NavLink>
+          </li>
  {/*           <li className={activeMenu ? "list active" : "list"}>
             <NavLink to="/afericao">
               <span className="icon">
@@ -81,7 +97,7 @@ function NavBar() {
             </NavLink>
           </li>
 
-          <li className={activeMenu ? "list active" : "list"}>
+{/*       <li className={activeMenu ? "list active" : "list"}>
             <NavLink to="/checklist-abertura">
               <span className="icon">
                 <Icons.BsArrowBarRight />
@@ -99,7 +115,7 @@ function NavBar() {
               </span>
               <span className="text">Checklist Fechamento</span>
             </NavLink>
-          </li>
+          </li> */}
 {/*           <li className={activeMenu ? "list active" : "list"}>
             <NavLink to="/checklist-conferencia">
               <span className="icon">

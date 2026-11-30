@@ -133,3 +133,105 @@
   -webkit-user-select: none;
   touch-action: manipulation;
 }
+
+/* ==========================================================================
+   Páginas Tarefas e Checklist (trazido do altoxv)
+   Escopo com :has() para não alterar o layout das outras páginas que usam .home
+   ========================================================================== */
+.home:has(> .container > .home-calendar-card) {
+  padding: 30px 16px 40px 90px;
+  box-sizing: border-box;
+}
+
+.home > .container:has(> .home-calendar-card) {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  padding: 0;
+}
+
+.home-calendar-card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 1.5rem 1.6rem;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.07);
+  border: 1px solid #e2e8f0;
+  width: 100%;
+  margin-top: 0.5rem;
+  box-sizing: border-box;
+}
+
+.home-calendar-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.75rem;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.home-calendar-title-group h2 {
+  color: var(--secondary-color, #5a432c);
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.home-calendar-title-group p {
+  color: #64748b;
+  margin-top: 0.4rem;
+  font-size: 1.15rem;
+}
+
+.btn-cal-nav {
+  padding: 0.75rem 1.4rem;
+  background-color: #ffffff;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.2s ease;
+}
+
+.btn-cal-nav:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+  color: #1e293b;
+}
+
+.btn-concluir {
+  background-color: #16a34a;
+  color: #ffffff;
+  border: none;
+  padding: 0.85rem 1.75rem;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(22, 163, 74, 0.3);
+}
+
+.btn-concluir:hover {
+  background-color: #15803d;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(22, 163, 74, 0.4);
+}
+
+@media (max-width: 992px) {
+  .home:has(> .container > .home-calendar-card) {
+    padding: 30px 15px 40px 85px;
+  }
+}

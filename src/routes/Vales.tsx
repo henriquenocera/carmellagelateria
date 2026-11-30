@@ -91,10 +91,12 @@ function Vales() {
 
   useEffect(() => {
     async function fetchProdutos() {
-      const { data, error } = await supabase.from('produtos_vale').select('*');
+      setIsLoading(true);
+      const { data, error } = await supabase.from('produtos_vale').select('id, nome, valor').order('nome');
       if (!error && data) {
         setProdutosList(data);
       }
+      setIsLoading(false);
     }
     fetchProdutos();
   }, []);
@@ -111,10 +113,12 @@ function Vales() {
     return false;
   };
 
-  // Primeiro, adiciona todos os itens seguindo a ordem do Options.ts
+  // Primeiro, adiciona os itens do banco seguindo a ordem do Options.ts
+  // (itens do Options.ts que não existem mais em produtos_vale são ignorados)
   Options.forEach((opt: any) => {
     const dbItem = produtosList.find(p => p.nome === opt.value);
-    let valorFinal = dbItem ? dbItem.valor : 0;
+    if (!dbItem) return;
+    let valorFinal = dbItem.valor;
 
     if (isComboDiscountApplicable(opt.value, currentDay)) {
       valorFinal -= 2;
