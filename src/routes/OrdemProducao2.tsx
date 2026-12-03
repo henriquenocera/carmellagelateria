@@ -8,6 +8,7 @@ import autoTable from "jspdf-autotable";
 import { useAuth } from "../AuthProvider";
 import supabase from "../services/supabase-client";
 import "../css/Frequencia.css";
+import TemplateOrdemProducaoModal from "../components/TemplateOrdemProducaoModal.tsx";
 
 type Product = {
   id: string;
@@ -73,6 +74,7 @@ function OrdemProducao2() {
   const [draftLines, setDraftLines] = useState<DraftLine[]>([]);
   const [weekPlan, setWeekPlan] = useState<Record<number, string[]>>({ 1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7: [] });
   const [showWeekPlanModal, setShowWeekPlanModal] = useState(false);
+  const [showTemplateModal, setShowTemplateModal] = useState(false);
   const [showWeekendDays, setShowWeekendDays] = useState(false);
   const [showFlavorPickerForDay, setShowFlavorPickerForDay] = useState<number | null>(null);
   const [dayFlavorSearch, setDayFlavorSearch] = useState("");
@@ -348,6 +350,30 @@ function OrdemProducao2() {
     });
     setSelectedProductId("");
     setQuantityInput("1");
+  };
+
+  const applyTemplateItems = (items: Array<{ produto_id: string; quantidade: number }>) => {
+    setDraftLines(lines => {
+      let next = [...lines];
+      items.forEach(({ produto_id, quantidade }) => {
+        const existing = next.find(line => line.produto_id === produto_id);
+        if (existing) {
+          next = next.map(line => line.key === existing.key
+            ? {
+                ...line,
+                quantidade: String(Number(line.quantidade) + quantidade),
+                unitIds: line.unitIds ? [...line.unitIds, ...Array(quantidade).fill(undefined)] : undefined,
+                unitDays: line.unitDays ? [...line.unitDays, ...Array(quantidade).fill(null)] : undefined,
+                unitOrders: line.unitOrders ? [...line.unitOrders, ...Array(quantidade).fill(null)] : undefined
+              }
+            : line);
+        } else {
+          next.push({ key: crypto.randomUUID(), produto_id, quantidade: String(quantidade) });
+        }
+      });
+      return next;
+    });
+    setShowTemplateModal(false);
   };
 
   const removeDraftLine = (key: string) => {
@@ -1207,6 +1233,9 @@ function OrdemProducao2() {
                   </select>
                 </div>
               </div>
+              <div style={{ marginTop: -10, marginBottom: 22 }}>
+                <button className="op2-calculate-button" type="button" onClick={() => setShowTemplateModal(true)} style={{ height: 42, padding: "0 14px", fontSize: ".95rem" }}><Icons.BsTable /> Criar pelo template</button>
+              </div>
 
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "12px", marginBottom: "10px" }}>
                 <h3 style={{ margin: 0, color: "#334155", fontSize: "1.25rem" }}>Sabores e quantidades</h3>
@@ -1332,6 +1361,13 @@ function OrdemProducao2() {
           </section>
         </div>
       )}
+
+      <TemplateOrdemProducaoModal
+        open={showTemplateModal}
+        products={products}
+        onClose={() => setShowTemplateModal(false)}
+        onApply={applyTemplateItems}
+      />
 
       {showWeekPlanModal && (
         <div className="op2-modal-backdrop" style={{ zIndex: 1200 }} onMouseDown={event => { if (event.target === event.currentTarget) setShowWeekPlanModal(false); }}>
