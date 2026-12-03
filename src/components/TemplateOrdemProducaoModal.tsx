@@ -136,8 +136,6 @@ async function fetchFactoryGelato() {
       .is("destino", null)
       .eq("categoria_producao", "Gelato")
       .not("data_producao", "is", null)
-      .not("peso_bruto", "is", null)
-      .not("tara", "is", null)
       .or("status_revisao.is.null,status_revisao.neq.pending_delete")
       .order("data_producao", { ascending: true })
       .range(from, from + batchSize - 1);

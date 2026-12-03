@@ -69,6 +69,8 @@ function TransferenciasEstoque() {
   const [draggedCubaId, setDraggedCubaId] = useState<string | null>(null);
   const [hoveredCubaId, setHoveredCubaId] = useState<string | null>(null);
   const [showTransferTemplate, setShowTransferTemplate] = useState(false);
+  const [weightDrafts, setWeightDrafts] = useState<Record<string, { peso_bruto?: string; tara?: string }>>({});
+  const [savingWeightId, setSavingWeightId] = useState<string | null>(null);
   const pickerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => { void fetchTransfers(); }, []);
@@ -202,8 +204,8 @@ function TransferenciasEstoque() {
           .is("data_entrada", null)
           .is("destino", null)
           .not("data_producao", "is", null)
-          .not("peso_bruto", "is", null)
-          .not("tara", "is", null)
+          // Gelato sem peso/tara também entra (peso preenchido manualmente na transferência)
+          .or("categoria_producao.eq.Gelato,and(peso_bruto.not.is.null,tara.not.is.null)")
           .or("status_revisao.is.null,status_revisao.neq.pending_delete")
           .order("data_producao", { ascending: false })
           .range(from, from + batchSize - 1);
@@ -279,6 +281,36 @@ function TransferenciasEstoque() {
     setDestinationByCuba(next);
     setShowTransferTemplate(false);
     if (missing.length) alert(`Estas cubas não estão mais disponíveis na fábrica e ficaram de fora:\n${missing.join("\n")}`);
+  }
+
+  async function saveCubeWeight(cube: any, field: "peso_bruto" | "tara") {
+    const cubeId = String(cube.id);
+    const raw = String(weightDrafts[cubeId]?.[field] ?? "").trim().replace(",", ".");
+    if (!raw) return;
+    const weight = Number(raw);
+    if (!Number.isFinite(weight) || weight < 0) {
+      alert("Informe um peso válido (em kg).");
+      return;
+    }
+    const pesoBruto = field === "peso_bruto" ? weight : cube.peso_bruto;
+    const tara = field === "tara" ? weight : cube.tara;
+    const pesoLiquido = pesoBruto != null && tara != null ? Number((Number(pesoBruto) - Number(tara)).toFixed(3)) : null;
+    setSavingWeightId(cubeId);
+    try {
+      const { error } = await supabase.from("producao_realizada").update({ [field]: weight, peso_liquido: pesoLiquido }).eq("id", cube.id);
+      if (error) throw error;
+      setAvailableCubas(current => current.map(item => String(item.id) === cubeId ? { ...item, [field]: weight, peso_liquido: pesoLiquido } : item));
+      setWeightDrafts(current => {
+        const next = { ...current, [cubeId]: { ...current[cubeId] } };
+        delete next[cubeId][field];
+        return next;
+      });
+    } catch (error: any) {
+      console.error(`Erro ao salvar ${field} da cuba:`, error);
+      alert(`Não foi possível salvar o peso: ${error.message || "erro inesperado"}`);
+    } finally {
+      setSavingWeightId(null);
+    }
   }
 
   function removeCubeFromAssignment(cubeId: string) {
@@ -604,8 +636,34 @@ function TransferenciasEstoque() {
   const formatDateTime = (date?: string | null) => date ? new Date(date).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }) : "—";
   const formatWeight = (weight?: number | null) => weight == null ? "—" : Number(weight).toLocaleString("pt-BR", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
 
+  const renderCubeWeight = (cube: any) => {
+    if (cube.peso_bruto != null && cube.tara != null) return <span style={{ display: "block", color: "#526982", fontSize: "14px" }}>Peso líquido: {formatWeight(cube.peso_liquido)} kg</span>;
+    const cubeId = String(cube.id);
+    const weightInput = (field: "peso_bruto" | "tara", label: string) => <label style={{ display: "grid", gap: 2, color: "#9a3412", fontSize: "12px", fontWeight: 700 }}>
+      {label}
+      <input
+        type="text"
+        inputMode="decimal"
+        placeholder={cube[field] != null ? String(cube[field]) : "kg"}
+        value={weightDrafts[cubeId]?.[field] ?? (cube[field] != null ? String(cube[field]) : "")}
+        disabled={savingWeightId === cubeId}
+        draggable={false}
+        onDragStart={event => { event.preventDefault(); event.stopPropagation(); }}
+        onMouseDown={event => event.stopPropagation()}
+        onChange={event => { const value = event.target.value; setWeightDrafts(current => ({ ...current, [cubeId]: { ...current[cubeId], [field]: value } })); }}
+        onBlur={() => { if (weightDrafts[cubeId]?.[field] !== undefined) void saveCubeWeight(cube, field); }}
+        onKeyDown={event => { if (event.key === "Enter") { event.preventDefault(); (event.target as HTMLInputElement).blur(); } }}
+        style={{ boxSizing: "border-box", width: "100%", height: 32, padding: "4px 8px", border: "1px solid #fdba74", borderRadius: 5, background: "#fff", fontSize: "14px", textAlign: "center" }}
+      />
+    </label>;
+    return <div style={{ marginTop: 4, padding: "7px 8px", border: "1px dashed #fdba74", borderRadius: 6, background: "#fff7ed" }}>
+      <span style={{ display: "block", marginBottom: 5, color: "#9a3412", fontSize: "12px", fontWeight: 700 }}>Sem peso cadastrado — preencha:</span>
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 6 }}>{weightInput("peso_bruto", "Peso bruto")}{weightInput("tara", "Tara")}</div>
+    </div>;
+  };
+
   const renderAvailableCuba = (cuba: any) => <div key={cuba.id} draggable onDragStart={event => { event.dataTransfer.setData("text/plain", String(cuba.id)); event.dataTransfer.effectAllowed = "move"; }} style={{ display: "grid", gap: 4, marginTop: 8, padding: "10px 12px", border: "1px solid #cbd5e1", borderRadius: 7, background: "#fff", color: "#334155", cursor: "grab" }}>
-    <strong>{cuba.cadastro_produtos?.nome || "Sabor"}</strong><span style={{ display: "flex", justifyContent: "space-between", gap: 8, color: "#64748b", fontSize: "14px" }}><span>{cuba.codigo || "Sem código"}</span><span>{formatDate(cuba.data_producao)}</span></span><span style={{ color: "#526982", fontSize: "14px" }}>Peso líquido: {formatWeight(cuba.peso_liquido)} kg</span>
+    <strong>{cuba.cadastro_produtos?.nome || "Sabor"}</strong><span style={{ display: "flex", justifyContent: "space-between", gap: 8, color: "#64748b", fontSize: "14px" }}><span>{cuba.codigo || "Sem código"}</span><span>{formatDate(cuba.data_producao)}</span></span>{renderCubeWeight(cuba)}
   </div>;
 
   const renderNewTransferStoreColumn = (store: "Loja Ahu" | "Loja Alto XV") => {
@@ -628,7 +686,7 @@ function TransferenciasEstoque() {
           {!filteredUnassignedCubas.length && <p style={{ color: "#94a3b8", textAlign: "center", fontSize: "14px" }}>{unassignedCubas.length ? "Nenhuma cuba encontrada." : "Não há cubas disponíveis."}</p>}
         </div>}
       </div>
-      {assigned.length ? assigned.map(cube => <div key={cube.id} draggable onDragStart={event => { event.dataTransfer.setData("text/plain", String(cube.id)); event.dataTransfer.effectAllowed = "move"; }} style={{ marginTop: 8, padding: "10px 12px", border: "1px solid #cbd5e1", borderRadius: 7, background: "#fff", cursor: "grab" }}><strong>{cube.cadastro_produtos?.nome || "Sabor"}</strong><span style={{ display: "block", marginTop: 3, color: "#64748b", fontSize: "14px" }}>{cube.codigo || "Sem código"} · {formatDate(cube.data_producao)}</span><span style={{ display: "block", color: "#526982", fontSize: "14px" }}>Peso líquido: {formatWeight(cube.peso_liquido)} kg</span></div>) : <p onDragOver={event => event.preventDefault()} style={{ padding: "22px 8px", color: "#94a3b8", textAlign: "center" }}>Arraste cubas para cá</p>}
+      {assigned.length ? assigned.map(cube => <div key={cube.id} draggable onDragStart={event => { event.dataTransfer.setData("text/plain", String(cube.id)); event.dataTransfer.effectAllowed = "move"; }} style={{ marginTop: 8, padding: "10px 12px", border: "1px solid #cbd5e1", borderRadius: 7, background: "#fff", cursor: "grab" }}><strong>{cube.cadastro_produtos?.nome || "Sabor"}</strong><span style={{ display: "block", marginTop: 3, color: "#64748b", fontSize: "14px" }}>{cube.codigo || "Sem código"} · {formatDate(cube.data_producao)}</span>{renderCubeWeight(cube)}</div>) : <p onDragOver={event => event.preventDefault()} style={{ padding: "22px 8px", color: "#94a3b8", textAlign: "center" }}>Arraste cubas para cá</p>}
       <div style={{ marginTop: 18, paddingTop: 13, borderTop: "2px solid #cbd5e1" }}>
         <h4 style={{ margin: "0 0 10px", color: "#526982", fontSize: "16px" }}>Estoque atual da loja</h4>
         <h5 style={{ margin: "0 0 5px", color: "#64748b", fontSize: "14px" }}>No estoque ({currentFreezer.length})</h5>{currentFreezer.map(card => <div key={card.id} style={{ marginBottom: 6, padding: "9px 10px", border: "1px solid #e2e8f0", borderRadius: 6, background: "#fff" }}><strong>{card.title}</strong><small style={{ display: "block", color: "#748298", fontSize: "14px" }}>Produção: {formatDate(card.production_date)}</small></div>)}
