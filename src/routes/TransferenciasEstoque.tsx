@@ -6,6 +6,8 @@ import autoTable from "jspdf-autotable";
 import supabase from "../services/supabase-client";
 import { useAuth } from "../AuthProvider";
 import "../css/Frequencia.css";
+import TemplateOrdemProducaoModal from "../components/TemplateOrdemProducaoModal.tsx";
+import type { TemplateTransferItem } from "../components/TemplateOrdemProducaoModal.tsx";
 
 const PAGE_SIZE = 100;
 const STORE_CNPJ: Record<string, string> = {
@@ -66,6 +68,7 @@ function TransferenciasEstoque() {
   const [pickerActiveIndex, setPickerActiveIndex] = useState(0);
   const [draggedCubaId, setDraggedCubaId] = useState<string | null>(null);
   const [hoveredCubaId, setHoveredCubaId] = useState<string | null>(null);
+  const [showTransferTemplate, setShowTransferTemplate] = useState(false);
   const pickerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => { void fetchTransfers(); }, []);
@@ -222,6 +225,7 @@ function TransferenciasEstoque() {
       setStoreCards({ ahu: ahuCards, altoxv: altoXvCards });
       setStoreCounts({ ahu: ahuCards.length, altoxv: altoXvCards.length });
       setDestinationByCuba({});
+      setShowTransferTemplate(false);
       setShowCategorySelection(false);
       setShowNewTransfer(true);
     } catch (error: any) {
@@ -259,6 +263,22 @@ function TransferenciasEstoque() {
     setPickerSearch("");
     setPickerActiveIndex(0);
     pickerRef.current?.querySelector("input")?.focus();
+  }
+
+  function applyTransferTemplate(items: TemplateTransferItem[]) {
+    const next: Record<string, "Loja Ahu" | "Loja Alto XV"> = { ...destinationByCuba };
+    const availableIds = new Set(availableCubas.map(cuba => String(cuba.id)));
+    const missing: string[] = [];
+    items.forEach(item => {
+      if (!availableIds.has(String(item.cubaId))) {
+        missing.push(`${item.flavor} (cuba ${item.cubaId})`);
+        return;
+      }
+      next[String(item.cubaId)] = item.store === "ahu" ? "Loja Ahu" : "Loja Alto XV";
+    });
+    setDestinationByCuba(next);
+    setShowTransferTemplate(false);
+    if (missing.length) alert(`Estas cubas não estão mais disponíveis na fábrica e ficaram de fora:\n${missing.join("\n")}`);
   }
 
   function removeCubeFromAssignment(cubeId: string) {
@@ -786,7 +806,8 @@ function TransferenciasEstoque() {
     {showNewTransfer && <div role="presentation" onMouseDown={event => { if (event.target === event.currentTarget && !transferSaving) { setShowNewTransfer(false); setPickerStore(null); } }} style={{ position: "fixed", inset: 0, zIndex: 1200, display: "flex", alignItems: "center", justifyContent: "center", padding: 12, background: "rgba(15,23,42,.52)" }}>
       <section role="dialog" aria-modal="true" aria-labelledby="new-transfer-title" style={{ boxSizing: "border-box", width: "min(1600px, calc(100vw - 24px))", maxHeight: "96vh", overflowY: "auto", padding: 24, border: "1px solid #e2e8f0", borderRadius: 14, background: "#fff", boxShadow: "0 24px 70px rgba(15,23,42,.25)", fontSize: "16px" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 16, marginBottom: 8 }}>
-          <div><h2 id="new-transfer-title" style={{ margin: "0 0 6px", color: "#334155", fontSize: "24px" }}>Transferir cubas para Lojas</h2><p style={{ margin: 0, color: "#64748b" }}>Arraste cada cuba de <strong>Cubas Disponíveis</strong> para a Loja Ahú ou Loja Alto XV. As alterações só serão gravadas ao salvar.</p></div>
+          <div><h2 id="new-transfer-title" style={{ margin: "0 0 6px", color: "#334155", fontSize: "24px" }}>Transferir cubas para Lojas</h2><p style={{ margin: 0, color: "#64748b" }}>Arraste cada cuba de <strong>Cubas Disponíveis</strong> para a Loja Ahú ou Loja Alto XV. As alterações só serão gravadas ao salvar.</p>
+            <button type="button" onClick={() => setShowTransferTemplate(true)} disabled={transferLoading || transferSaving} style={{ display: "inline-flex", alignItems: "center", gap: 7, marginTop: 12, padding: "9px 14px", border: "1px solid #d6c4af", borderRadius: 8, background: "#fbf7f2", color: "#80501f", fontWeight: 700, fontSize: "15px", cursor: "pointer" }}><Icons.BsTable /> Transferir pelo template</button></div>
           <button type="button" aria-label="Fechar nova transferência" onClick={() => { if (!transferSaving) { setShowNewTransfer(false); setPickerStore(null); } }} style={{ border: 0, background: "transparent", color: "#64748b", fontSize: "26px", cursor: transferSaving ? "wait" : "pointer" }}><Icons.BsX /></button>
         </div>
         {transferLoading ? <div style={{ display: "flex", justifyContent: "center", padding: 40 }}><Icons.BsArrowClockwise className="spin" style={{ fontSize: "2rem", color: "var(--primary-color)" }} /></div> : <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(280px, 1fr))", gap: 12, minWidth: 940, overflowX: "auto", padding: "12px 2px 8px" }}>
@@ -806,6 +827,12 @@ function TransferenciasEstoque() {
         </div>
       </section>
     </div>}
+    {showNewTransfer && <TemplateOrdemProducaoModal
+      open={showTransferTemplate}
+      mode="transferencia"
+      onClose={() => setShowTransferTemplate(false)}
+      onApplyTransfer={applyTransferTemplate}
+    />}
     {showTransferConfirmation && <div role="presentation" onMouseDown={event => { if (event.target === event.currentTarget && !transferSaving) setShowTransferConfirmation(false); }} style={{ position: "fixed", inset: 0, zIndex: 1300, display: "flex", alignItems: "center", justifyContent: "center", padding: 18, background: "rgba(15,23,42,.52)" }}>
       <section role="alertdialog" aria-modal="true" aria-labelledby="transfer-cubes-confirm-title" style={{ boxSizing: "border-box", width: "min(650px, 100%)", maxHeight: "85vh", overflowY: "auto", padding: 24, border: "1px solid #e2e8f0", borderRadius: 12, background: "#fff", boxShadow: "0 20px 60px rgba(15,23,42,.25)", fontSize: "16px" }}>
         <h2 id="transfer-cubes-confirm-title" style={{ margin: "0 0 7px", color: "#334155", fontSize: "24px" }}>Confirmar registro de transferência</h2>
