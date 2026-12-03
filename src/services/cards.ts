@@ -16,6 +16,8 @@ type CardRow = {
   updated_at: string;
   position: number;
   history: HistoryItem[];
+  // Só leitura: gravado pela função concluir_transferencia_cubas
+  transferencia_cubas_id?: number | null;
 };
 
 const toCard = (row: CardRow): CardItem => ({
@@ -31,6 +33,7 @@ const toCard = (row: CardRow): CardItem => ({
   updatedAt: row.updated_at,
   position: row.position,
   history: row.history || [],
+  transferenciaCubasId: row.transferencia_cubas_id ?? null,
 });
 
 const toRow = (card: CardItem): CardRow => ({
@@ -51,7 +54,7 @@ const toRow = (card: CardItem): CardRow => ({
 export async function fetchCards() {
   const { data, error } = await supabase
     .from(TABLE_NAME)
-    .select('id, title, status, production_date, entry_date, exit_date, created_by, created_at, last_edited_by, updated_at, position, history')
+    .select('id, title, status, production_date, entry_date, exit_date, created_by, created_at, last_edited_by, updated_at, position, history, transferencia_cubas_id')
     .order('position', { ascending: true });
 
   if (error) throw error;

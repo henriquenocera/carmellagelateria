@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AlertCircle } from 'lucide-react';
+import { AlertCircle, Bot, UserRound } from 'lucide-react';
 import type { CardItem } from '../types';
 import './Card.css';
 
@@ -26,6 +26,10 @@ const formatDate = (date: string) => {
   if (Number.isNaN(parsed.getTime())) return date;
   return new Intl.DateTimeFormat('pt-BR').format(parsed);
 };
+
+// Cuba criada automaticamente pelo sistema: a função concluir_transferencia_cubas
+// (transferência de estoque da fábrica) grava transferencia_cubas_id no card.
+export const isSystemCreated = (card: CardItem) => card.transferenciaCubasId != null;
 
 export function Card({ card, onClick, movedCardId, moveDirection, isConflict }: CardProps) {
   const [showTooltip, setShowTooltip] = useState(false);
@@ -180,6 +184,18 @@ export function Card({ card, onClick, movedCardId, moveDirection, isConflict }: 
               <span className="card-meta-value">{getDiffDays(card.entryDate, card.exitDate || '') ?? '-'} dias</span>
             </div>
           </>
+        )}
+
+        {isSystemCreated(card) ? (
+          <div className="card-origin is-system" title="Cuba criada automaticamente pela transferência da fábrica">
+            <Bot size={11} />
+            Criado pelo sistema
+          </div>
+        ) : (
+          <div className="card-origin is-manual" title="Cuba criada manualmente">
+            <UserRound size={11} />
+            Criado manualmente
+          </div>
         )}
       </div>
     </div>

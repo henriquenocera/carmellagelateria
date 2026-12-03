@@ -21,6 +21,8 @@ export interface CardItem {
   history: HistoryItem[];
   count?: number;
   groupedIds?: string[];
+  // Preenchido quando a cuba foi criada pelo sistema ao concluir uma transferência da fábrica
+  transferenciaCubasId?: number | null;
 }
 
 export interface ColumnData {
