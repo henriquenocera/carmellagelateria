@@ -10,9 +10,9 @@ import { useAuth } from "../AuthProvider";
 /*
  * Gerador de Escala
  * Monta a escala (dias trabalhados e folgas) de um mês para todos os funcionários
- * que têm controle de frequência. Enquanto não é aprovada, a escala fica como
- * rascunho neste navegador (localStorage). Ao aprovar, grava dia a dia na tabela
- * `frequencia`, com os mesmos valores de status usados na página Frequência.
+ * que têm controle de frequência. Nada é guardado como rascunho: a escala montada
+ * na tela é gravada dia a dia na tabela `frequencia` ao confirmar, com os mesmos
+ * valores de status usados na página Frequência.
  */
 
 interface Profile {
@@ -136,19 +136,11 @@ type Day = { dateObj: Date; dateStr: string };
 // O separador visual fica antes de cada segunda-feira, exceto no dia 1.
 const isWeekStart = (dateObj: Date) => dateObj.getDay() === 1 && dateObj.getDate() !== 1;
 
-const draftStorageKey = (year: number, month: number) =>
-  `gerador-escala-rascunho-${year}-${String(month).padStart(2, "0")}`;
+// Versões anteriores da página guardavam rascunho no navegador com este prefixo.
+// Hoje não guardamos rascunho; ao abrir a página, apagamos o que tiver sobrado.
+const OLD_DRAFT_PREFIX = "gerador-escala-rascunho-";
 
-interface StoredDraft {
-  draft: StatusMap;
-  savedAt: string;
-  selectedIds?: string[]; // funcionários escolhidos para a escala do mês
-  placeholders?: { id: string; name: string }[]; // funcionários temporários (só simulação)
-  diasBloqueados?: string[]; // dias em que ninguém pode folgar
-  pedidos?: { [employeeId: string]: string[] }; // dias de folga pedidos por funcionário
-}
-
-// Funcionários temporários existem só no rascunho: nunca são gravados na Frequência
+// Funcionários temporários existem só na tela: nunca são gravados na Frequência
 const TEMP_PREFIX = "temp-";
 const isTemp = (p: { id: string }) => p.id.startsWith(TEMP_PREFIX);
 const displayName = (p: { id: string; name: string }) => (isTemp(p) ? p.name : p.name.split(" ")[0] || p.name);
@@ -176,7 +168,7 @@ function GeradorEscala() {
   // Funcionários temporários adicionados só para simular a escala
   const [placeholders, setPlaceholders] = useState<Profile[]>([]);
   const [newPlaceholderName, setNewPlaceholderName] = useState("");
-  // Restrições e pedidos do mês (ficam no rascunho)
+  // Restrições e pedidos do mês (só na tela)
   const [diasBloqueados, setDiasBloqueados] = useState<string[]>([]);
   const [pedidos, setPedidos] = useState<{ [employeeId: string]: string[] }>({});
   const [pedidoEmployeeId, setPedidoEmployeeId] = useState<string>("");
@@ -190,7 +182,8 @@ function GeradorEscala() {
   const [dbStatus, setDbStatus] = useState<StatusMap>({});
   const [holidays, setHolidays] = useState<{ [date: string]: string }>({});
   const [draft, setDraft] = useState<StatusMap>({});
-  const [draftSavedAt, setDraftSavedAt] = useState<string | null>(null);
+  // Há alterações na tela ainda não gravadas na Frequência
+  const [dirty, setDirty] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -273,7 +266,7 @@ function GeradorEscala() {
   };
 
   useEffect(() => {
-    if (user) fetchData();
+    if (user) fetchData(false);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user, month, year]);
 
@@ -318,7 +311,8 @@ function GeradorEscala() {
 
   // ---------- Carregamento ----------
 
-  async function fetchData() {
+  // keepSession: mantém seleção, temporários, dias sem folga e pedidos (usado após gravar)
+  async function fetchData(keepSession: boolean) {
     try {
       setLoading(true);
       setError(null);
@@ -359,66 +353,24 @@ function GeradorEscala() {
         hMap[f.date] = f.name;
       });
 
-      // Começa pelo que a Frequência mostra hoje e aplica o rascunho salvo por cima
-      let savedAt: string | null = null;
-      let phs: Profile[] = [];
-      let stored: StoredDraft | null = null;
-      try {
-        const raw = localStorage.getItem(draftStorageKey(year, month));
-        if (raw) stored = JSON.parse(raw);
-        if (stored && Array.isArray(stored.placeholders)) {
-          phs = stored.placeholders
-            .filter((ph) => ph && typeof ph.id === "string" && ph.id.startsWith(TEMP_PREFIX))
-            .map((ph) => makePlaceholder(ph.id, ph.name || "Temporário"));
-        }
-      } catch (e) {
-        console.warn("Rascunho de escala inválido, ignorando.", e);
-        stored = null;
-      }
+      // A grade começa pelo que a Frequência mostra hoje
+      const phs = keepSession ? placeholders : [];
       const combined = [...list, ...phs];
       const base = buildFromFrequencia(combined, db);
-      let selected: string[] = combined.map((p) => p.id); // por padrão, todos selecionados
-      let bloqueados: string[] = [];
-      const peds: { [employeeId: string]: string[] } = {};
-      try {
-        if (stored) {
-          combined.forEach((p) => {
-            days.forEach(({ dateStr }) => {
-              const key = `${p.id}_${dateStr}`;
-              const value = stored.draft?.[key];
-              if (value && ESCALA_STATUSES.includes(value) && !isLocked(p, dateStr, db)) {
-                base[key] = value;
-              }
-            });
-          });
-          savedAt = stored.savedAt || null;
-          if (Array.isArray(stored.diasBloqueados)) {
-            bloqueados = stored.diasBloqueados.filter((d) => days.some((x) => x.dateStr === d));
-          }
-          if (stored.pedidos && typeof stored.pedidos === "object") {
-            Object.entries(stored.pedidos).forEach(([id, list]) => {
-              if (!combined.some((p) => p.id === id) || !Array.isArray(list)) return;
-              const valid = list.filter((d) => days.some((x) => x.dateStr === d));
-              if (valid.length > 0) peds[id] = valid;
-            });
-          }
-          if (Array.isArray(stored.selectedIds)) {
-            selected = stored.selectedIds.filter((id) => combined.some((p) => p.id === id));
-          }
-        }
-      } catch (e) {
-        console.warn("Rascunho de escala inválido, ignorando.", e);
-      }
 
       setRealProfiles(list);
-      setPlaceholders(phs);
-      setSelectedIds(selected);
-      setDiasBloqueados(bloqueados);
-      setPedidos(peds);
+      if (keepSession) {
+        setSelectedIds((prev) => prev.filter((id) => combined.some((p) => p.id === id)));
+      } else {
+        setPlaceholders([]);
+        setSelectedIds(combined.map((p) => p.id)); // por padrão, todos selecionados
+        setDiasBloqueados([]);
+        setPedidos({});
+      }
       setDbStatus(db);
       setHolidays(hMap);
       setDraft(base);
-      setDraftSavedAt(savedAt);
+      setDirty(false);
     } catch (err: any) {
       console.error("Erro ao carregar dados da escala:", err);
       setError("Erro ao carregar funcionários e frequência do mês.");
@@ -427,41 +379,39 @@ function GeradorEscala() {
     }
   }
 
-  // ---------- Rascunho ----------
+  // ---------- Edição da escala (só na tela, até gravar) ----------
 
-  const saveToStorage = (
-    nextDraft: StatusMap,
-    nextSelected: string[],
-    nextPlaceholders: Profile[] = placeholders,
-    extras: { diasBloqueados?: string[]; pedidos?: { [employeeId: string]: string[] } } = {}
-  ) => {
-    const savedAt = new Date().toISOString();
+  // Limpa rascunhos guardados por versões anteriores da página
+  useEffect(() => {
     try {
-      const payload: StoredDraft = {
-        draft: nextDraft,
-        savedAt,
-        selectedIds: nextSelected,
-        placeholders: nextPlaceholders.map((ph) => ({ id: ph.id, name: ph.name })),
-        diasBloqueados: extras.diasBloqueados ?? diasBloqueados,
-        pedidos: extras.pedidos ?? pedidos,
-      };
-      localStorage.setItem(draftStorageKey(year, month), JSON.stringify(payload));
-      setDraftSavedAt(savedAt);
+      Object.keys(localStorage)
+        .filter((k) => k.startsWith(OLD_DRAFT_PREFIX))
+        .forEach((k) => localStorage.removeItem(k));
     } catch (e) {
-      console.warn("Não foi possível salvar o rascunho no navegador.", e);
+      // sem acesso ao localStorage: nada a limpar
     }
-  };
+  }, []);
+
+  // Avisa antes de sair da página com alterações não gravadas
+  useEffect(() => {
+    if (!dirty) return;
+    const handler = (e: BeforeUnloadEvent) => {
+      e.preventDefault();
+      e.returnValue = "";
+    };
+    window.addEventListener("beforeunload", handler);
+    return () => window.removeEventListener("beforeunload", handler);
+  }, [dirty]);
 
   const updateDraft = (next: StatusMap) => {
     setDraft(next);
-    saveToStorage(next, selectedIds);
+    setDirty(true);
   };
 
   // ---------- Seleção de funcionários ----------
 
   const updateSelection = (next: string[]) => {
     setSelectedIds(next);
-    saveToStorage(draft, next);
   };
 
   const toggleEmployee = (id: string) => {
@@ -478,7 +428,6 @@ function GeradorEscala() {
     setPlaceholders(nextPhs);
     setSelectedIds(nextSelected);
     setNewPlaceholderName("");
-    saveToStorage(draft, nextSelected, nextPhs);
   };
 
   const removePlaceholder = (id: string) => {
@@ -491,7 +440,6 @@ function GeradorEscala() {
     setPlaceholders(nextPhs);
     setSelectedIds(nextSelected);
     setDraft(nextDraft);
-    saveToStorage(nextDraft, nextSelected, nextPhs);
   };
 
   // ---------- Dias sem folga e pedidos de folga ----------
@@ -501,12 +449,10 @@ function GeradorEscala() {
       ? diasBloqueados.filter((d) => d !== dateStr)
       : [...diasBloqueados, dateStr].sort();
     setDiasBloqueados(next);
-    saveToStorage(draft, selectedIds, placeholders, { diasBloqueados: next });
   };
 
   const savePedidos = (next: { [employeeId: string]: string[] }) => {
     setPedidos(next);
-    saveToStorage(draft, selectedIds, placeholders, { pedidos: next });
   };
 
   const togglePedido = (employeeId: string, dateStr: string) => {
@@ -522,16 +468,6 @@ function GeradorEscala() {
     const next = { ...pedidos };
     delete next[employeeId];
     savePedidos(next);
-  };
-
-  const discardDraft = () => {
-    localStorage.removeItem(draftStorageKey(year, month));
-    setDraftSavedAt(null);
-    setDiasBloqueados([]);
-    setPedidos({});
-    setPlaceholders([]);
-    setDraft(buildFromFrequencia(realProfiles, dbStatus));
-    setSelectedIds(realProfiles.map((p) => p.id));
   };
 
   // ---------- Edição manual ----------
@@ -798,7 +734,7 @@ function GeradorEscala() {
       return !!st && WORKED_STATUSES.includes(st);
     }).length;
 
-  // Alterações que serão gravadas na Frequência ao aprovar
+  // Alterações que serão gravadas na Frequência
   const pendingChanges = useMemo(() => {
     const list: { profile: Profile; dateObj: Date; dateStr: string; from: string; to: string; isNew: boolean }[] = [];
     profiles.forEach((p) => {
@@ -958,18 +894,17 @@ function GeradorEscala() {
         if (upsertError) throw upsertError;
       }
 
-      localStorage.removeItem(draftStorageKey(year, month));
       setShowApproveModal(false);
-      await fetchData();
+      await fetchData(true);
       setApproveMessage({
         type: "ok",
-        text: `Escala de ${MONTHS[month - 1]} de ${year} aprovada e gravada na Frequência (${rows.length} dias atualizados).`,
+        text: `Escala de ${MONTHS[month - 1]} de ${year} gravada na Frequência (${rows.length} dias atualizados).`,
       });
     } catch (err: any) {
       console.error("Erro ao aprovar escala:", err);
       setApproveMessage({
         type: "error",
-        text: "Erro ao gravar a escala na Frequência. Nada foi descartado: o rascunho continua salvo, tente de novo.",
+        text: "Erro ao gravar a escala na Frequência. A escala continua na tela; tente de novo.",
       });
       setShowApproveModal(false);
     } finally {
@@ -979,7 +914,12 @@ function GeradorEscala() {
 
   // ---------- Navegação ----------
 
+  // Trocar de mês descarta o que não foi gravado: confirma antes
+  const confirmLeaveMonth = () =>
+    !dirty || window.confirm("Há alterações na escala que ainda não foram gravadas na Frequência. Trocar de mês e descartar?");
+
   const handleMonthNavigation = (direction: "prev" | "next") => {
+    if (!confirmLeaveMonth()) return;
     if (direction === "prev") {
       if (month === 1) {
         setMonth(12);
@@ -998,8 +938,6 @@ function GeradorEscala() {
   };
 
   const todayStr = getLocalDateString(today);
-  const formatTime = (iso: string) =>
-    new Date(iso).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
 
   // ---------- Render ----------
 
@@ -1014,8 +952,7 @@ function GeradorEscala() {
           <div className="frequencia-title-group">
             <h1>Gerador de Escala</h1>
             <p>
-              Monte as folgas do mês dos funcionários sem folga fixa e, ao aprovar, a escala é gravada automaticamente na
-              Frequência.
+              Monte as folgas do mês dos funcionários sem folga fixa e grave a escala direto na Frequência.
             </p>
           </div>
 
@@ -1023,7 +960,7 @@ function GeradorEscala() {
             <span className={`escala-draft-badge ${pendingChanges.length > 0 ? "pending" : "synced"}`}>
               {pendingChanges.length > 0 ? (
                 <>
-                  <Icons.BsPencilSquare /> Ainda não aprovada
+                  <Icons.BsPencilSquare /> Não gravada na Frequência
                   {visibleChanges.length > 0 && ` · ${visibleChanges.length} mudança(s) em relação à Frequência`}
                 </>
               ) : (
@@ -1038,7 +975,7 @@ function GeradorEscala() {
               onClick={() => setShowApproveModal(true)}
             >
               <Icons.BsCheck2Circle />
-              Aprovar escala
+              Gravar na Frequência
             </button>
           </div>
         </div>
@@ -1064,14 +1001,14 @@ function GeradorEscala() {
             <button className="nav-btn" onClick={() => handleMonthNavigation("prev")} title="Mês anterior">
               <Icons.BsChevronLeft />
             </button>
-            <select className="frequencia-select" value={month} onChange={(e) => setMonth(Number(e.target.value))}>
+            <select className="frequencia-select" value={month} onChange={(e) => confirmLeaveMonth() && setMonth(Number(e.target.value))}>
               {MONTHS.map((label, i) => (
                 <option key={label} value={i + 1}>
                   {label}
                 </option>
               ))}
             </select>
-            <select className="frequencia-select" value={year} onChange={(e) => setYear(Number(e.target.value))}>
+            <select className="frequencia-select" value={year} onChange={(e) => confirmLeaveMonth() && setYear(Number(e.target.value))}>
               {yearsList.map((y) => (
                 <option key={y} value={y}>
                   {y}
@@ -1083,13 +1020,10 @@ function GeradorEscala() {
             </button>
           </div>
 
-          {draftSavedAt && (
+          {dirty && (
             <div className="escala-draft-info">
-              <Icons.BsCloudCheck />
-              <span>Rascunho salvo neste navegador em {formatTime(draftSavedAt)}</span>
-              <button className="escala-link-btn" onClick={discardDraft}>
-                Descartar rascunho
-              </button>
+              <Icons.BsExclamationCircle />
+              <span>Alterações ainda não gravadas na Frequência. Elas se perdem se você trocar de mês ou sair da página.</span>
             </div>
           )}
         </div>
@@ -1119,7 +1053,7 @@ function GeradorEscala() {
             <p className="escala-panel-hint">
               {realProfiles.length === 0
                 ? "Nenhum funcionário disponível. Aparecem aqui só os funcionários ativos, com controle de frequência e sem folga fixa marcada no cadastro."
-                : "Escolha quem entra na escala deste mês. Só os selecionados aparecem na grade, entram na geração automática e são gravados na Frequência ao aprovar."}
+                : "Escolha quem entra na escala deste mês. Só os selecionados aparecem na grade, entram na geração automática e são gravados na Frequência."}
             </p>
             <div className="escala-employee-chips">
               {allProfiles.map((p) => {
@@ -1414,7 +1348,7 @@ function GeradorEscala() {
             <div className="error-state">
               <Icons.BsExclamationTriangle style={{ fontSize: "3rem", color: "#ef4444", marginBottom: "12px" }} />
               <p>{error}</p>
-              <button onClick={fetchData} className="escala-btn escala-btn-primary" style={{ marginTop: "16px" }}>
+              <button onClick={() => fetchData(false)} className="escala-btn escala-btn-primary" style={{ marginTop: "16px" }}>
                 Tentar novamente
               </button>
             </div>
@@ -1488,15 +1422,13 @@ function GeradorEscala() {
                         const locked = isLocked(p, dateStr);
                         const st = cellStatus(p, dateStr) || ST_TRABALHADO;
                         const info = STATUS_INFO[st] || STATUS_INFO["Outro"];
-                        const key = `${p.id}_${dateStr}`;
-                        const changed = !locked && (dbStatus[key] ?? frequenciaDisplay(p, dateObj, dateStr)) !== st;
                         const requested = (pedidos[p.id] || []).includes(dateStr);
 
                         return (
                           <td
                             key={dateStr}
-                            className={`${tdClasses.join(" ")} escala-cell ${info.className} ${locked ? "locked" : ""} ${changed ? "changed" : ""} ${requested ? "requested" : ""}`}
-                            title={`${firstName} · ${formatDisplayDate(dateStr)} · ${info.label}${locked ? " (já lançado na Frequência)" : ""}${changed ? " · alterado no rascunho" : ""}${requested ? " · pediu folga" : ""}`}
+                            className={`${tdClasses.join(" ")} escala-cell ${info.className} ${locked ? "locked" : ""} ${requested ? "requested" : ""}`}
+                            title={`${firstName} · ${formatDisplayDate(dateStr)} · ${info.label}${locked ? " (já lançado na Frequência)" : ""}${requested ? " · pediu folga" : ""}`}
                             onMouseDown={(e) => {
                               e.preventDefault();
                               handleCellMouseDown(p, dateObj, dateStr);
@@ -1572,7 +1504,6 @@ function GeradorEscala() {
                 <strong>{STATUS_INFO[st].short}</strong> {STATUS_INFO[st].label}
               </span>
             ))}
-            <span className="escala-legend-item changed-sample">Borda laranja = alterado no rascunho</span>
             <span className="escala-legend-item">
               <span className="escala-legend-dot" /> Ponto azul = pediu folga
             </span>
@@ -1585,7 +1516,7 @@ function GeradorEscala() {
         <div className="escala-modal-overlay" onClick={() => !approving && setShowApproveModal(false)}>
           <div className="escala-modal" onClick={(e) => e.stopPropagation()}>
             <h2>
-              Aprovar escala de {MONTHS[month - 1]} de {year}
+              Gravar escala de {MONTHS[month - 1]} de {year} na Frequência
             </h2>
 
             {pendingChanges.length === 0 ? (
@@ -1655,7 +1586,7 @@ function GeradorEscala() {
                     </>
                   ) : (
                     <>
-                      <Icons.BsCheck2Circle /> Aprovar e gravar na Frequência
+                      <Icons.BsCheck2Circle /> Confirmar e gravar
                     </>
                   )}
                 </button>

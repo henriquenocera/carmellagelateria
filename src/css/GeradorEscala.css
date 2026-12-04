@@ -284,10 +284,6 @@
   filter: brightness(0.94);
 }
 
-.escala-table td.escala-cell.changed {
-  box-shadow: inset 0 0 0 2px #f97316;
-}
-
 .escala-table td.escala-cell.locked {
   cursor: not-allowed;
 }
@@ -355,12 +351,6 @@
 .escala-legend-item.status-trabalhado {
   background-color: #fff;
   color: var(--text-dark) !important;
-}
-
-.escala-legend-item.changed-sample {
-  background-color: #fff;
-  border: 2px solid #f97316;
-  color: var(--text-dark);
 }
 
 /* Modal */
@@ -858,4 +848,26 @@
   background-color: #2563eb;
   margin-right: 4px;
   vertical-align: middle;
+}
+
+/* Checkboxes com tamanho fixo (não encolhem quando o texto quebra linha) */
+.escala-toggle-row {
+  align-items: flex-start;
+  line-height: 1.4;
+}
+
+.escala-toggle-row input[type="checkbox"],
+.escala-employee-chip input[type="checkbox"],
+.escala-checkbox input[type="checkbox"] {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
+  min-height: 18px;
+  margin: 0;
+  padding: 0;
+}
+
+.escala-toggle-row input[type="checkbox"] {
+  margin-top: 1px;
 }
