@@ -736,3 +736,126 @@
   flex-wrap: wrap;
   padding-top: 4px;
 }
+
+/* Restrições e pedidos do mês */
+.escala-requests-panel {
+  margin-bottom: 16px;
+}
+
+.escala-day-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.escala-day-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background-color: #fff;
+  font-family: inherit;
+  color: var(--text-dark);
+  cursor: pointer;
+  line-height: 1.1;
+  transition: var(--transition);
+}
+
+.escala-day-chip strong {
+  font-size: 1.3rem;
+}
+
+.escala-day-chip small {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.escala-day-chip.sunday {
+  background-color: #faf6f1;
+}
+
+.escala-day-chip:hover {
+  border-color: var(--primary-color);
+}
+
+.escala-day-chip.blocked {
+  background-color: #fee2e2;
+  border-color: #fca5a5;
+  color: #b91c1c;
+}
+
+.escala-day-chip.blocked small {
+  color: #b91c1c;
+}
+
+.escala-day-chip.requested {
+  background-color: #dbeafe;
+  border-color: #60a5fa;
+  color: #1d4ed8;
+}
+
+.escala-day-chip.requested small {
+  color: #1d4ed8;
+}
+
+.escala-request-select-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.escala-request-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 1.3rem;
+  color: var(--text-dark);
+}
+
+.escala-request-list li {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Indicadores na grade */
+.frequencia-table.transposed.escala-table th.blocked-day {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+.escala-blocked-icon {
+  margin-left: 3px;
+  font-size: 0.9rem;
+  vertical-align: middle;
+}
+
+.escala-request-dot {
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #2563eb;
+}
+
+.escala-legend-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #2563eb;
+  margin-right: 4px;
+  vertical-align: middle;
+}

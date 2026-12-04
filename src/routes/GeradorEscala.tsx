@@ -144,6 +144,8 @@ interface StoredDraft {
   savedAt: string;
   selectedIds?: string[]; // funcionários escolhidos para a escala do mês
   placeholders?: { id: string; name: string }[]; // funcionários temporários (só simulação)
+  diasBloqueados?: string[]; // dias em que ninguém pode folgar
+  pedidos?: { [employeeId: string]: string[] }; // dias de folga pedidos por funcionário
 }
 
 // Funcionários temporários existem só no rascunho: nunca são gravados na Frequência
@@ -174,6 +176,10 @@ function GeradorEscala() {
   // Funcionários temporários adicionados só para simular a escala
   const [placeholders, setPlaceholders] = useState<Profile[]>([]);
   const [newPlaceholderName, setNewPlaceholderName] = useState("");
+  // Restrições e pedidos do mês (ficam no rascunho)
+  const [diasBloqueados, setDiasBloqueados] = useState<string[]>([]);
+  const [pedidos, setPedidos] = useState<{ [employeeId: string]: string[] }>({});
+  const [pedidoEmployeeId, setPedidoEmployeeId] = useState<string>("");
   const allProfiles = useMemo(() => [...realProfiles, ...placeholders], [realProfiles, placeholders]);
   // Funcionários escolhidos para montar a escala deste mês
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
@@ -372,6 +378,8 @@ function GeradorEscala() {
       const combined = [...list, ...phs];
       const base = buildFromFrequencia(combined, db);
       let selected: string[] = combined.map((p) => p.id); // por padrão, todos selecionados
+      let bloqueados: string[] = [];
+      const peds: { [employeeId: string]: string[] } = {};
       try {
         if (stored) {
           combined.forEach((p) => {
@@ -384,6 +392,16 @@ function GeradorEscala() {
             });
           });
           savedAt = stored.savedAt || null;
+          if (Array.isArray(stored.diasBloqueados)) {
+            bloqueados = stored.diasBloqueados.filter((d) => days.some((x) => x.dateStr === d));
+          }
+          if (stored.pedidos && typeof stored.pedidos === "object") {
+            Object.entries(stored.pedidos).forEach(([id, list]) => {
+              if (!combined.some((p) => p.id === id) || !Array.isArray(list)) return;
+              const valid = list.filter((d) => days.some((x) => x.dateStr === d));
+              if (valid.length > 0) peds[id] = valid;
+            });
+          }
           if (Array.isArray(stored.selectedIds)) {
             selected = stored.selectedIds.filter((id) => combined.some((p) => p.id === id));
           }
@@ -395,6 +413,8 @@ function GeradorEscala() {
       setRealProfiles(list);
       setPlaceholders(phs);
       setSelectedIds(selected);
+      setDiasBloqueados(bloqueados);
+      setPedidos(peds);
       setDbStatus(db);
       setHolidays(hMap);
       setDraft(base);
@@ -409,7 +429,12 @@ function GeradorEscala() {
 
   // ---------- Rascunho ----------
 
-  const saveToStorage = (nextDraft: StatusMap, nextSelected: string[], nextPlaceholders: Profile[] = placeholders) => {
+  const saveToStorage = (
+    nextDraft: StatusMap,
+    nextSelected: string[],
+    nextPlaceholders: Profile[] = placeholders,
+    extras: { diasBloqueados?: string[]; pedidos?: { [employeeId: string]: string[] } } = {}
+  ) => {
     const savedAt = new Date().toISOString();
     try {
       const payload: StoredDraft = {
@@ -417,6 +442,8 @@ function GeradorEscala() {
         savedAt,
         selectedIds: nextSelected,
         placeholders: nextPlaceholders.map((ph) => ({ id: ph.id, name: ph.name })),
+        diasBloqueados: extras.diasBloqueados ?? diasBloqueados,
+        pedidos: extras.pedidos ?? pedidos,
       };
       localStorage.setItem(draftStorageKey(year, month), JSON.stringify(payload));
       setDraftSavedAt(savedAt);
@@ -467,9 +494,41 @@ function GeradorEscala() {
     saveToStorage(nextDraft, nextSelected, nextPhs);
   };
 
+  // ---------- Dias sem folga e pedidos de folga ----------
+
+  const toggleDiaBloqueado = (dateStr: string) => {
+    const next = diasBloqueados.includes(dateStr)
+      ? diasBloqueados.filter((d) => d !== dateStr)
+      : [...diasBloqueados, dateStr].sort();
+    setDiasBloqueados(next);
+    saveToStorage(draft, selectedIds, placeholders, { diasBloqueados: next });
+  };
+
+  const savePedidos = (next: { [employeeId: string]: string[] }) => {
+    setPedidos(next);
+    saveToStorage(draft, selectedIds, placeholders, { pedidos: next });
+  };
+
+  const togglePedido = (employeeId: string, dateStr: string) => {
+    const current = pedidos[employeeId] || [];
+    const list = current.includes(dateStr) ? current.filter((d) => d !== dateStr) : [...current, dateStr].sort();
+    const next = { ...pedidos };
+    if (list.length > 0) next[employeeId] = list;
+    else delete next[employeeId];
+    savePedidos(next);
+  };
+
+  const removePedidos = (employeeId: string) => {
+    const next = { ...pedidos };
+    delete next[employeeId];
+    savePedidos(next);
+  };
+
   const discardDraft = () => {
     localStorage.removeItem(draftStorageKey(year, month));
     setDraftSavedAt(null);
+    setDiasBloqueados([]);
+    setPedidos({});
     setPlaceholders([]);
     setDraft(buildFromFrequencia(realProfiles, dbStatus));
     setSelectedIds(realProfiles.map((p) => p.id));
@@ -524,13 +583,15 @@ function GeradorEscala() {
 
   /*
    * Geração automática (gulosa, respeitando as regras configuradas):
-   * 1. Zera as células editáveis para Trabalhado.
+   * 1. Zera as células editáveis para Trabalhado e atende primeiro os pedidos de folga
+   *    que couberem nas regras (sem passar das folgas da semana).
    * 2. Se "garantir domingo" estiver ligado, dá primeiro um domingo de folga para cada
    *    funcionário, no domingo com menos gente de folga.
    * 3. Completa as folgas de cada semana (segunda a domingo), uma rodada por vez entre
    *    todos os funcionários, sempre no dia com mais gente trabalhando e evitando os
    *    dias marcados em "Evitar folga em" quando der.
    * Em todos os passos uma folga só é dada se:
+   *   - o dia não está marcado como "dia sem folga";
    *   - o dia continua com pelo menos o mínimo de pessoas trabalhando;
    *   - no domingo, o funcionário não passa do limite de domingos do mês;
    *   - no domingo, com "impedir 2 no mesmo domingo", ninguém mais folga nesse domingo.
@@ -579,6 +640,7 @@ function GeradorEscala() {
     };
 
     const canTakeOffSingle = (p: Profile, d: Day, assumed: string[] = []) => {
+      if (diasBloqueados.includes(d.dateStr)) return false; // dia em que ninguém folga
       if (isLocked(p, d.dateStr)) return false;
       if (next[keyOf(p, d)] !== ST_TRABALHADO) return false;
       if (rules.minPessoas !== null && working[d.dateStr] - 1 < rules.minPessoas) return false;
@@ -638,6 +700,31 @@ function GeradorEscala() {
 
     const shuffled = [...profiles].sort(() => Math.random() - 0.5);
 
+    // A semana ainda comporta mais uma folga para o funcionário?
+    const weekOf = (d: Day) => weeks.find((w) => w.some((x) => x.dateStr === d.dateStr)) || [];
+    const weekHasRoom = (p: Profile, d: Day) => {
+      const week = weekOf(d);
+      const offs = week.filter((x) => {
+        if (isBeforeAdmission(p, x.dateStr)) return false;
+        const st = statusOf(p, x);
+        return !!st && !WORKED_STATUSES.includes(st);
+      }).length;
+      return offs < expectedOffInWeek(p, week);
+    };
+    const canTakeOffWithinWeek = (p: Profile, d: Day) => {
+      if (!canTakeOff(p, d) || !weekHasRoom(p, d)) return false;
+      const mon = pairedMonday(p, d);
+      return !mon || weekHasRoom(p, mon);
+    };
+
+    // Passo 1: pedidos de folga (antes de tudo, sem passar das folgas da semana)
+    shuffled.forEach((p) => {
+      (pedidos[p.id] || []).forEach((dateStr) => {
+        const d = days.find((x) => x.dateStr === dateStr);
+        if (d && canTakeOffWithinWeek(p, d)) giveOff(p, d);
+      });
+    });
+
     // Passo 2: domingo garantido
     if (rules.garantirDomingo) {
       shuffled.forEach((p) => {
@@ -647,7 +734,7 @@ function GeradorEscala() {
           return !!st && !WORKED_STATUSES.includes(st);
         });
         if (alreadyOff) return;
-        const chosen = pickDay(sundays.filter((d) => canTakeOff(p, d)));
+        const chosen = pickDay(sundays.filter((d) => canTakeOffWithinWeek(p, d)));
         if (chosen) giveOff(p, chosen);
       });
     }
@@ -808,8 +895,26 @@ function GeradorEscala() {
       });
     });
 
+    // Pedidos de folga não atendidos
+    profiles.forEach((p) => {
+      (pedidos[p.id] || []).forEach((dateStr) => {
+        if (isBeforeAdmission(p, dateStr) || isOff(p, dateStr)) return;
+        const d = days.find((x) => x.dateStr === dateStr);
+        if (!d) return;
+        list.push(
+          `Pedido de ${displayName(p)} para ${formatDisplayDate(dateStr).slice(0, 5)} (${WEEKDAYS_SHORT[d.dateObj.getDay()]}) não foi atendido.`
+        );
+      });
+    });
+
     days.forEach(({ dateObj, dateStr }) => {
       if (profiles.length === 0) return;
+      if (diasBloqueados.includes(dateStr)) {
+        const offNames = profiles.filter((p) => !isBeforeAdmission(p, dateStr) && isOff(p, dateStr)).map(displayName);
+        if (offNames.length > 0) {
+          list.push(`${formatDisplayDate(dateStr).slice(0, 5)} é dia sem folga, mas ${offNames.join(", ")} está de folga.`);
+        }
+      }
       const label = `${formatDisplayDate(dateStr).slice(0, 5)} (${WEEKDAYS_SHORT[dateObj.getDay()]})`;
       const n = workingOnDay(dateStr);
       if (rules.minPessoas !== null && n < rules.minPessoas) {
@@ -824,7 +929,7 @@ function GeradorEscala() {
     });
     return list;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [profiles, days, weeks, draft, dbStatus, rules]);
+  }, [profiles, days, weeks, draft, dbStatus, rules, diasBloqueados, pedidos]);
 
   // ---------- Aprovação ----------
 
@@ -1183,6 +1288,104 @@ function GeradorEscala() {
 
         </div>
 
+        {/* Restrições e pedidos do mês */}
+        {!loading && !error && profiles.length > 0 && (
+          <div className="escala-panel escala-requests-panel">
+            <h3>
+              <Icons.BsCalendarCheck /> Restrições e pedidos do mês
+            </h3>
+            <div className="escala-gen-layout">
+              <div className="escala-gen-group">
+                <span className="escala-gen-group-title">Dias sem folga</span>
+                <small className="escala-gen-hint">
+                  Clique nos dias em que ninguém pode folgar (ex.: datas de muito movimento).
+                </small>
+                <div className="escala-day-picker">
+                  {days.map(({ dateObj, dateStr }) => (
+                    <button
+                      key={dateStr}
+                      type="button"
+                      className={`escala-day-chip ${diasBloqueados.includes(dateStr) ? "blocked" : ""} ${dateObj.getDay() === 0 ? "sunday" : ""}`}
+                      onClick={() => toggleDiaBloqueado(dateStr)}
+                      title={formatDisplayDate(dateStr)}
+                    >
+                      <strong>{dateObj.getDate()}</strong>
+                      <small>{WEEKDAYS_SHORT[dateObj.getDay()].replace(".", "")}</small>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="escala-gen-group">
+                <span className="escala-gen-group-title">Pedidos de folga</span>
+                <div className="escala-request-select-row">
+                  <select
+                    className="frequencia-select"
+                    value={pedidoEmployeeId}
+                    onChange={(e) => setPedidoEmployeeId(e.target.value)}
+                  >
+                    <option value="">Escolha o funcionário…</option>
+                    {profiles.map((p) => (
+                      <option key={p.id} value={p.id}>
+                        {displayName(p)}
+                      </option>
+                    ))}
+                  </select>
+                  <small className="escala-gen-hint">
+                    {pedidoEmployeeId
+                      ? "Clique nos dias que a pessoa gostaria de folgar."
+                      : "Depois clique nos dias que a pessoa gostaria de folgar."}
+                  </small>
+                </div>
+                {pedidoEmployeeId && profiles.some((p) => p.id === pedidoEmployeeId) && (
+                  <div className="escala-day-picker">
+                    {days.map(({ dateObj, dateStr }) => {
+                      const active = (pedidos[pedidoEmployeeId] || []).includes(dateStr);
+                      return (
+                        <button
+                          key={dateStr}
+                          type="button"
+                          className={`escala-day-chip ${active ? "requested" : ""} ${dateObj.getDay() === 0 ? "sunday" : ""}`}
+                          onClick={() => togglePedido(pedidoEmployeeId, dateStr)}
+                          title={formatDisplayDate(dateStr)}
+                        >
+                          <strong>{dateObj.getDate()}</strong>
+                          <small>{WEEKDAYS_SHORT[dateObj.getDay()].replace(".", "")}</small>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+                {Object.keys(pedidos).some((id) => profiles.some((p) => p.id === id)) && (
+                  <ul className="escala-request-list">
+                    {profiles
+                      .filter((p) => (pedidos[p.id] || []).length > 0)
+                      .map((p) => (
+                        <li key={p.id}>
+                          <button type="button" className="escala-link-btn" onClick={() => setPedidoEmployeeId(p.id)}>
+                            {displayName(p)}
+                          </button>
+                          : {(pedidos[p.id] || []).map((d) => formatDisplayDate(d).slice(0, 2)).join(", ")}
+                          <button
+                            type="button"
+                            className="escala-chip-remove"
+                            title="Remover pedidos"
+                            onClick={() => removePedidos(p.id)}
+                          >
+                            <Icons.BsX />
+                          </button>
+                        </li>
+                      ))}
+                  </ul>
+                )}
+                <small className="escala-gen-hint">
+                  Ao gerar, os pedidos são atendidos primeiro, desde que respeitem as regras e as folgas da semana.
+                </small>
+              </div>
+            </div>
+          </div>
+        )}
+
         {/* Avisos de regras não cumpridas */}
         {!loading && !error && profiles.length > 0 && warnings.length > 0 && (
           <div className="escala-warnings-box">
@@ -1238,9 +1441,15 @@ function GeradorEscala() {
                     if (isWeekStart(dateObj)) classes.push("week-start");
                     if (dateStr === todayStr) classes.push("today-col");
                     if (holidays[dateStr]) classes.push("holiday-col");
+                    const blocked = diasBloqueados.includes(dateStr);
+                    if (blocked) classes.push("blocked-day");
+                    const thTitle = [holidays[dateStr], blocked ? "Dia sem folga" : ""].filter(Boolean).join(" · ");
                     return (
-                      <th key={dateStr} className={classes.join(" ")} title={holidays[dateStr] || undefined}>
-                        <div>{dateObj.getDate()}</div>
+                      <th key={dateStr} className={classes.join(" ")} title={thTitle || undefined}>
+                        <div>
+                          {dateObj.getDate()}
+                          {blocked && <Icons.BsSlashCircle className="escala-blocked-icon" />}
+                        </div>
                         <div className="date-col-weekday">{WEEKDAYS_SHORT[dateObj.getDay()].replace(".", "")}</div>
                       </th>
                     );
@@ -1281,12 +1490,13 @@ function GeradorEscala() {
                         const info = STATUS_INFO[st] || STATUS_INFO["Outro"];
                         const key = `${p.id}_${dateStr}`;
                         const changed = !locked && (dbStatus[key] ?? frequenciaDisplay(p, dateObj, dateStr)) !== st;
+                        const requested = (pedidos[p.id] || []).includes(dateStr);
 
                         return (
                           <td
                             key={dateStr}
-                            className={`${tdClasses.join(" ")} escala-cell ${info.className} ${locked ? "locked" : ""} ${changed ? "changed" : ""}`}
-                            title={`${firstName} · ${formatDisplayDate(dateStr)} · ${info.label}${locked ? " (já lançado na Frequência)" : ""}${changed ? " · alterado no rascunho" : ""}`}
+                            className={`${tdClasses.join(" ")} escala-cell ${info.className} ${locked ? "locked" : ""} ${changed ? "changed" : ""} ${requested ? "requested" : ""}`}
+                            title={`${firstName} · ${formatDisplayDate(dateStr)} · ${info.label}${locked ? " (já lançado na Frequência)" : ""}${changed ? " · alterado no rascunho" : ""}${requested ? " · pediu folga" : ""}`}
                             onMouseDown={(e) => {
                               e.preventDefault();
                               handleCellMouseDown(p, dateObj, dateStr);
@@ -1295,6 +1505,7 @@ function GeradorEscala() {
                           >
                             {st === ST_TRABALHADO ? "" : info.short}
                             {locked && <Icons.BsLockFill className="escala-lock-icon" />}
+                            {requested && <span className="escala-request-dot" />}
                           </td>
                         );
                       })}
@@ -1362,6 +1573,9 @@ function GeradorEscala() {
               </span>
             ))}
             <span className="escala-legend-item changed-sample">Borda laranja = alterado no rascunho</span>
+            <span className="escala-legend-item">
+              <span className="escala-legend-dot" /> Ponto azul = pediu folga
+            </span>
           </div>
         )}
       </div>
