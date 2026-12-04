@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 import "../css/Frequencia.css";
 import supabase from "../services/supabase-client";
 import { useAuth } from "../AuthProvider";
+import { generateFrequenciaPdf } from "../utils/frequenciaPdf";
 
 interface Profile {
   id: string;
@@ -62,6 +63,10 @@ function Frequencia() {
 
   // Visualização invertida: dias como colunas e funcionários como linhas (não é salva, volta ao padrão ao recarregar)
   const [isTransposed, setIsTransposed] = useState(false);
+
+  // Modal de exportação em PDF: funcionários marcados para entrar no arquivo
+  const [showPdfModal, setShowPdfModal] = useState(false);
+  const [pdfSelectedIds, setPdfSelectedIds] = useState<string[]>([]);
 
   interface CommentData {
     text: string;
@@ -552,6 +557,49 @@ function Frequencia() {
     document.body.removeChild(link);
   };
 
+  const openPdfModal = () => {
+    // Começa com a mesma seleção do filtro da página
+    setPdfSelectedIds(selectedEmployee === "all" ? profiles.map((p) => p.id) : [selectedEmployee]);
+    setShowPdfModal(true);
+  };
+
+  const togglePdfEmployee = (id: string) => {
+    setPdfSelectedIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
+  };
+
+  const handleExportPDF = () => {
+    const chosen = profiles.filter((p) => pdfSelectedIds.includes(p.id));
+    if (chosen.length === 0) return;
+
+    // Só os dias do mês selecionado no topo
+    const monthDates = datesList.filter((d) => d.getMonth() === month - 1 && d.getFullYear() === year);
+    const monthLabel = monthsList.find((m) => m.value === month)?.label || String(month);
+
+    const employees = chosen.map((p) => {
+      const fixedOffDays = p.folgas_fixas ? p.folgas_fixas.split(",") : [];
+      const statusByDate: { [date: string]: string | null } = {};
+      monthDates.forEach((dateObj) => {
+        const dateStr = getLocalDateString(dateObj);
+        if (p.data_registro && dateStr < p.data_registro) {
+          statusByDate[dateStr] = null;
+          return;
+        }
+        const isFixedOff = fixedOffDays.includes(String(dateObj.getDay()));
+        statusByDate[dateStr] = attendance[`${p.id}_${dateStr}`] || (isFixedOff ? "Folga Fixa Semanal" : "Trabalhado");
+      });
+      return {
+        id: p.id,
+        name: p.name,
+        shortId: p.short_id,
+        statusByDate,
+        workedDays: getWorkedDaysCount(p.id),
+      };
+    });
+
+    generateFrequenciaPdf({ monthLabel, year, dates: monthDates, holidays: globalHolidays, employees });
+    setShowPdfModal(false);
+  };
+
   if (isAuthorized === null) {
     return (
       <div className="frequencia-container" style={{ display: 'flex', justifyContent: 'center', marginTop: '100px' }}>
@@ -701,10 +749,16 @@ function Frequencia() {
             <p>Monitore e informe a presença, faltas, folgas e atestados da equipe.</p>
           </div>
 
-          <button onClick={handleExportCSV} className="primary-btn" style={{ marginTop: 15 }}>
-            <Icons.BsDownload />
-            Exportar Excel (CSV)
-          </button>
+          <div style={{ display: "flex", gap: "10px", marginTop: 15 }}>
+            <button onClick={handleExportCSV} className="primary-btn" style={{ marginTop: 0 }}>
+              <Icons.BsDownload />
+              Exportar Excel (CSV)
+            </button>
+            <button onClick={openPdfModal} className="primary-btn" style={{ marginTop: 0 }} disabled={loading || profiles.length === 0}>
+              <Icons.BsFilePdf />
+              Exportar PDF
+            </button>
+          </div>
         </div>
 
         {/* Controls Bar */}
@@ -1008,6 +1062,58 @@ function Frequencia() {
                 </div>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+
+      {/* Modal de Exportação em PDF */}
+      {showPdfModal && (
+        <div className="modal-overlay" onClick={() => setShowPdfModal(false)}>
+          <div className="modal-content pdf-export-modal" onClick={(e) => e.stopPropagation()}>
+            <h2>Exportar PDF</h2>
+            <p className="pdf-export-subtitle">
+              {monthsList.find((m) => m.value === month)?.label} de {year} · escolha quem entra no PDF
+            </p>
+
+            <div className="pdf-export-toolbar">
+              <span>{pdfSelectedIds.length} de {profiles.length} selecionados</span>
+              <div>
+                <button type="button" className="pdf-link-btn" onClick={() => setPdfSelectedIds(profiles.map((p) => p.id))}>
+                  Marcar todos
+                </button>
+                <button type="button" className="pdf-link-btn" onClick={() => setPdfSelectedIds([])}>
+                  Desmarcar todos
+                </button>
+              </div>
+            </div>
+
+            <div className="pdf-export-list">
+              {profiles.map((p) => (
+                <label key={p.id} className={`pdf-export-item ${pdfSelectedIds.includes(p.id) ? "checked" : ""}`}>
+                  <input
+                    type="checkbox"
+                    checked={pdfSelectedIds.includes(p.id)}
+                    onChange={() => togglePdfEmployee(p.id)}
+                  />
+                  <span>{p.short_id ? `${p.short_id} - ` : ""}{p.name}</span>
+                </label>
+              ))}
+            </div>
+
+            <div className="modal-actions">
+              <button type="button" className="cancel-btn" onClick={() => setShowPdfModal(false)}>
+                Cancelar
+              </button>
+              <button
+                type="button"
+                className="primary-btn"
+                style={{ marginTop: 0 }}
+                disabled={pdfSelectedIds.length === 0}
+                onClick={handleExportPDF}
+              >
+                <Icons.BsFilePdf /> Gerar PDF
+              </button>
+            </div>
           </div>
         </div>
       )}
