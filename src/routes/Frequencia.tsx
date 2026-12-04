@@ -29,7 +29,7 @@ const STATUS_OPTIONS = [
   { value: "Declaração de Horas", label: "Declaração de Horas", className: "status-declaracao-horas" },
   { value: "Saída Antecipada", label: "Saída Antecipada", className: "status-saida-antecipada" },
   { value: "Atraso", label: "Atraso", className: "status-atraso" },
-  { value: "Folga Fixa Semanal", label: "Folga Fixa Semanal", className: "status-folga-fixa" },
+  { value: "Folga Fixa Semanal", label: "Folga", className: "status-folga-fixa" },
   { value: "Domingo de Folga", label: "Domingo de Folga", className: "status-folga-dom" },
   { value: "Folga Compensatória", label: "Folga Compensatória", className: "status-folga-comp" },
   { value: "Férias", label: "Férias", className: "status-ferias" },
@@ -518,7 +518,9 @@ function Frequencia() {
         const isFixedOff = fixedOffDays.includes(weekdayVal);
         const defaultStatus = isFixedOff ? "Folga Fixa Semanal" : "Trabalhado";
 
-        return attendance[key] || defaultStatus;
+        const status = attendance[key] || defaultStatus;
+        // Valor salvo continua "Folga Fixa Semanal"; no CSV exibe apenas "Folga"
+        return status === "Folga Fixa Semanal" ? "Folga" : status;
       });
 
       return [displayDate, weekday, ...empStatuses];
@@ -953,7 +955,7 @@ function Frequencia() {
                 <ul style={{ paddingLeft: "0", color: "#475569", margin: 0, display: "flex", flexDirection: "column", gap: "12px", listStyle: "none", fontSize: "1.15rem" }}>
                   <li><span style={{ color: "#dc2626", marginRight: "6px" }}>•</span> Falta Não Justificada</li>
                   <li><span style={{ color: "#dc2626", marginRight: "6px" }}>•</span> Atestado</li>
-                  <li><span style={{ color: "#dc2626", marginRight: "6px" }}>•</span> Folga Fixa Semanal</li>
+                  <li><span style={{ color: "#dc2626", marginRight: "6px" }}>•</span> Folga</li>
                   <li><span style={{ color: "#dc2626", marginRight: "6px" }}>•</span> Domingo de Folga</li>
                   <li><span style={{ color: "#dc2626", marginRight: "6px" }}>•</span> Folga Compensatória</li>
                   <li><span style={{ color: "#dc2626", marginRight: "6px" }}>•</span> Férias</li>
