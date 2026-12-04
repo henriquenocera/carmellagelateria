@@ -106,6 +106,8 @@ interface GeradorConfig {
   garantirDomingo?: boolean;
   maxDomingos?: string;
   domingoExclusivo?: boolean;
+  semTresSeguidos?: boolean;
+  segundaAposDomingo?: boolean;
   minPessoas?: string;
   diasEvitar?: number[];
 }
@@ -193,17 +195,28 @@ function GeradorEscala() {
   const [garantirDomingo, setGarantirDomingo] = useState<boolean>(savedConfig.garantirDomingo ?? true);
   const [maxDomingos, setMaxDomingos] = useState<string>(savedConfig.maxDomingos ?? ""); // vazio = sem limite
   const [domingoExclusivo, setDomingoExclusivo] = useState<boolean>(savedConfig.domingoExclusivo ?? false);
+  const [semTresSeguidos, setSemTresSeguidos] = useState<boolean>(savedConfig.semTresSeguidos ?? false);
+  const [segundaAposDomingo, setSegundaAposDomingo] = useState<boolean>(savedConfig.segundaAposDomingo ?? false);
   const [minPessoas, setMinPessoas] = useState<string>(savedConfig.minPessoas ?? ""); // vazio = sem mínimo
   const [diasEvitar, setDiasEvitar] = useState<number[]>(savedConfig.diasEvitar ?? []);
 
   useEffect(() => {
     try {
-      const cfg: GeradorConfig = { folgasPorSemana, garantirDomingo, maxDomingos, domingoExclusivo, minPessoas, diasEvitar };
+      const cfg: GeradorConfig = {
+        folgasPorSemana,
+        garantirDomingo,
+        maxDomingos,
+        domingoExclusivo,
+        semTresSeguidos,
+        segundaAposDomingo,
+        minPessoas,
+        diasEvitar,
+      };
       localStorage.setItem(CONFIG_STORAGE_KEY, JSON.stringify(cfg));
     } catch (e) {
       // sem localStorage: apenas não guarda as preferências
     }
-  }, [folgasPorSemana, garantirDomingo, maxDomingos, domingoExclusivo, minPessoas, diasEvitar]);
+  }, [folgasPorSemana, garantirDomingo, maxDomingos, domingoExclusivo, semTresSeguidos, segundaAposDomingo, minPessoas, diasEvitar]);
 
   // Regras numéricas já interpretadas (null = regra desligada)
   const rules = useMemo(
@@ -213,8 +226,10 @@ function GeradorEscala() {
       minPessoas: parseIntOrNull(minPessoas),
       garantirDomingo,
       domingoExclusivo,
+      semTresSeguidos,
+      segundaAposDomingo,
     }),
-    [folgasPorSemana, maxDomingos, minPessoas, garantirDomingo, domingoExclusivo]
+    [folgasPorSemana, maxDomingos, minPessoas, garantirDomingo, domingoExclusivo, semTresSeguidos, segundaAposDomingo]
   );
 
   const [brush, setBrush] = useState<string>(ST_FOLGA);
@@ -542,7 +557,28 @@ function GeradorEscala() {
     });
     profiles.forEach((p) => (employeeSundays[p.id] = 0));
 
-    const canTakeOff = (p: Profile, d: Day) => {
+    const dayIndex: { [dateStr: string]: number } = {};
+    days.forEach((d, i) => (dayIndex[d.dateStr] = i));
+    const nextDay = (d: Day): Day | null => days[dayIndex[d.dateStr] + 1] || null;
+
+    // É folga (de escala) neste dia, considerando também dias que estamos testando
+    const isOffDay = (p: Profile, d: Day, assumed: string[]) => {
+      if (assumed.includes(d.dateStr)) return true;
+      if (isBeforeAdmission(p, d.dateStr)) return false;
+      const st = statusOf(p, d);
+      return !!st && OFF_STATUSES.includes(st);
+    };
+
+    // Tamanho da sequência de folgas que passa pelo dia d, se os dias "assumed" virarem folga
+    const offRunWith = (p: Profile, d: Day, assumed: string[]) => {
+      const idx = dayIndex[d.dateStr];
+      let run = 1;
+      for (let i = idx - 1; i >= 0 && isOffDay(p, days[i], assumed); i--) run++;
+      for (let i = idx + 1; i < days.length && isOffDay(p, days[i], assumed); i++) run++;
+      return run;
+    };
+
+    const canTakeOffSingle = (p: Profile, d: Day, assumed: string[] = []) => {
       if (isLocked(p, d.dateStr)) return false;
       if (next[keyOf(p, d)] !== ST_TRABALHADO) return false;
       if (rules.minPessoas !== null && working[d.dateStr] - 1 < rules.minPessoas) return false;
@@ -550,16 +586,40 @@ function GeradorEscala() {
         if (rules.maxDomingos !== null && employeeSundays[p.id] >= rules.maxDomingos) return false;
         if (rules.domingoExclusivo && sundayOffs[d.dateStr] > 0) return false;
       }
+      if (rules.semTresSeguidos && offRunWith(p, d, [...assumed, d.dateStr]) >= 3) return false;
       return true;
     };
 
-    const giveOff = (p: Profile, d: Day) => {
+    // Segunda que precisa acompanhar uma folga de domingo (null = não precisa / já resolvida)
+    const pairedMonday = (p: Profile, d: Day): Day | null => {
+      if (!rules.segundaAposDomingo || d.dateObj.getDay() !== 0) return null;
+      const mon = nextDay(d);
+      if (!mon || isBeforeAdmission(p, mon.dateStr)) return null;
+      const st = statusOf(p, mon);
+      if (st && !WORKED_STATUSES.includes(st)) return null; // segunda já é folga/férias/atestado
+      return mon;
+    };
+
+    const canTakeOff = (p: Profile, d: Day) => {
+      const mon = pairedMonday(p, d);
+      if (!mon) return canTakeOffSingle(p, d);
+      // Domingo + segunda precisam caber juntos
+      return canTakeOffSingle(p, d, [mon.dateStr]) && canTakeOffSingle(p, mon, [d.dateStr]);
+    };
+
+    const markOff = (p: Profile, d: Day) => {
       next[keyOf(p, d)] = normalizeForDay(ST_FOLGA, d.dateObj);
       working[d.dateStr]--;
       if (d.dateObj.getDay() === 0) {
         sundayOffs[d.dateStr]++;
         employeeSundays[p.id]++;
       }
+    };
+
+    const giveOff = (p: Profile, d: Day) => {
+      const mon = pairedMonday(p, d);
+      markOff(p, d);
+      if (mon) markOff(p, mon);
     };
 
     // Dia com mais gente trabalhando primeiro (desempate aleatório)
@@ -708,6 +768,27 @@ function GeradorEscala() {
       if (rules.maxDomingos !== null && s.sundaysOff > rules.maxDomingos) {
         list.push(`${name} tem ${s.sundaysOff} domingos de folga (limite: ${rules.maxDomingos}).`);
       }
+
+      // Sequências de folga e segunda após domingo
+      let run = 0;
+      days.forEach((d, i) => {
+        const off = !isBeforeAdmission(p, d.dateStr) && isOff(p, d.dateStr);
+        run = off ? run + 1 : 0;
+        const nextIsOff = i + 1 < days.length && !isBeforeAdmission(p, days[i + 1].dateStr) && isOff(p, days[i + 1].dateStr);
+        if (rules.semTresSeguidos && off && run >= 3 && !nextIsOff) {
+          const startStr = days[i - run + 1].dateStr;
+          list.push(`${name} tem ${run} dias seguidos de folga a partir de ${formatDisplayDate(startStr).slice(0, 5)}.`);
+        }
+        if (rules.segundaAposDomingo && off && d.dateObj.getDay() === 0 && i + 1 < days.length) {
+          const mon = days[i + 1];
+          const st = cellStatus(p, mon.dateStr);
+          if (!isBeforeAdmission(p, mon.dateStr) && st && WORKED_STATUSES.includes(st)) {
+            list.push(
+              `${name} folga no domingo ${formatDisplayDate(d.dateStr).slice(0, 5)} mas trabalha na segunda ${formatDisplayDate(mon.dateStr).slice(0, 5)}.`
+            );
+          }
+        }
+      });
 
       weeks.forEach((week) => {
         const expected = expectedOffInWeek(p, week);
@@ -1049,7 +1130,7 @@ function GeradorEscala() {
 
               {/* Domingos */}
               <div className="escala-gen-group">
-                <span className="escala-gen-group-title">Domingos</span>
+                <span className="escala-gen-group-title">Regras</span>
                 <label className="escala-toggle-row">
                   <input type="checkbox" checked={garantirDomingo} onChange={(e) => setGarantirDomingo(e.target.checked)} />
                   Garantir ao menos 1 domingo de folga no mês
@@ -1057,6 +1138,18 @@ function GeradorEscala() {
                 <label className="escala-toggle-row">
                   <input type="checkbox" checked={domingoExclusivo} onChange={(e) => setDomingoExclusivo(e.target.checked)} />
                   Impedir que 2 funcionários folguem no mesmo domingo
+                </label>
+                <label className="escala-toggle-row">
+                  <input
+                    type="checkbox"
+                    checked={segundaAposDomingo}
+                    onChange={(e) => setSegundaAposDomingo(e.target.checked)}
+                  />
+                  Quem folgar no domingo folga também na segunda seguinte
+                </label>
+                <label className="escala-toggle-row">
+                  <input type="checkbox" checked={semTresSeguidos} onChange={(e) => setSemTresSeguidos(e.target.checked)} />
+                  Impedir 3 dias seguidos de folga
                 </label>
               </div>
 
