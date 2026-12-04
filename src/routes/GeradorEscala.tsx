@@ -101,13 +101,64 @@ const normalizeForDay = (status: string, dateObj: Date) => {
   return status;
 };
 
+interface GeradorConfig {
+  folgasPorSemana?: string;
+  garantirDomingo?: boolean;
+  maxDomingos?: string;
+  domingoExclusivo?: boolean;
+  minPessoas?: string;
+  diasEvitar?: number[];
+}
+
+const CONFIG_STORAGE_KEY = "gerador-escala-config";
+
+const loadConfig = (): GeradorConfig => {
+  try {
+    const raw = localStorage.getItem(CONFIG_STORAGE_KEY);
+    return raw ? JSON.parse(raw) : {};
+  } catch (e) {
+    return {};
+  }
+};
+
+// "" ou valor inválido = null (regra desligada)
+const parseIntOrNull = (v: string) => {
+  if (v === undefined || v === null || String(v).trim() === "") return null;
+  const n = parseInt(String(v), 10);
+  return Number.isFinite(n) && n >= 0 ? n : null;
+};
+
+type Day = { dateObj: Date; dateStr: string };
+
+// Semanas de segunda a domingo (mesma divisão usada na geração automática).
+// O separador visual fica antes de cada segunda-feira, exceto no dia 1.
+const isWeekStart = (dateObj: Date) => dateObj.getDay() === 1 && dateObj.getDate() !== 1;
+
 const draftStorageKey = (year: number, month: number) =>
   `gerador-escala-rascunho-${year}-${String(month).padStart(2, "0")}`;
 
 interface StoredDraft {
   draft: StatusMap;
   savedAt: string;
+  selectedIds?: string[]; // funcionários escolhidos para a escala do mês
+  placeholders?: { id: string; name: string }[]; // funcionários temporários (só simulação)
 }
+
+// Funcionários temporários existem só no rascunho: nunca são gravados na Frequência
+const TEMP_PREFIX = "temp-";
+const isTemp = (p: { id: string }) => p.id.startsWith(TEMP_PREFIX);
+const displayName = (p: { id: string; name: string }) => (isTemp(p) ? p.name : p.name.split(" ")[0] || p.name);
+
+const makePlaceholder = (id: string, name: string): Profile => ({
+  id,
+  name,
+  short_id: null,
+  email: "",
+  controlar_frequencia: true,
+  folgas_fixas: null,
+  ativo: true,
+  data_registro: null,
+});
 
 function GeradorEscala() {
   const { user } = useAuth();
@@ -116,7 +167,18 @@ function GeradorEscala() {
   const [month, setMonth] = useState<number>(today.getMonth() === 11 ? 1 : today.getMonth() + 2);
   const [year, setYear] = useState<number>(today.getMonth() === 11 ? today.getFullYear() + 1 : today.getFullYear());
 
-  const [profiles, setProfiles] = useState<Profile[]>([]);
+  // Funcionários que podem entrar na escala (ativos, com frequência e sem folga fixa)
+  const [realProfiles, setRealProfiles] = useState<Profile[]>([]);
+  // Funcionários temporários adicionados só para simular a escala
+  const [placeholders, setPlaceholders] = useState<Profile[]>([]);
+  const [newPlaceholderName, setNewPlaceholderName] = useState("");
+  const allProfiles = useMemo(() => [...realProfiles, ...placeholders], [realProfiles, placeholders]);
+  // Funcionários escolhidos para montar a escala deste mês
+  const [selectedIds, setSelectedIds] = useState<string[]>([]);
+  const profiles = useMemo(
+    () => allProfiles.filter((p) => selectedIds.includes(p.id)),
+    [allProfiles, selectedIds]
+  );
   const [dbStatus, setDbStatus] = useState<StatusMap>({});
   const [holidays, setHolidays] = useState<{ [date: string]: string }>({});
   const [draft, setDraft] = useState<StatusMap>({});
@@ -125,9 +187,35 @@ function GeradorEscala() {
   const [error, setError] = useState<string | null>(null);
 
   // Parâmetros da geração automática
-  const [folgasPorSemana, setFolgasPorSemana] = useState<number>(1);
-  const [garantirDomingo, setGarantirDomingo] = useState<boolean>(true);
-  const [diasEvitar, setDiasEvitar] = useState<number[]>([]);
+  // (salvos neste navegador para não precisar digitar de novo a cada mês)
+  const savedConfig = useMemo(() => loadConfig(), []);
+  const [folgasPorSemana, setFolgasPorSemana] = useState<string>(savedConfig.folgasPorSemana ?? "1");
+  const [garantirDomingo, setGarantirDomingo] = useState<boolean>(savedConfig.garantirDomingo ?? true);
+  const [maxDomingos, setMaxDomingos] = useState<string>(savedConfig.maxDomingos ?? ""); // vazio = sem limite
+  const [domingoExclusivo, setDomingoExclusivo] = useState<boolean>(savedConfig.domingoExclusivo ?? false);
+  const [minPessoas, setMinPessoas] = useState<string>(savedConfig.minPessoas ?? ""); // vazio = sem mínimo
+  const [diasEvitar, setDiasEvitar] = useState<number[]>(savedConfig.diasEvitar ?? []);
+
+  useEffect(() => {
+    try {
+      const cfg: GeradorConfig = { folgasPorSemana, garantirDomingo, maxDomingos, domingoExclusivo, minPessoas, diasEvitar };
+      localStorage.setItem(CONFIG_STORAGE_KEY, JSON.stringify(cfg));
+    } catch (e) {
+      // sem localStorage: apenas não guarda as preferências
+    }
+  }, [folgasPorSemana, garantirDomingo, maxDomingos, domingoExclusivo, minPessoas, diasEvitar]);
+
+  // Regras numéricas já interpretadas (null = regra desligada)
+  const rules = useMemo(
+    () => ({
+      folgasPorSemana: Math.max(0, Math.min(7, parseIntOrNull(folgasPorSemana) ?? 0)),
+      maxDomingos: parseIntOrNull(maxDomingos),
+      minPessoas: parseIntOrNull(minPessoas),
+      garantirDomingo,
+      domingoExclusivo,
+    }),
+    [folgasPorSemana, maxDomingos, minPessoas, garantirDomingo, domingoExclusivo]
+  );
 
   const [brush, setBrush] = useState<string>(ST_FOLGA);
   const paintingRef = useRef<{ active: boolean; value: string | null }>({ active: false, value: null });
@@ -146,6 +234,22 @@ function GeradorEscala() {
       return { dateObj, dateStr: getLocalDateString(dateObj) };
     });
   }, [year, month]);
+
+  // Semanas de segunda a domingo (as das pontas do mês podem ser incompletas)
+  const weeks = useMemo(() => {
+    const list: Day[][] = [];
+    days.forEach((d) => {
+      if (list.length === 0 || d.dateObj.getDay() === 1) list.push([]);
+      list[list.length - 1].push(d);
+    });
+    return list;
+  }, [days]);
+
+  // Folgas esperadas para um funcionário numa semana (proporcional nos dias ativos)
+  const expectedOffInWeek = (p: Profile, week: Day[]) => {
+    const activeDays = week.filter((d) => !isBeforeAdmission(p, d.dateStr)).length;
+    return Math.round((rules.folgasPorSemana * activeDays) / 7);
+  };
 
   useEffect(() => {
     if (user) fetchData();
@@ -215,9 +319,13 @@ function GeradorEscala() {
       if (freqRes.error) throw freqRes.error;
       if (feriadosRes.error) throw feriadosRes.error;
 
-      // Mesmo filtro da página Frequência
+      // Mesmo filtro da página Frequência, e só quem não tem folga fixa marcada
+      // (quem tem folga fixa continua seguindo a folga fixa e fica fora da escala)
       const list: Profile[] = (profilesRes.data || []).filter(
-        (p: any) => p.controlar_frequencia !== false && p.ativo !== false
+        (p: any) =>
+          p.controlar_frequencia !== false &&
+          p.ativo !== false &&
+          !(p.folgas_fixas && String(p.folgas_fixas).trim() !== "")
       );
 
       const db: StatusMap = {};
@@ -231,13 +339,27 @@ function GeradorEscala() {
       });
 
       // Começa pelo que a Frequência mostra hoje e aplica o rascunho salvo por cima
-      const base = buildFromFrequencia(list, db);
       let savedAt: string | null = null;
+      let phs: Profile[] = [];
+      let stored: StoredDraft | null = null;
       try {
         const raw = localStorage.getItem(draftStorageKey(year, month));
-        if (raw) {
-          const stored: StoredDraft = JSON.parse(raw);
-          list.forEach((p) => {
+        if (raw) stored = JSON.parse(raw);
+        if (stored && Array.isArray(stored.placeholders)) {
+          phs = stored.placeholders
+            .filter((ph) => ph && typeof ph.id === "string" && ph.id.startsWith(TEMP_PREFIX))
+            .map((ph) => makePlaceholder(ph.id, ph.name || "Temporário"));
+        }
+      } catch (e) {
+        console.warn("Rascunho de escala inválido, ignorando.", e);
+        stored = null;
+      }
+      const combined = [...list, ...phs];
+      const base = buildFromFrequencia(combined, db);
+      let selected: string[] = combined.map((p) => p.id); // por padrão, todos selecionados
+      try {
+        if (stored) {
+          combined.forEach((p) => {
             days.forEach(({ dateStr }) => {
               const key = `${p.id}_${dateStr}`;
               const value = stored.draft?.[key];
@@ -247,12 +369,17 @@ function GeradorEscala() {
             });
           });
           savedAt = stored.savedAt || null;
+          if (Array.isArray(stored.selectedIds)) {
+            selected = stored.selectedIds.filter((id) => combined.some((p) => p.id === id));
+          }
         }
       } catch (e) {
         console.warn("Rascunho de escala inválido, ignorando.", e);
       }
 
-      setProfiles(list);
+      setRealProfiles(list);
+      setPlaceholders(phs);
+      setSelectedIds(selected);
       setDbStatus(db);
       setHolidays(hMap);
       setDraft(base);
@@ -267,21 +394,70 @@ function GeradorEscala() {
 
   // ---------- Rascunho ----------
 
-  const updateDraft = (next: StatusMap) => {
-    setDraft(next);
+  const saveToStorage = (nextDraft: StatusMap, nextSelected: string[], nextPlaceholders: Profile[] = placeholders) => {
     const savedAt = new Date().toISOString();
     try {
-      localStorage.setItem(draftStorageKey(year, month), JSON.stringify({ draft: next, savedAt } as StoredDraft));
+      const payload: StoredDraft = {
+        draft: nextDraft,
+        savedAt,
+        selectedIds: nextSelected,
+        placeholders: nextPlaceholders.map((ph) => ({ id: ph.id, name: ph.name })),
+      };
+      localStorage.setItem(draftStorageKey(year, month), JSON.stringify(payload));
       setDraftSavedAt(savedAt);
     } catch (e) {
       console.warn("Não foi possível salvar o rascunho no navegador.", e);
     }
   };
 
+  const updateDraft = (next: StatusMap) => {
+    setDraft(next);
+    saveToStorage(next, selectedIds);
+  };
+
+  // ---------- Seleção de funcionários ----------
+
+  const updateSelection = (next: string[]) => {
+    setSelectedIds(next);
+    saveToStorage(draft, next);
+  };
+
+  const toggleEmployee = (id: string) => {
+    updateSelection(selectedIds.includes(id) ? selectedIds.filter((x) => x !== id) : [...selectedIds, id]);
+  };
+
+  // ---------- Funcionários temporários ----------
+
+  const addPlaceholder = () => {
+    const name = newPlaceholderName.trim() || `Temporário ${placeholders.length + 1}`;
+    const ph = makePlaceholder(`${TEMP_PREFIX}${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, name);
+    const nextPhs = [...placeholders, ph];
+    const nextSelected = [...selectedIds, ph.id];
+    setPlaceholders(nextPhs);
+    setSelectedIds(nextSelected);
+    setNewPlaceholderName("");
+    saveToStorage(draft, nextSelected, nextPhs);
+  };
+
+  const removePlaceholder = (id: string) => {
+    const nextPhs = placeholders.filter((ph) => ph.id !== id);
+    const nextSelected = selectedIds.filter((x) => x !== id);
+    const nextDraft: StatusMap = {};
+    Object.keys(draft).forEach((k) => {
+      if (!k.startsWith(`${id}_`)) nextDraft[k] = draft[k];
+    });
+    setPlaceholders(nextPhs);
+    setSelectedIds(nextSelected);
+    setDraft(nextDraft);
+    saveToStorage(nextDraft, nextSelected, nextPhs);
+  };
+
   const discardDraft = () => {
     localStorage.removeItem(draftStorageKey(year, month));
     setDraftSavedAt(null);
-    setDraft(buildFromFrequencia(profiles, dbStatus));
+    setPlaceholders([]);
+    setDraft(buildFromFrequencia(realProfiles, dbStatus));
+    setSelectedIds(realProfiles.map((p) => p.id));
   };
 
   // ---------- Edição manual ----------
@@ -327,125 +503,118 @@ function GeradorEscala() {
     return next;
   };
 
-  const handleUseFixedOffDays = () => {
-    updateDraft(
-      resetEditable((p, dateObj) => {
-        const fixed = p.folgas_fixas ? p.folgas_fixas.split(",") : [];
-        return fixed.includes(String(dateObj.getDay())) ? ST_FOLGA : ST_TRABALHADO;
-      })
-    );
-  };
-
   const handleClearAll = () => {
     updateDraft(resetEditable(() => ST_TRABALHADO));
   };
 
   /*
-   * Geração automática:
-   * - Divide o mês em semanas de segunda a domingo.
-   * - Cada funcionário recebe N folgas por semana (proporcional nas semanas incompletas
-   *   do começo e do fim do mês). Dias já travados sem trabalho (Atestado, Férias...)
-   *   contam como folga da semana.
-   * - Cada folga vai para o dia da semana com menos gente de folga, para equilibrar a
-   *   cobertura das lojas, evitando os dias marcados em "Evitar folga em".
-   * - Se "garantir domingo" estiver marcado, quem ficou sem domingo de folga no mês
-   *   troca uma folga da semana por um domingo.
+   * Geração automática (gulosa, respeitando as regras configuradas):
+   * 1. Zera as células editáveis para Trabalhado.
+   * 2. Se "garantir domingo" estiver ligado, dá primeiro um domingo de folga para cada
+   *    funcionário, no domingo com menos gente de folga.
+   * 3. Completa as folgas de cada semana (segunda a domingo), uma rodada por vez entre
+   *    todos os funcionários, sempre no dia com mais gente trabalhando e evitando os
+   *    dias marcados em "Evitar folga em" quando der.
+   * Em todos os passos uma folga só é dada se:
+   *   - o dia continua com pelo menos o mínimo de pessoas trabalhando;
+   *   - no domingo, o funcionário não passa do limite de domingos do mês;
+   *   - no domingo, com "impedir 2 no mesmo domingo", ninguém mais folga nesse domingo.
+   * Dias travados sem trabalho (Atestado, Férias...) contam como folga da semana.
+   * O que não der para cumprir aparece nos avisos.
    */
   const handleAutoGenerate = () => {
     const next: StatusMap = resetEditable(() => ST_TRABALHADO);
-    const offCount: { [dateStr: string]: number } = {};
-    days.forEach(({ dateStr }) => (offCount[dateStr] = 0));
+    const keyOf = (p: Profile, d: Day) => `${p.id}_${d.dateStr}`;
+    const statusOf = (p: Profile, d: Day) =>
+      isLocked(p, d.dateStr) ? dbStatus[keyOf(p, d)] : next[keyOf(p, d)] || ST_TRABALHADO;
 
-    // Conta folgas travadas já existentes para equilibrar a cobertura
-    profiles.forEach((p) => {
-      days.forEach(({ dateStr }) => {
-        if (isLocked(p, dateStr) && !isBeforeAdmission(p, dateStr)) {
-          const st = dbStatus[`${p.id}_${dateStr}`];
-          if (!WORKED_STATUSES.includes(st)) offCount[dateStr]++;
-        }
-      });
-    });
-
-    // Agrupa os dias por semana (segunda a domingo)
-    const weeks: { dateObj: Date; dateStr: string }[][] = [];
+    // Contadores do mês
+    const working: { [dateStr: string]: number } = {};
+    const sundayOffs: { [dateStr: string]: number } = {}; // folgas de escala por domingo
+    const employeeSundays: { [id: string]: number } = {};
     days.forEach((d) => {
-      if (weeks.length === 0 || d.dateObj.getDay() === 1) weeks.push([]);
-      weeks[weeks.length - 1].push(d);
+      working[d.dateStr] = profiles.filter((p) => {
+        if (isBeforeAdmission(p, d.dateStr)) return false;
+        const st = statusOf(p, d);
+        return !!st && WORKED_STATUSES.includes(st);
+      }).length;
+      sundayOffs[d.dateStr] = 0;
     });
+    profiles.forEach((p) => (employeeSundays[p.id] = 0));
 
-    const shuffled = [...profiles].sort(() => Math.random() - 0.5);
+    const canTakeOff = (p: Profile, d: Day) => {
+      if (isLocked(p, d.dateStr)) return false;
+      if (next[keyOf(p, d)] !== ST_TRABALHADO) return false;
+      if (rules.minPessoas !== null && working[d.dateStr] - 1 < rules.minPessoas) return false;
+      if (d.dateObj.getDay() === 0) {
+        if (rules.maxDomingos !== null && employeeSundays[p.id] >= rules.maxDomingos) return false;
+        if (rules.domingoExclusivo && sundayOffs[d.dateStr] > 0) return false;
+      }
+      return true;
+    };
 
-    const pickDay = (candidates: { dateObj: Date; dateStr: string }[]) => {
-      let best: { dateObj: Date; dateStr: string } | null = null;
-      let bestScore = Infinity;
+    const giveOff = (p: Profile, d: Day) => {
+      next[keyOf(p, d)] = normalizeForDay(ST_FOLGA, d.dateObj);
+      working[d.dateStr]--;
+      if (d.dateObj.getDay() === 0) {
+        sundayOffs[d.dateStr]++;
+        employeeSundays[p.id]++;
+      }
+    };
+
+    // Dia com mais gente trabalhando primeiro (desempate aleatório)
+    const pickDay = (candidates: Day[]) => {
+      let best: Day | null = null;
+      let bestScore = -Infinity;
       candidates.forEach((c) => {
-        const score = offCount[c.dateStr] + Math.random() * 0.5; // desempate aleatório
-        if (score < bestScore) {
+        const score = working[c.dateStr] + Math.random() * 0.5;
+        if (score > bestScore) {
           bestScore = score;
           best = c;
         }
       });
-      return best as { dateObj: Date; dateStr: string } | null;
+      return best as Day | null;
     };
 
-    weeks.forEach((week) => {
-      shuffled.forEach((p) => {
-        const editable = week.filter((d) => !isLocked(p, d.dateStr));
-        if (editable.length === 0) return;
+    const shuffled = [...profiles].sort(() => Math.random() - 0.5);
 
-        const lockedOff = week.filter(
-          (d) =>
-            !isBeforeAdmission(p, d.dateStr) &&
-            isLocked(p, d.dateStr) &&
-            !WORKED_STATUSES.includes(dbStatus[`${p.id}_${d.dateStr}`])
-        ).length;
-
-        const activeDays = week.filter((d) => !isBeforeAdmission(p, d.dateStr)).length;
-        let needed = Math.round((folgasPorSemana * activeDays) / 7) - lockedOff;
-        needed = Math.min(needed, editable.length);
-
-        for (let i = 0; i < needed; i++) {
-          const free = editable.filter((d) => next[`${p.id}_${d.dateStr}`] === ST_TRABALHADO);
-          const preferred = free.filter((d) => !diasEvitar.includes(d.dateObj.getDay()));
-          const chosen = pickDay(preferred.length > 0 ? preferred : free);
-          if (!chosen) break;
-          next[`${p.id}_${chosen.dateStr}`] = normalizeForDay(ST_FOLGA, chosen.dateObj);
-          offCount[chosen.dateStr]++;
-        }
-      });
-    });
-
-    if (garantirDomingo) {
+    // Passo 2: domingo garantido
+    if (rules.garantirDomingo) {
       shuffled.forEach((p) => {
         const sundays = days.filter((d) => d.dateObj.getDay() === 0 && !isBeforeAdmission(p, d.dateStr));
-        const hasSundayOff = sundays.some((d) => {
-          const st = next[`${p.id}_${d.dateStr}`] ?? dbStatus[`${p.id}_${d.dateStr}`];
-          return st && !WORKED_STATUSES.includes(st);
+        const alreadyOff = sundays.some((d) => {
+          const st = statusOf(p, d);
+          return !!st && !WORKED_STATUSES.includes(st);
         });
-        if (hasSundayOff) return;
-
-        const candidates = sundays.filter(
-          (d) => !isLocked(p, d.dateStr) && next[`${p.id}_${d.dateStr}`] === ST_TRABALHADO
-        );
-        const sunday = pickDay(candidates);
-        if (!sunday) return;
-
-        next[`${p.id}_${sunday.dateStr}`] = ST_DOMINGO;
-        offCount[sunday.dateStr]++;
-
-        // Remove uma folga da mesma semana (segunda a sábado anteriores ao domingo)
-        const week = weeks.find((w) => w.some((d) => d.dateStr === sunday.dateStr)) || [];
-        const weekOffs = week.filter(
-          (d) => d.dateStr !== sunday.dateStr && next[`${p.id}_${d.dateStr}`] === ST_FOLGA && !isLocked(p, d.dateStr)
-        );
-        if (weekOffs.length > 0) {
-          // Devolve a folga do dia com mais gente de folga
-          const remove = weekOffs.sort((a, b) => offCount[b.dateStr] - offCount[a.dateStr])[0];
-          next[`${p.id}_${remove.dateStr}`] = ST_TRABALHADO;
-          offCount[remove.dateStr]--;
-        }
+        if (alreadyOff) return;
+        const chosen = pickDay(sundays.filter((d) => canTakeOff(p, d)));
+        if (chosen) giveOff(p, chosen);
       });
     }
+
+    // Passo 3: completa as folgas de cada semana
+    weeks.forEach((week) => {
+      const needed: { [id: string]: number } = {};
+      profiles.forEach((p) => {
+        const offAlready = week.filter((d) => {
+          if (isBeforeAdmission(p, d.dateStr)) return false;
+          const st = statusOf(p, d);
+          return !!st && !WORKED_STATUSES.includes(st);
+        }).length;
+        needed[p.id] = Math.max(0, expectedOffInWeek(p, week) - offAlready);
+      });
+
+      const maxRounds = Math.max(0, ...Object.values(needed));
+      for (let round = 0; round < maxRounds; round++) {
+        shuffled.forEach((p) => {
+          if (needed[p.id] <= round) return;
+          const candidates = week.filter((d) => canTakeOff(p, d));
+          const preferred = candidates.filter((d) => !diasEvitar.includes(d.dateObj.getDay()));
+          const chosen = pickDay(preferred.length > 0 ? preferred : candidates);
+          if (chosen) giveOff(p, chosen);
+        });
+      }
+    });
 
     updateDraft(next);
   };
@@ -486,6 +655,7 @@ function GeradorEscala() {
   const pendingChanges = useMemo(() => {
     const list: { profile: Profile; dateObj: Date; dateStr: string; from: string; to: string; isNew: boolean }[] = [];
     profiles.forEach((p) => {
+      if (isTemp(p)) return; // temporários nunca vão para a Frequência
       days.forEach(({ dateObj, dateStr }) => {
         if (isLocked(p, dateStr)) return;
         const key = `${p.id}_${dateStr}`;
@@ -517,26 +687,63 @@ function GeradorEscala() {
     [profiles, days, dbStatus]
   );
 
+  // Regras que a escala atual (gerada ou ajustada à mão) não cumpre
   const warnings = useMemo(() => {
     const list: string[] = [];
+    const isOff = (p: Profile, dateStr: string) => {
+      const st = cellStatus(p, dateStr);
+      return !!st && OFF_STATUSES.includes(st);
+    };
+
     profiles.forEach((p) => {
       const s = employeeSummary(p);
-      const firstName = p.name.split(" ")[0] || p.name;
+      const name = displayName(p);
       const activeDays = days.filter((d) => !isBeforeAdmission(p, d.dateStr)).length;
       if (activeDays === 0) return;
-      if (s.sundaysOff === 0 && days.some((d) => d.dateObj.getDay() === 0 && !isBeforeAdmission(p, d.dateStr))) {
-        list.push(`${firstName} está sem domingo de folga no mês.`);
+
+      const hasSunday = days.some((d) => d.dateObj.getDay() === 0 && !isBeforeAdmission(p, d.dateStr));
+      if (rules.garantirDomingo && hasSunday && s.sundaysOff === 0) {
+        list.push(`${name} está sem domingo de folga no mês.`);
       }
-      if (s.off === 0) list.push(`${firstName} está sem nenhuma folga no mês.`);
+      if (rules.maxDomingos !== null && s.sundaysOff > rules.maxDomingos) {
+        list.push(`${name} tem ${s.sundaysOff} domingos de folga (limite: ${rules.maxDomingos}).`);
+      }
+
+      weeks.forEach((week) => {
+        const expected = expectedOffInWeek(p, week);
+        if (expected === 0) return;
+        const offs = week.filter((d) => {
+          if (isBeforeAdmission(p, d.dateStr)) return false;
+          const st = cellStatus(p, d.dateStr);
+          return !!st && !WORKED_STATUSES.includes(st);
+        }).length;
+        if (offs < expected) {
+          const first = week[0].dateStr;
+          const last = week[week.length - 1].dateStr;
+          list.push(
+            `${name} tem ${offs} de ${expected} folga(s) na semana de ${formatDisplayDate(first).slice(0, 5)} a ${formatDisplayDate(last).slice(0, 5)}.`
+          );
+        }
+      });
     });
+
     days.forEach(({ dateObj, dateStr }) => {
-      if (profiles.length > 0 && workingOnDay(dateStr) === 0) {
-        list.push(`${formatDisplayDate(dateStr)} (${WEEKDAYS_SHORT[dateObj.getDay()]}) está sem ninguém trabalhando.`);
+      if (profiles.length === 0) return;
+      const label = `${formatDisplayDate(dateStr).slice(0, 5)} (${WEEKDAYS_SHORT[dateObj.getDay()]})`;
+      const n = workingOnDay(dateStr);
+      if (rules.minPessoas !== null && n < rules.minPessoas) {
+        list.push(`${label} tem ${n} pessoa(s) trabalhando (mínimo: ${rules.minPessoas}).`);
+      } else if (rules.minPessoas === null && n === 0) {
+        list.push(`${label} está sem ninguém trabalhando.`);
+      }
+      if (rules.domingoExclusivo && dateObj.getDay() === 0) {
+        const offs = profiles.filter((p) => !isBeforeAdmission(p, dateStr) && isOff(p, dateStr)).length;
+        if (offs > 1) list.push(`${label} tem ${offs} funcionários de folga no mesmo domingo.`);
       }
     });
     return list;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [profiles, days, draft, dbStatus]);
+  }, [profiles, days, weeks, draft, dbStatus, rules]);
 
   // ---------- Aprovação ----------
 
@@ -620,7 +827,10 @@ function GeradorEscala() {
         <div className="frequencia-header">
           <div className="frequencia-title-group">
             <h1>Gerador de Escala</h1>
-            <p>Monte as folgas do mês e, ao aprovar, a escala é gravada automaticamente na Frequência.</p>
+            <p>
+              Monte as folgas do mês dos funcionários sem folga fixa e, ao aprovar, a escala é gravada automaticamente na
+              Frequência.
+            </p>
           </div>
 
           <div className="escala-header-actions">
@@ -699,48 +909,178 @@ function GeradorEscala() {
         </div>
 
         {/* Geração automática e pincel */}
+        {/* Passo 1: funcionários da escala */}
+        {!loading && !error && (
+          <div className="escala-panel escala-employees-panel">
+            <div className="escala-employees-header">
+              <h3>
+                <Icons.BsPeople /> Funcionários da escala
+                <span className="escala-employees-count">
+                  {selectedIds.length} de {allProfiles.length} selecionado(s)
+                </span>
+              </h3>
+              {allProfiles.length > 0 && (
+                <div className="escala-employees-actions">
+                  <button className="escala-link-btn" onClick={() => updateSelection(allProfiles.map((p) => p.id))}>
+                    Marcar todos
+                  </button>
+                  <button className="escala-link-btn" onClick={() => updateSelection([])}>
+                    Desmarcar todos
+                  </button>
+                </div>
+              )}
+            </div>
+            <p className="escala-panel-hint">
+              {realProfiles.length === 0
+                ? "Nenhum funcionário disponível. Aparecem aqui só os funcionários ativos, com controle de frequência e sem folga fixa marcada no cadastro."
+                : "Escolha quem entra na escala deste mês. Só os selecionados aparecem na grade, entram na geração automática e são gravados na Frequência ao aprovar."}
+            </p>
+            <div className="escala-employee-chips">
+              {allProfiles.map((p) => {
+                const checked = selectedIds.includes(p.id);
+                const temp = isTemp(p);
+                return (
+                  <label
+                    key={p.id}
+                    className={`escala-employee-chip ${checked ? "active" : ""} ${temp ? "temp" : ""}`}
+                    title={temp ? `${p.name} (temporário, não é gravado na Frequência)` : p.name}
+                  >
+                    <input type="checkbox" checked={checked} onChange={() => toggleEmployee(p.id)} />
+                    {displayName(p)}
+                    {temp && <span className="escala-temp-badge">temp.</span>}
+                    {temp && (
+                      <button
+                        type="button"
+                        className="escala-chip-remove"
+                        title="Remover temporário"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          removePlaceholder(p.id);
+                        }}
+                      >
+                        <Icons.BsX />
+                      </button>
+                    )}
+                  </label>
+                );
+              })}
+            </div>
+            <form
+              className="escala-placeholder-form"
+              onSubmit={(e) => {
+                e.preventDefault();
+                addPlaceholder();
+              }}
+            >
+              <input
+                type="text"
+                className="escala-placeholder-input"
+                placeholder={`Temporário ${placeholders.length + 1}`}
+                value={newPlaceholderName}
+                maxLength={40}
+                onChange={(e) => setNewPlaceholderName(e.target.value)}
+              />
+              <button type="submit" className="escala-btn">
+                <Icons.BsPersonPlus /> Adicionar temporário
+              </button>
+              <span className="escala-panel-hint">
+                Temporários servem só para simular a escala: entram na grade e nos totais, mas nunca são gravados na
+                Frequência.
+              </span>
+            </form>
+          </div>
+        )}
+
         <div className="escala-panels">
           <div className="escala-panel">
             <h3>
               <Icons.BsMagic /> Gerar automaticamente
             </h3>
-            <div className="escala-field-row">
-              <label>
-                Folgas por semana
-                <select
-                  className="frequencia-select"
-                  value={folgasPorSemana}
-                  onChange={(e) => setFolgasPorSemana(Number(e.target.value))}
-                >
-                  <option value={1}>1</option>
-                  <option value={2}>2</option>
-                </select>
-              </label>
-              <label className="escala-checkbox">
-                <input type="checkbox" checked={garantirDomingo} onChange={(e) => setGarantirDomingo(e.target.checked)} />
-                Garantir ao menos 1 domingo de folga no mês
-              </label>
-            </div>
-            <div className="escala-field-row">
-              <span className="escala-field-label">Evitar folga em:</span>
-              <div className="escala-weekday-chips">
-                {[1, 2, 3, 4, 5, 6, 0].map((wd) => (
-                  <button
-                    key={wd}
-                    className={`escala-chip ${diasEvitar.includes(wd) ? "active" : ""}`}
-                    onClick={() => toggleDiaEvitar(wd)}
-                  >
-                    {WEEKDAYS_SHORT[wd]}
-                  </button>
-                ))}
+            <div className="escala-gen-layout">
+              {/* Quantidades */}
+              <div className="escala-gen-group">
+                <span className="escala-gen-group-title">Quantidades</span>
+                <div className="escala-num-fields">
+                  <label className="escala-num-field">
+                    <input
+                      type="number"
+                      min={0}
+                      max={7}
+                      className="escala-number-input"
+                      value={folgasPorSemana}
+                      onChange={(e) => setFolgasPorSemana(e.target.value)}
+                    />
+                    <span>
+                      <strong>Folgas por semana</strong>
+                      <small>por funcionário</small>
+                    </span>
+                  </label>
+                  <label className="escala-num-field">
+                    <input
+                      type="number"
+                      min={0}
+                      max={5}
+                      className="escala-number-input"
+                      placeholder="—"
+                      value={maxDomingos}
+                      onChange={(e) => setMaxDomingos(e.target.value)}
+                    />
+                    <span>
+                      <strong>Máx. de domingos de folga</strong>
+                      <small>por funcionário no mês · vazio = sem limite</small>
+                    </span>
+                  </label>
+                  <label className="escala-num-field">
+                    <input
+                      type="number"
+                      min={0}
+                      className="escala-number-input"
+                      placeholder="—"
+                      value={minPessoas}
+                      onChange={(e) => setMinPessoas(e.target.value)}
+                    />
+                    <span>
+                      <strong>Mínimo de pessoas na loja</strong>
+                      <small>por dia · vazio = sem mínimo</small>
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              {/* Domingos */}
+              <div className="escala-gen-group">
+                <span className="escala-gen-group-title">Domingos</span>
+                <label className="escala-toggle-row">
+                  <input type="checkbox" checked={garantirDomingo} onChange={(e) => setGarantirDomingo(e.target.checked)} />
+                  Garantir ao menos 1 domingo de folga no mês
+                </label>
+                <label className="escala-toggle-row">
+                  <input type="checkbox" checked={domingoExclusivo} onChange={(e) => setDomingoExclusivo(e.target.checked)} />
+                  Impedir que 2 funcionários folguem no mesmo domingo
+                </label>
+              </div>
+
+              {/* Dias a evitar */}
+              <div className="escala-gen-group">
+                <span className="escala-gen-group-title">Evitar folga em</span>
+                <div className="escala-weekday-chips">
+                  {[1, 2, 3, 4, 5, 6, 0].map((wd) => (
+                    <button
+                      key={wd}
+                      className={`escala-chip ${diasEvitar.includes(wd) ? "active" : ""}`}
+                      onClick={() => toggleDiaEvitar(wd)}
+                    >
+                      {WEEKDAYS_SHORT[wd]}
+                    </button>
+                  ))}
+                </div>
+                <small className="escala-gen-hint">Usado só se houver outro dia possível na semana.</small>
               </div>
             </div>
-            <div className="escala-field-row">
+
+            <div className="escala-gen-actions">
               <button className="escala-btn escala-btn-primary" onClick={handleAutoGenerate} disabled={loading}>
                 <Icons.BsMagic /> Gerar escala
-              </button>
-              <button className="escala-btn" onClick={handleUseFixedOffDays} disabled={loading} title="Preenche com as folgas fixas semanais do cadastro">
-                <Icons.BsCalendarWeek /> Usar folgas fixas atuais
               </button>
               <button className="escala-btn" onClick={handleClearAll} disabled={loading}>
                 <Icons.BsEraser /> Limpar folgas
@@ -748,31 +1088,22 @@ function GeradorEscala() {
             </div>
           </div>
 
-          <div className="escala-panel">
-            <h3>
-              <Icons.BsBrush /> Ajuste manual
-            </h3>
-            <p className="escala-panel-hint">
-              Escolha o status e clique nas células (ou clique e arraste). Clicar de novo volta para Trabalhado.
-            </p>
-            <div className="escala-brushes">
-              {BRUSHES.map((b) => (
-                <button
-                  key={b.value}
-                  className={`escala-brush ${STATUS_INFO[b.value].className} ${brush === b.value ? "active" : ""}`}
-                  onClick={() => setBrush(b.value)}
-                  title={b.hint || b.label}
-                >
-                  <strong>{STATUS_INFO[b.value].short}</strong> {b.label}
-                </button>
-              ))}
-            </div>
-            <p className="escala-panel-hint">
-              <Icons.BsLockFill /> Dias já lançados na Frequência com Atestado, Férias, Falta e similares ficam travados
-              e não são alterados pela escala{lockedCount > 0 ? ` (${lockedCount} neste mês)` : ""}.
-            </p>
-          </div>
         </div>
+
+        {/* Avisos de regras não cumpridas */}
+        {!loading && !error && profiles.length > 0 && warnings.length > 0 && (
+          <div className="escala-warnings-box">
+            <strong>
+              <Icons.BsExclamationTriangleFill /> {warnings.length} regra(s) não cumprida(s) nesta escala
+            </strong>
+            <ul>
+              {warnings.slice(0, 10).map((w) => (
+                <li key={w}>{w}</li>
+              ))}
+              {warnings.length > 10 && <li>e mais {warnings.length - 10} aviso(s).</li>}
+            </ul>
+          </div>
+        )}
 
         {/* Grade */}
         {loading ? (
@@ -796,7 +1127,10 @@ function GeradorEscala() {
           <div className="frequencia-table-wrapper escala-state">
             <div className="empty-state">
               <Icons.BsPeople style={{ fontSize: "3rem", marginBottom: "12px" }} />
-              <p>Nenhum funcionário com controle de frequência ativo.</p>
+              <p>Nenhum funcionário selecionado.</p>
+              <p style={{ fontSize: "1.3rem", marginTop: "4px" }}>
+                Marque acima quem entra na escala deste mês.
+              </p>
             </div>
           </div>
         ) : (
@@ -808,6 +1142,7 @@ function GeradorEscala() {
                   {days.map(({ dateObj, dateStr }) => {
                     const classes = ["date-col"];
                     if (dateObj.getDay() === 0) classes.push("sunday-col");
+                    if (isWeekStart(dateObj)) classes.push("week-start");
                     if (dateStr === todayStr) classes.push("today-col");
                     if (holidays[dateStr]) classes.push("holiday-col");
                     return (
@@ -824,16 +1159,19 @@ function GeradorEscala() {
               </thead>
               <tbody>
                 {profiles.map((p) => {
-                  const firstName = p.name.split(" ")[0] || p.name;
+                  const firstName = displayName(p);
                   const s = employeeSummary(p);
+                  const temp = isTemp(p);
                   return (
-                    <tr key={p.id}>
-                      <td className="sticky-name" title={p.name}>
+                    <tr key={p.id} className={temp ? "escala-temp-row" : ""}>
+                      <td className="sticky-name" title={temp ? `${p.name} (temporário, não é gravado)` : p.name}>
                         {firstName}
+                        {temp && <span className="escala-temp-badge">temp.</span>}
                       </td>
                       {days.map(({ dateObj, dateStr }) => {
                         const tdClasses: string[] = [];
                         if (dateObj.getDay() === 0) tdClasses.push("sunday-col");
+                        if (isWeekStart(dateObj)) tdClasses.push("week-start");
                         if (dateStr === todayStr) tdClasses.push("today-col");
                         if (holidays[dateStr]) tdClasses.push("holiday-col");
 
@@ -882,7 +1220,7 @@ function GeradorEscala() {
                   {days.map(({ dateObj, dateStr }) => {
                     const n = workingOnDay(dateStr);
                     return (
-                      <td key={dateStr} className={`escala-coverage ${dateObj.getDay() === 0 ? "sunday-col" : ""} ${n === 0 ? "warn" : ""}`}>
+                      <td key={dateStr} className={`escala-coverage ${dateObj.getDay() === 0 ? "sunday-col" : ""} ${isWeekStart(dateObj) ? "week-start" : ""} ${n === 0 ? "warn" : ""}`}>
                         {n}
                       </td>
                     );
@@ -891,6 +1229,34 @@ function GeradorEscala() {
                 </tr>
               </tfoot>
             </table>
+          </div>
+        )}
+
+        {/* Ajuste manual (abaixo da tabela) */}
+        {!loading && !error && profiles.length > 0 && (
+          <div className="escala-panel escala-manual-panel">
+            <h3>
+              <Icons.BsBrush /> Ajuste manual
+            </h3>
+            <p className="escala-panel-hint">
+              Escolha o status e clique nas células (ou clique e arraste). Clicar de novo volta para Trabalhado.
+            </p>
+            <div className="escala-brushes">
+              {BRUSHES.map((b) => (
+                <button
+                  key={b.value}
+                  className={`escala-brush ${STATUS_INFO[b.value].className} ${brush === b.value ? "active" : ""}`}
+                  onClick={() => setBrush(b.value)}
+                  title={b.hint || b.label}
+                >
+                  <strong>{STATUS_INFO[b.value].short}</strong> {b.label}
+                </button>
+              ))}
+            </div>
+            <p className="escala-panel-hint">
+              <Icons.BsLockFill /> Dias já lançados na Frequência com Atestado, Férias, Falta e similares ficam travados
+              e não são alterados pela escala{lockedCount > 0 ? ` (${lockedCount} neste mês)` : ""}.
+            </p>
           </div>
         )}
 
@@ -928,6 +1294,11 @@ function GeradorEscala() {
                   )}
                   . Os demais apenas registram explicitamente o que hoje é calculado pela folga fixa.
                 </p>
+                {placeholders.some((ph) => selectedIds.includes(ph.id)) && (
+                  <p className="escala-modal-note">
+                    <Icons.BsPersonDash /> Os funcionários temporários não serão gravados na Frequência.
+                  </p>
+                )}
                 {lockedCount > 0 && (
                   <p className="escala-modal-note">
                     <Icons.BsLockFill /> {lockedCount} dia(s) com Atestado, Férias, Falta e similares serão mantidos como estão.

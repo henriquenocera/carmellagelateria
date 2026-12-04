@@ -444,3 +444,295 @@
   gap: 12px;
   margin-top: 20px;
 }
+
+/* Seleção de funcionários */
+.escala-employees-panel {
+  margin-bottom: 16px;
+}
+
+.escala-employees-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.escala-employees-count {
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-left: 4px;
+}
+
+.escala-employees-actions {
+  display: flex;
+  gap: 16px;
+  font-size: 1.3rem;
+}
+
+.escala-employee-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.escala-employee-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  border: 1px solid var(--border-color);
+  background-color: #fff;
+  font-size: 1.35rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  user-select: none;
+  transition: var(--transition);
+}
+
+.escala-employee-chip input {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--primary-color);
+  cursor: pointer;
+}
+
+.escala-employee-chip.active {
+  background-color: #f7f1eb;
+  border-color: var(--primary-color);
+  color: var(--secondary-color);
+  font-weight: 600;
+}
+
+/* Funcionários temporários (simulação) */
+.escala-employee-chip.temp {
+  border-style: dashed;
+}
+
+.escala-temp-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 10px;
+  background-color: #e0e7ff;
+  color: #4338ca;
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  vertical-align: middle;
+}
+
+.escala-chip-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 2px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  font-size: 1.7rem;
+  cursor: pointer;
+}
+
+.escala-chip-remove:hover {
+  color: #b91c1c;
+}
+
+.escala-placeholder-form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.escala-placeholder-input {
+  padding: 8px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 1.35rem;
+  color: var(--text-dark);
+  min-width: 200px;
+}
+
+.escala-placeholder-input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+}
+
+.frequencia-table.transposed.escala-table tr.escala-temp-row td.sticky-name {
+  background-color: #f5f7ff;
+  font-style: italic;
+}
+
+/* Separador de semanas (antes de cada segunda-feira) */
+.frequencia-table.transposed.escala-table th.week-start,
+.frequencia-table.transposed.escala-table td.week-start {
+  border-left: 3px solid #8b6b4a !important;
+}
+
+/* Regras da geração automática */
+.escala-rules-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+
+.escala-rules-grid label {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 1.3rem;
+  color: var(--text-dark);
+  font-weight: 500;
+}
+
+.escala-number-input {
+  width: 110px;
+  padding: 8px 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 1.5rem;
+  color: var(--text-dark);
+  background-color: #fff;
+}
+
+.escala-number-input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+}
+
+.escala-number-input::placeholder {
+  font-size: 1.25rem;
+  color: #9ca3af;
+}
+
+/* Avisos acima da grade */
+.escala-warnings-box {
+  background-color: #fff7ed;
+  border: 1px solid #fed7aa;
+  color: #9a3412;
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  font-size: 1.35rem;
+}
+
+.escala-warnings-box strong {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.escala-warnings-box ul {
+  margin: 6px 0 0 0;
+  padding-left: 22px;
+  line-height: 1.6;
+}
+
+/* Gerar automaticamente ocupa a largura toda; Ajuste manual fica abaixo da tabela */
+.escala-panels {
+  grid-template-columns: 1fr;
+}
+
+.escala-manual-panel {
+  margin-top: 16px;
+}
+
+/* Layout compacto do "Gerar automaticamente" */
+.escala-gen-layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.escala-gen-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 16px;
+  background-color: #fbf8f4;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+}
+
+.escala-gen-group {
+  flex: 1 1 300px;
+}
+
+.escala-gen-group-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--text-muted);
+}
+
+.escala-num-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.escala-num-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: text;
+}
+
+.escala-num-field .escala-number-input {
+  width: 64px;
+  text-align: center;
+  font-weight: 700;
+  padding: 6px 4px;
+}
+
+.escala-num-field span {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.escala-num-field strong {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.escala-num-field small,
+.escala-gen-hint {
+  font-size: 1.15rem;
+  color: var(--text-muted);
+}
+
+.escala-toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.35rem;
+  color: var(--text-dark);
+  cursor: pointer;
+}
+
+.escala-toggle-row input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--primary-color);
+  cursor: pointer;
+}
+
+.escala-gen-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 4px;
+}
