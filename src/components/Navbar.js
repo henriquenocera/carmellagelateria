@@ -127,6 +127,7 @@ const MENU_CONFIG = [
       { title: "Histórico de Vales", subtitle: "VT / VR", subtitleColor: "#10b981", path: "/historico-vt-vr", adminOnly: true },
       { title: "Funcionários", path: "/funcionarios" },
       { title: "Frequência", path: "/frequencia" },
+      { title: "Gerador de Escala", path: "/gerador-escala" },
     ]
   },
   {

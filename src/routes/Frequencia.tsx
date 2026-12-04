@@ -60,6 +60,9 @@ function Frequencia() {
   
   const [showStatusLegendModal, setShowStatusLegendModal] = useState(false);
 
+  // Visualização invertida: dias como colunas e funcionários como linhas (não é salva, volta ao padrão ao recarregar)
+  const [isTransposed, setIsTransposed] = useState(false);
+
   interface CommentData {
     text: string;
     created_by: string;
@@ -106,13 +109,20 @@ function Frequencia() {
   useEffect(() => {
     if (!loading && profiles.length > 0) {
       setTimeout(() => {
-        const todayRow = document.querySelector('.frequencia-table tr.today');
-        if (todayRow) {
-          todayRow.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (isTransposed) {
+          const todayCol = document.querySelector('.frequencia-table th.today-col');
+          if (todayCol) {
+            todayCol.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+          }
+        } else {
+          const todayRow = document.querySelector('.frequencia-table tr.today');
+          if (todayRow) {
+            todayRow.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
         }
       }, 300);
     }
-  }, [loading, month, year, profiles.length]);
+  }, [loading, month, year, profiles.length, isTransposed]);
 
   async function checkAccess() {
     if (!user) return;
@@ -445,10 +455,7 @@ function Frequencia() {
     
     if (month === currentMonth && year === currentYear) {
       // Já está no mês atual, só faz o scroll
-      const todayRow = document.querySelector('.frequencia-table tr.today');
-      if (todayRow) {
-        todayRow.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
+      scrollToToday();
     } else {
       // Muda para o mês atual, e o useEffect vai cuidar de fazer o scroll quando carregar
       setMonth(currentMonth);
@@ -567,6 +574,117 @@ function Frequencia() {
 
   const todayStr = getLocalDateString(today);
 
+  // Renderiza uma célula de frequência (dropdown + comentário). Usada nas duas visualizações da tabela.
+  const renderAttendanceCell = (p: Profile, dateObj: Date, dateStr: string, isNearBottom: boolean, cellKeyReact: string, extraClassName?: string) => {
+    const cellKey = `${p.id}_${dateStr}`;
+    const weekdayVal = String(dateObj.getDay());
+    const fixedOffDays = p.folgas_fixas ? p.folgas_fixas.split(",") : [];
+    const isFixedOff = fixedOffDays.includes(weekdayVal);
+    const defaultStatus = isFixedOff ? "Folga Fixa Semanal" : "Trabalhado";
+
+    const currentVal = attendance[cellKey] || defaultStatus;
+    const selectedOption = STATUS_OPTIONS.find((opt) => opt.value === currentVal);
+    const comment = comments[cellKey];
+
+    const regDate = p.data_registro;
+    const isBeforeRegistration = regDate && dateStr < regDate;
+
+    if (isBeforeRegistration) {
+      return (
+        <td key={cellKeyReact} className={extraClassName} style={{ backgroundColor: "#f3f4f6", color: "#9ca3af", textAlign: "center", verticalAlign: "middle", fontSize: "1.2rem", fontWeight: 500 }}>
+          -
+        </td>
+      );
+    }
+
+    return (
+      <td key={cellKeyReact} className={extraClassName}>
+        <div 
+          className="cell-select-wrapper"
+          onMouseEnter={() => setHoveredCell({ employeeId: p.id, date: dateStr })}
+          onMouseLeave={() => setHoveredCell(null)}
+        >
+          <select
+            className={`cell-select ${selectedOption?.className || "status-trabalhado"}`}
+            value={currentVal}
+            onChange={(e) => handleStatusChange(p.id, dateStr, e.target.value)}
+          >
+            {STATUS_OPTIONS.map((opt) => (
+              <option key={opt.value} value={opt.value}>
+                {opt.label}
+              </option>
+            ))}
+          </select>
+
+          {/* Comment orange indicator */}
+          {comment && (
+            <div 
+              className="comment-indicator" 
+              onClick={() => setActiveCommentModal({ employeeId: p.id, date: dateStr, text: comment.text })}
+            />
+          )}
+
+          {/* Comment hover button to edit/add */}
+          <button 
+            className="comment-hover-btn" 
+            title={comment ? "Editar comentário" : "Adicionar comentário"}
+            onClick={() => setActiveCommentModal({ employeeId: p.id, date: dateStr, text: comment ? comment.text : "" })}
+          >
+            <Icons.BsChatText />
+          </button>
+
+          {/* Hover Popover */}
+          {hoveredCell?.employeeId === p.id && hoveredCell?.date === dateStr && comment && (
+            <div className={`comment-popover ${isNearBottom ? "popover-up" : ""}`}>
+              <div className="comment-popover-header">
+                <div className="comment-avatar">
+                  <Icons.BsPersonFill />
+                </div>
+                <div className="comment-meta">
+                  <span className="comment-author">
+                    {profileNames[comment.created_by] || "Usuário"}
+                  </span>
+                  <span className="comment-time">
+                    {formatCommentDate(comment.created_at)}
+                  </span>
+                </div>
+              </div>
+              <div className="comment-popover-body">
+                {comment.text}
+              </div>
+            </div>
+          )}
+        </div>
+      </td>
+    );
+  };
+
+  // Classes de destaque para colunas de data na visualização invertida
+  const getDateColumnClass = (dateObj: Date, dateStr: string) => {
+    const classes: string[] = [];
+    if (dateObj.getDay() === 0 || dateObj.getDay() === 6) classes.push("weekend-col");
+    if (dateStr === todayStr) classes.push("today-col");
+    if (globalHolidays[dateStr]) classes.push("holiday-col");
+    if (dateObj.getMonth() !== month - 1) classes.push("other-month-col");
+    if (dateObj.getDate() === 1) classes.push("first-day-col");
+    return classes.join(" ");
+  };
+
+  // Rola até o dia de hoje (linha na visualização padrão, coluna na invertida)
+  const scrollToToday = () => {
+    if (isTransposed) {
+      const todayCol = document.querySelector('.frequencia-table th.today-col');
+      if (todayCol) {
+        todayCol.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      }
+    } else {
+      const todayRow = document.querySelector('.frequencia-table tr.today');
+      if (todayRow) {
+        todayRow.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+  };
+
   const displayProfiles = selectedEmployee === "all" ? profiles : profiles.filter(p => p.id === selectedEmployee);
 
   return (
@@ -625,6 +743,15 @@ function Frequencia() {
             </button>
             <button className="nav-btn" onClick={handleGoToToday} title="Ir para o dia de hoje" style={{ marginLeft: "8px", fontWeight: "bold" }}>
               Hoje
+            </button>
+            <button
+              className={`nav-btn transpose-btn ${isTransposed ? "active" : ""}`}
+              onClick={() => setIsTransposed((v) => !v)}
+              title={isTransposed ? "Voltar para dias nas linhas e funcionários nas colunas" : "Inverter: dias nas colunas e funcionários nas linhas"}
+              style={{ marginLeft: "8px" }}
+            >
+              <Icons.BsArrowLeftRight />
+              <span style={{ marginLeft: "6px" }}>{isTransposed ? "Dias nas linhas" : "Dias nas colunas"}</span>
             </button>
 
             <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
@@ -697,6 +824,57 @@ function Frequencia() {
               <p style={{ fontSize: "1.2rem", marginTop: "4px" }}>Cadastre pessoas na aba de Usuários primeiro.</p>
             </div>
           </div>
+        ) : isTransposed ? (
+          <div className="frequencia-table-wrapper">
+            <table className="frequencia-table transposed">
+              <thead>
+                <tr>
+                  <th className="sticky-name">Funcionário</th>
+                  {datesList.map((dateObj) => {
+                    const dateStr = getLocalDateString(dateObj);
+                    const isHoliday = globalHolidays[dateStr];
+                    const colClass = getDateColumnClass(dateObj, dateStr);
+                    return (
+                      <th key={dateStr} className={`date-col ${colClass}`} title={isHoliday || undefined}>
+                        <div>
+                          {formatDisplayDate(dateStr)}
+                          {isHoliday && (
+                            <Icons.BsBriefcaseFill
+                              style={{ marginLeft: "6px", color: "var(--primary-color)", fontSize: "1.1rem", verticalAlign: "middle" }}
+                            />
+                          )}
+                        </div>
+                        <div className="date-col-weekday">{getWeekdayAbbreviation(dateObj)}</div>
+                      </th>
+                    );
+                  })}
+                </tr>
+              </thead>
+              <tbody>
+                {displayProfiles.map((p, rowIndex) => {
+                  const workedCount = getWorkedDaysCount(p.id);
+                  const firstName = p.name.split(" ")[0] || p.name;
+                  const isNearBottom = displayProfiles.length > 4 && rowIndex >= displayProfiles.length - 3;
+                  return (
+                    <tr key={p.id}>
+                      <td className="sticky-name" title={p.email}>
+                        <Link to={`/configuracoes/cadastro-pessoas/${p.id}`} style={{ color: 'inherit', textDecoration: 'none', cursor: 'pointer' }} title={`Ver perfil de ${firstName}`}>
+                          <span style={{ textDecoration: 'underline', textDecorationColor: 'rgba(0,0,0,0.2)' }}>{firstName}</span>
+                        </Link>
+                        <span style={{ marginLeft: '8px', fontSize: '1.2rem', fontWeight: 700, color: '#ffffff', background: '#784e21', padding: '2px 8px', borderRadius: '20px', display: 'inline-block', verticalAlign: 'middle', boxShadow: '0 2px 4px rgba(0,0,0,0.1)' }}>
+                          {workedCount}d
+                        </span>
+                      </td>
+                      {datesList.map((dateObj) => {
+                        const dateStr = getLocalDateString(dateObj);
+                        return renderAttendanceCell(p, dateObj, dateStr, isNearBottom, dateStr, getDateColumnClass(dateObj, dateStr));
+                      })}
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
         ) : (
           <div className="frequencia-table-wrapper">
             <table className="frequencia-table">
@@ -753,89 +931,7 @@ function Frequencia() {
                       <td className="sticky-day">{weekdayStr}</td>
 
                       {/* Employee Dropdowns */}
-                      {displayProfiles.map((p) => {
-                        const cellKey = `${p.id}_${dateStr}`;
-                        const weekdayVal = String(dateObj.getDay());
-                        const fixedOffDays = p.folgas_fixas ? p.folgas_fixas.split(",") : [];
-                        const isFixedOff = fixedOffDays.includes(weekdayVal);
-                        const defaultStatus = isFixedOff ? "Folga Fixa Semanal" : "Trabalhado";
-
-                        const currentVal = attendance[cellKey] || defaultStatus;
-                        const selectedOption = STATUS_OPTIONS.find((opt) => opt.value === currentVal);
-                        const comment = comments[cellKey];
-
-                        const regDate = p.data_registro;
-                        const isBeforeRegistration = regDate && dateStr < regDate;
-
-                        if (isBeforeRegistration) {
-                          return (
-                            <td key={p.id} style={{ backgroundColor: "#f3f4f6", color: "#9ca3af", textAlign: "center", verticalAlign: "middle", fontSize: "1.2rem", fontWeight: 500 }}>
-                              -
-                            </td>
-                          );
-                        }
-
-                        return (
-                          <td key={p.id}>
-                            <div 
-                              className="cell-select-wrapper"
-                              onMouseEnter={() => setHoveredCell({ employeeId: p.id, date: dateStr })}
-                              onMouseLeave={() => setHoveredCell(null)}
-                            >
-                              <select
-                                className={`cell-select ${selectedOption?.className || "status-trabalhado"}`}
-                                value={currentVal}
-                                onChange={(e) => handleStatusChange(p.id, dateStr, e.target.value)}
-                              >
-                                {STATUS_OPTIONS.map((opt) => (
-                                  <option key={opt.value} value={opt.value}>
-                                    {opt.label}
-                                  </option>
-                                ))}
-                              </select>
-
-                              {/* Comment orange indicator */}
-                              {comment && (
-                                <div 
-                                  className="comment-indicator" 
-                                  onClick={() => setActiveCommentModal({ employeeId: p.id, date: dateStr, text: comment.text })}
-                                />
-                              )}
-
-                              {/* Comment hover button to edit/add */}
-                              <button 
-                                className="comment-hover-btn" 
-                                title={comment ? "Editar comentário" : "Adicionar comentário"}
-                                onClick={() => setActiveCommentModal({ employeeId: p.id, date: dateStr, text: comment ? comment.text : "" })}
-                              >
-                                <Icons.BsChatText />
-                              </button>
-
-                              {/* Hover Popover */}
-                              {hoveredCell?.employeeId === p.id && hoveredCell?.date === dateStr && comment && (
-                                <div className={`comment-popover ${isNearBottom ? "popover-up" : ""}`}>
-                                  <div className="comment-popover-header">
-                                    <div className="comment-avatar">
-                                      <Icons.BsPersonFill />
-                                    </div>
-                                    <div className="comment-meta">
-                                      <span className="comment-author">
-                                        {profileNames[comment.created_by] || "Usuário"}
-                                      </span>
-                                      <span className="comment-time">
-                                        {formatCommentDate(comment.created_at)}
-                                      </span>
-                                    </div>
-                                  </div>
-                                  <div className="comment-popover-body">
-                                    {comment.text}
-                                  </div>
-                                </div>
-                              )}
-                            </div>
-                          </td>
-                        );
-                      })}
+                      {displayProfiles.map((p) => renderAttendanceCell(p, dateObj, dateStr, isNearBottom, p.id))}
                       {selectedEmployee !== "all" && <td style={{ width: "100%", borderRight: "none" }}></td>}
                     </tr>
                   );
