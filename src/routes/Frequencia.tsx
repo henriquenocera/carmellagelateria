@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 import "../css/Frequencia.css";
 import supabase from "../services/supabase-client";
 import { useAuth } from "../AuthProvider";
-import { generateFrequenciaPdf } from "../utils/frequenciaPdf";
+import { generateFrequenciaPdf } from "../utils/frequenciaPdf.ts";
 
 interface Profile {
   id: string;
