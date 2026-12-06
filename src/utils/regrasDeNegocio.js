@@ -1,3 +1,41 @@
+// Lê um campo do checklist de fechamento (waffles/massas, brownies, panos).
+// Formato atual (todas as lojas): coluna jsonb `inventory` = { waffles, brownies, panos },
+// com textos como "Waffles: 8 total [5 un (venc. 10/12/2026), 3 un (venc. 12/12/2026)]".
+// Formato antigo: colunas `massas` / `brownies` / `panos` com valores como "5 [...]".
+// O inventory tem prioridade; as colunas antigas ficam como fallback para registros antigos.
+export const resolverCampoChecklist = (data, oldKey, ...inventoryKeys) => {
+  if (!data) return null;
+  let inv = data.inventory;
+  if (typeof inv === "string") {
+    try {
+      inv = JSON.parse(inv);
+    } catch {
+      inv = null;
+    }
+  }
+  if (inv && typeof inv === "object") {
+    for (const k of inventoryKeys) {
+      const foundKey = Object.keys(inv).find((key) => key.toLowerCase() === k.toLowerCase());
+      if (foundKey && inv[foundKey] !== null && inv[foundKey] !== undefined && String(inv[foundKey]).trim() !== "") {
+        return String(inv[foundKey]);
+      }
+    }
+  }
+  const oldVal = data[oldKey];
+  if (oldVal !== null && oldVal !== undefined && String(oldVal).trim() !== "") {
+    return String(oldVal);
+  }
+  return null;
+};
+
+// Extrai o total numérico de um campo do checklist ("5 [...]" ou "Waffles: 8 total [...]").
+export const extrairTotalChecklist = (valorString) => {
+  if (!valorString) return 0;
+  const semLotes = String(valorString).split("[")[0];
+  const match = semLotes.match(/\d+/);
+  return match ? parseInt(match[0], 10) : 0;
+};
+
 export const avaliarRegrasDeNegocio = (dados) => {
   const notificacoes = [];
 
@@ -141,8 +179,8 @@ export const avaliarRegrasDeNegocio = (dados) => {
 
   // Regras de Checklist - Loja Ahú
   if (checklists && checklists.ahu) {
-    const numMassas = extrairNumero(checklists.ahu.massas);
-    const numBrownies = extrairNumero(checklists.ahu.brownies);
+    const numMassas = extrairTotalChecklist(resolverCampoChecklist(checklists.ahu, "massas", "waffles", "massas"));
+    const numBrownies = extrairTotalChecklist(resolverCampoChecklist(checklists.ahu, "brownies", "brownies"));
 
     if (numMassas < 5) {
       notificacoes.push({
@@ -245,8 +283,8 @@ export const avaliarRegrasDeNegocio = (dados) => {
 
   // Regras de Checklist - Loja Alto da XV
   if (checklists && checklists.altoxv) {
-    const numMassas = extrairNumero(checklists.altoxv.massas);
-    const numBrownies = extrairNumero(checklists.altoxv.brownies);
+    const numMassas = extrairTotalChecklist(resolverCampoChecklist(checklists.altoxv, "massas", "waffles", "massas"));
+    const numBrownies = extrairTotalChecklist(resolverCampoChecklist(checklists.altoxv, "brownies", "brownies"));
 
     if (numMassas < 5) {
       notificacoes.push({

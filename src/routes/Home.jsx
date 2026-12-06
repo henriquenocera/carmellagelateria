@@ -3,7 +3,7 @@ import * as Icons from "react-icons/bs";
 import { Link } from "react-router-dom";
 import { useAuth } from "../AuthProvider";
 import supabase from "../services/supabase-client";
-import { avaliarRegrasDeNegocio } from "../utils/regrasDeNegocio";
+import { avaliarRegrasDeNegocio, resolverCampoChecklist } from "../utils/regrasDeNegocio";
 
 // Helpers
 const formatDateAndTime = (dateStr) => {
@@ -53,37 +53,6 @@ const parseChecklistField = (fieldStr) => {
   }
   if (!main) main = "-";
   return { main, subItems };
-};
-
-// Resolve o valor bruto do campo, com fallback para a nova estrutura inventory (jsonb)
-// usada pelo Alto da XV: { waffles, brownies, panos }.
-// Mantém compatibilidade com o formato antigo (colunas massas/brownies/panos) usado pelo Ahú.
-const resolveChecklistRaw = (data, oldKey, ...inventoryKeys) => {
-  if (!data) return null;
-  const oldVal = data[oldKey];
-  if (oldVal !== null && oldVal !== undefined && String(oldVal).trim() !== "") {
-    return String(oldVal);
-  }
-  let inv = data.inventory;
-  if (!inv) return null;
-  if (typeof inv === "string") {
-    try {
-      inv = JSON.parse(inv);
-    } catch {
-      return null;
-    }
-  }
-  if (typeof inv !== "object" || inv === null) return String(inv);
-  for (const k of inventoryKeys) {
-    if (inv[k] !== null && inv[k] !== undefined && String(inv[k]).trim() !== "") {
-      return String(inv[k]);
-    }
-    const foundKey = Object.keys(inv).find((key) => key.toLowerCase() === k.toLowerCase());
-    if (foundKey && inv[foundKey] !== null && inv[foundKey] !== undefined && String(inv[foundKey]).trim() !== "") {
-      return String(inv[foundKey]);
-    }
-  }
-  return null;
 };
 
 const getFolgaStyle = (status) => {
@@ -442,9 +411,9 @@ function Home() {
       </div>
     );
 
-    const massas = parseChecklistField(resolveChecklistRaw(data, "massas", "massas", "waffles"));
-    const brownies = parseChecklistField(resolveChecklistRaw(data, "brownies", "brownies"));
-    const panos = parseChecklistField(resolveChecklistRaw(data, "panos", "panos"));
+    const massas = parseChecklistField(resolverCampoChecklist(data, "massas", "waffles", "massas"));
+    const brownies = parseChecklistField(resolverCampoChecklist(data, "brownies", "brownies"));
+    const panos = parseChecklistField(resolverCampoChecklist(data, "panos", "panos"));
 
     return (
       <div style={{ background: "#fff", borderTop: "6px solid #5c3a21", borderRadius: "12px", padding: "24px", boxShadow: "0 4px 12px rgba(0, 0, 0, 0.05)", border: "1px solid #f1f5f9", display: "flex", flexDirection: "column" }}>
