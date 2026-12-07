@@ -6,6 +6,16 @@ import "../css/Frequencia.css";
 import "../css/GeradorEscala.css";
 import supabase from "../services/supabase-client";
 import { useAuth } from "../AuthProvider";
+import {
+  CellKind,
+  findBlockingRules,
+  OptimizerInput,
+  RuleId,
+  RuleWeights,
+  searchSchedule,
+  weekDeviation,
+  WeekRange,
+} from "../utils/escalaOtimizador.ts";
 
 /*
  * Gerador de Escala
@@ -112,6 +122,33 @@ interface GeradorConfig {
   diasEvitar?: number[];
 }
 
+// Nome das regras na tela. Todas são obrigatórias, menos "Pedidos de folga" (atendidos quando der)
+const RULE_LABELS: Record<RuleId, string> = {
+  bloqueados: "Dias sem folga",
+  minPessoas: "Mínimo de pessoas na loja",
+  folgasSemana: "Folgas por semana",
+  garantirDomingo: "Garantir 1 domingo de folga",
+  maxDomingos: "Máx. de domingos de folga",
+  domingoExclusivo: "Só 1 funcionário por domingo",
+  segundaAposDomingo: "Segunda após domingo de folga",
+  semTresSeguidos: "Sem 3 dias seguidos de folga",
+  pedidos: "Pedidos de folga",
+  evitarDias: "Evitar folga em certos dias",
+};
+// Ordem em que os avisos aparecem
+const RULE_ORDER: RuleId[] = [
+  "bloqueados",
+  "minPessoas",
+  "folgasSemana",
+  "garantirDomingo",
+  "maxDomingos",
+  "domingoExclusivo",
+  "segundaAposDomingo",
+  "semTresSeguidos",
+  "evitarDias",
+  "pedidos",
+];
+
 const CONFIG_STORAGE_KEY = "gerador-escala-config";
 
 const loadConfig = (): GeradorConfig => {
@@ -198,6 +235,14 @@ function GeradorEscala() {
   const [segundaAposDomingo, setSegundaAposDomingo] = useState<boolean>(savedConfig.segundaAposDomingo ?? false);
   const [minPessoas, setMinPessoas] = useState<string>(savedConfig.minPessoas ?? ""); // vazio = sem mínimo
   const [diasEvitar, setDiasEvitar] = useState<number[]>(savedConfig.diasEvitar ?? []);
+  const [generating, setGenerating] = useState(false);
+  const [generationStep, setGenerationStep] = useState<{ label: string; progress: number } | null>(null);
+  // Quando não dá para montar a escala com todas as regras
+  const [generationError, setGenerationError] = useState<{
+    blocking: RuleId[];
+    counts: Partial<Record<RuleId, number>>;
+    apply: () => void; // aplica a melhor tentativa na grade ("Gerar mesmo assim")
+  } | null>(null);
 
   useEffect(() => {
     try {
@@ -231,6 +276,36 @@ function GeradorEscala() {
     [folgasPorSemana, maxDomingos, minPessoas, garantirDomingo, domingoExclusivo, semTresSeguidos, segundaAposDomingo]
   );
 
+  // Regras ligadas no momento (as desligadas ficam com peso 0)
+  const activeRules = useMemo<Record<RuleId, boolean>>(
+    () => ({
+      bloqueados: diasBloqueados.length > 0,
+      minPessoas: rules.minPessoas !== null,
+      folgasSemana: true,
+      garantirDomingo: rules.garantirDomingo,
+      maxDomingos: rules.maxDomingos !== null,
+      domingoExclusivo: rules.domingoExclusivo,
+      segundaAposDomingo: rules.segundaAposDomingo,
+      semTresSeguidos: rules.semTresSeguidos,
+      pedidos: Object.values(pedidos).some((l) => l.length > 0),
+      evitarDias: diasEvitar.length > 0,
+    }),
+    [rules, diasBloqueados, pedidos, diasEvitar]
+  );
+
+  // Regras obrigatórias ligadas (todas menos os pedidos)
+  const hardRules = useMemo(() => RULE_ORDER.filter((id) => id !== "pedidos" && activeRules[id]), [activeRules]);
+
+  // Pesos usados pelo otimizador: obrigatórias pesam muito mais que os pedidos
+  const ruleWeights = useMemo<RuleWeights>(() => {
+    const w = {} as RuleWeights;
+    RULE_ORDER.forEach((id) => {
+      if (!activeRules[id]) w[id] = 0;
+      else w[id] = id === "pedidos" ? 1 : 100;
+    });
+    return w;
+  }, [activeRules]);
+
   const [brush, setBrush] = useState<string>(ST_FOLGA);
   const paintingRef = useRef<{ active: boolean; value: string | null }>({ active: false, value: null });
 
@@ -259,10 +334,15 @@ function GeradorEscala() {
     return list;
   }, [days]);
 
-  // Folgas esperadas para um funcionário numa semana (proporcional nos dias ativos)
-  const expectedOffInWeek = (p: Profile, week: Day[]) => {
+  // Folgas esperadas para um funcionário numa semana. Semana inteira: exatamente as
+  // "folgas por semana". Semana incompleta (ponta do mês ou admissão no meio): uma faixa
+  // proporcional aos dias, arredondada para baixo e para cima, porque o resto da semana
+  // fica no mês vizinho.
+  const expectedOffInWeek = (p: Profile, week: Day[]): WeekRange => {
     const activeDays = week.filter((d) => !isBeforeAdmission(p, d.dateStr)).length;
-    return Math.round((rules.folgasPorSemana * activeDays) / 7);
+    if (activeDays >= 7) return { min: rules.folgasPorSemana, max: rules.folgasPorSemana };
+    const x = (rules.folgasPorSemana * activeDays) / 7;
+    return { min: Math.floor(x), max: Math.ceil(x) };
   };
 
   useEffect(() => {
@@ -317,6 +397,7 @@ function GeradorEscala() {
       setLoading(true);
       setError(null);
       setApproveMessage(null);
+      setGenerationError(null);
 
       const startStr = `${year}-${String(month).padStart(2, "0")}-01`;
       const endStr = getLocalDateString(new Date(year, month, 0));
@@ -518,188 +599,86 @@ function GeradorEscala() {
   };
 
   /*
-   * Geração automática (gulosa, respeitando as regras configuradas):
-   * 1. Zera as células editáveis para Trabalhado e atende primeiro os pedidos de folga
-   *    que couberem nas regras (sem passar das folgas da semana).
-   * 2. Se "garantir domingo" estiver ligado, dá primeiro um domingo de folga para cada
-   *    funcionário, no domingo com menos gente de folga.
-   * 3. Completa as folgas de cada semana (segunda a domingo), uma rodada por vez entre
-   *    todos os funcionários, sempre no dia com mais gente trabalhando e evitando os
-   *    dias marcados em "Evitar folga em" quando der.
-   * Em todos os passos uma folga só é dada se:
-   *   - o dia não está marcado como "dia sem folga";
-   *   - o dia continua com pelo menos o mínimo de pessoas trabalhando;
-   *   - no domingo, o funcionário não passa do limite de domingos do mês;
-   *   - no domingo, com "impedir 2 no mesmo domingo", ninguém mais folga nesse domingo.
-   * Dias travados sem trabalho (Atestado, Férias...) contam como folga da semana.
-   * O que não der para cumprir aparece nos avisos.
+   * Geração automática (utils/escalaOtimizador.ts).
+   * Todas as regras ligadas são obrigatórias, menos os pedidos de folga, que são
+   * atendidos quando der. O gerador tenta por alguns segundos achar uma escala que
+   * cumpra todas as obrigatórias. Se não achar, não altera a grade: mostra quais regras
+   * estão impedindo (testando tirar uma por vez).
+   * Dias travados (Atestado, Férias...) e antes da admissão não são alterados; dias
+   * travados sem trabalho contam como folga da semana.
    */
-  const handleAutoGenerate = () => {
-    const next: StatusMap = resetEditable(() => ST_TRABALHADO);
-    const keyOf = (p: Profile, d: Day) => `${p.id}_${d.dateStr}`;
-    const statusOf = (p: Profile, d: Day) =>
-      isLocked(p, d.dateStr) ? dbStatus[keyOf(p, d)] : next[keyOf(p, d)] || ST_TRABALHADO;
+  const handleAutoGenerate = async () => {
+    if (profiles.length === 0 || generating) return;
+    setGenerating(true);
+    setGenerationError(null);
+    setGenerationStep({ label: "Montando a escala...", progress: 0 });
+    try {
+      const kinds: CellKind[][] = profiles.map((p) =>
+        days.map(({ dateStr }) => {
+          if (isBeforeAdmission(p, dateStr)) return "X";
+          if (!isLocked(p, dateStr)) return "E";
+          const st = dbStatus[`${p.id}_${dateStr}`];
+          return WORKED_STATUSES.includes(st) ? "W" : "N";
+        })
+      );
+      const dayIdx: { [dateStr: string]: number } = {};
+      days.forEach((d, i) => (dayIdx[d.dateStr] = i));
 
-    // Contadores do mês
-    const working: { [dateStr: string]: number } = {};
-    const sundayOffs: { [dateStr: string]: number } = {}; // folgas de escala por domingo
-    const employeeSundays: { [id: string]: number } = {};
-    days.forEach((d) => {
-      working[d.dateStr] = profiles.filter((p) => {
-        if (isBeforeAdmission(p, d.dateStr)) return false;
-        const st = statusOf(p, d);
-        return !!st && WORKED_STATUSES.includes(st);
-      }).length;
-      sundayOffs[d.dateStr] = 0;
-    });
-    profiles.forEach((p) => (employeeSundays[p.id] = 0));
+      const input: OptimizerInput = {
+        kinds,
+        weekdays: days.map((d) => d.dateObj.getDay()),
+        weeks: weeks.map((week) => week.map((d) => dayIdx[d.dateStr])),
+        expectedPerWeek: profiles.map((p) => weeks.map((week) => expectedOffInWeek(p, week))),
+        blocked: days.map((d) => diasBloqueados.includes(d.dateStr)),
+        avoidWeekday: [0, 1, 2, 3, 4, 5, 6].map((wd) => diasEvitar.includes(wd)),
+        requests: profiles.map((p) => days.map((d) => (pedidos[p.id] || []).includes(d.dateStr))),
+        minPessoas: rules.minPessoas,
+        maxDomingos: rules.maxDomingos,
+        weights: ruleWeights,
+      };
 
-    const dayIndex: { [dateStr: string]: number } = {};
-    days.forEach((d, i) => (dayIndex[d.dateStr] = i));
-    const nextDay = (d: Day): Day | null => days[dayIndex[d.dateStr] + 1] || null;
+      const result = await searchSchedule(input, hardRules, 6000, (f) =>
+        setGenerationStep({ label: "Montando a escala...", progress: f })
+      );
 
-    // É folga (de escala) neste dia, considerando também dias que estamos testando
-    const isOffDay = (p: Profile, d: Day, assumed: string[]) => {
-      if (assumed.includes(d.dateStr)) return true;
-      if (isBeforeAdmission(p, d.dateStr)) return false;
-      const st = statusOf(p, d);
-      return !!st && OFF_STATUSES.includes(st);
-    };
-
-    // Tamanho da sequência de folgas que passa pelo dia d, se os dias "assumed" virarem folga
-    const offRunWith = (p: Profile, d: Day, assumed: string[]) => {
-      const idx = dayIndex[d.dateStr];
-      let run = 1;
-      for (let i = idx - 1; i >= 0 && isOffDay(p, days[i], assumed); i--) run++;
-      for (let i = idx + 1; i < days.length && isOffDay(p, days[i], assumed); i++) run++;
-      return run;
-    };
-
-    const canTakeOffSingle = (p: Profile, d: Day, assumed: string[] = []) => {
-      if (diasBloqueados.includes(d.dateStr)) return false; // dia em que ninguém folga
-      if (isLocked(p, d.dateStr)) return false;
-      if (next[keyOf(p, d)] !== ST_TRABALHADO) return false;
-      if (rules.minPessoas !== null && working[d.dateStr] - 1 < rules.minPessoas) return false;
-      if (d.dateObj.getDay() === 0) {
-        if (rules.maxDomingos !== null && employeeSundays[p.id] >= rules.maxDomingos) return false;
-        if (rules.domingoExclusivo && sundayOffs[d.dateStr] > 0) return false;
-      }
-      if (rules.semTresSeguidos && offRunWith(p, d, [...assumed, d.dateStr]) >= 3) return false;
-      return true;
-    };
-
-    // Segunda que precisa acompanhar uma folga de domingo (null = não precisa / já resolvida)
-    const pairedMonday = (p: Profile, d: Day): Day | null => {
-      if (!rules.segundaAposDomingo || d.dateObj.getDay() !== 0) return null;
-      const mon = nextDay(d);
-      if (!mon || isBeforeAdmission(p, mon.dateStr)) return null;
-      const st = statusOf(p, mon);
-      if (st && !WORKED_STATUSES.includes(st)) return null; // segunda já é folga/férias/atestado
-      return mon;
-    };
-
-    const canTakeOff = (p: Profile, d: Day) => {
-      const mon = pairedMonday(p, d);
-      if (!mon) return canTakeOffSingle(p, d);
-      // Domingo + segunda precisam caber juntos
-      return canTakeOffSingle(p, d, [mon.dateStr]) && canTakeOffSingle(p, mon, [d.dateStr]);
-    };
-
-    const markOff = (p: Profile, d: Day) => {
-      next[keyOf(p, d)] = normalizeForDay(ST_FOLGA, d.dateObj);
-      working[d.dateStr]--;
-      if (d.dateObj.getDay() === 0) {
-        sundayOffs[d.dateStr]++;
-        employeeSundays[p.id]++;
-      }
-    };
-
-    const giveOff = (p: Profile, d: Day) => {
-      const mon = pairedMonday(p, d);
-      markOff(p, d);
-      if (mon) markOff(p, mon);
-    };
-
-    // Dia com mais gente trabalhando primeiro (desempate aleatório)
-    const pickDay = (candidates: Day[]) => {
-      let best: Day | null = null;
-      let bestScore = -Infinity;
-      candidates.forEach((c) => {
-        const score = working[c.dateStr] + Math.random() * 0.5;
-        if (score > bestScore) {
-          bestScore = score;
-          best = c;
-        }
-      });
-      return best as Day | null;
-    };
-
-    const shuffled = [...profiles].sort(() => Math.random() - 0.5);
-
-    // A semana ainda comporta mais uma folga para o funcionário?
-    const weekOf = (d: Day) => weeks.find((w) => w.some((x) => x.dateStr === d.dateStr)) || [];
-    const weekHasRoom = (p: Profile, d: Day) => {
-      const week = weekOf(d);
-      const offs = week.filter((x) => {
-        if (isBeforeAdmission(p, x.dateStr)) return false;
-        const st = statusOf(p, x);
-        return !!st && !WORKED_STATUSES.includes(st);
-      }).length;
-      return offs < expectedOffInWeek(p, week);
-    };
-    const canTakeOffWithinWeek = (p: Profile, d: Day) => {
-      if (!canTakeOff(p, d) || !weekHasRoom(p, d)) return false;
-      const mon = pairedMonday(p, d);
-      return !mon || weekHasRoom(p, mon);
-    };
-
-    // Passo 1: pedidos de folga (antes de tudo, sem passar das folgas da semana)
-    shuffled.forEach((p) => {
-      (pedidos[p.id] || []).forEach((dateStr) => {
-        const d = days.find((x) => x.dateStr === dateStr);
-        if (d && canTakeOffWithinWeek(p, d)) giveOff(p, d);
-      });
-    });
-
-    // Passo 2: domingo garantido
-    if (rules.garantirDomingo) {
-      shuffled.forEach((p) => {
-        const sundays = days.filter((d) => d.dateObj.getDay() === 0 && !isBeforeAdmission(p, d.dateStr));
-        const alreadyOff = sundays.some((d) => {
-          const st = statusOf(p, d);
-          return !!st && !WORKED_STATUSES.includes(st);
+      // Coloca na grade a escala encontrada
+      const applyResult = () => {
+        const next: StatusMap = resetEditable(() => ST_TRABALHADO);
+        profiles.forEach((p, pi) => {
+          days.forEach((d, di) => {
+            if (kinds[pi][di] !== "E") return;
+            next[`${p.id}_${d.dateStr}`] = result.off[pi][di] ? normalizeForDay(ST_FOLGA, d.dateObj) : ST_TRABALHADO;
+          });
         });
-        if (alreadyOff) return;
-        const chosen = pickDay(sundays.filter((d) => canTakeOffWithinWeek(p, d)));
-        if (chosen) giveOff(p, chosen);
-      });
+        updateDraft(next);
+      };
+
+      if (result.hardViolations > 0) {
+        // Não achou escala que cumpra tudo: descobre quais regras estão impedindo
+        setGenerationStep({ label: "Não fechou. Verificando qual regra está impedindo...", progress: 0 });
+        const blocking = await findBlockingRules(input, hardRules, 1500, (f) =>
+          setGenerationStep({ label: "Não fechou. Verificando qual regra está impedindo...", progress: f })
+        );
+        const counts: Partial<Record<RuleId, number>> = {};
+        hardRules.forEach((r) => {
+          if (result.breakdown.counts[r] > 0) counts[r] = result.breakdown.counts[r];
+        });
+        setGenerationError({
+          blocking,
+          counts,
+          apply: () => {
+            applyResult();
+            setGenerationError(null);
+          },
+        });
+        return;
+      }
+
+      applyResult();
+    } finally {
+      setGenerating(false);
+      setGenerationStep(null);
     }
-
-    // Passo 3: completa as folgas de cada semana
-    weeks.forEach((week) => {
-      const needed: { [id: string]: number } = {};
-      profiles.forEach((p) => {
-        const offAlready = week.filter((d) => {
-          if (isBeforeAdmission(p, d.dateStr)) return false;
-          const st = statusOf(p, d);
-          return !!st && !WORKED_STATUSES.includes(st);
-        }).length;
-        needed[p.id] = Math.max(0, expectedOffInWeek(p, week) - offAlready);
-      });
-
-      const maxRounds = Math.max(0, ...Object.values(needed));
-      for (let round = 0; round < maxRounds; round++) {
-        shuffled.forEach((p) => {
-          if (needed[p.id] <= round) return;
-          const candidates = week.filter((d) => canTakeOff(p, d));
-          const preferred = candidates.filter((d) => !diasEvitar.includes(d.dateObj.getDay()));
-          const chosen = pickDay(preferred.length > 0 ? preferred : candidates);
-          if (chosen) giveOff(p, chosen);
-        });
-      }
-    });
-
-    updateDraft(next);
   };
 
   // ---------- Resumos ----------
@@ -770,9 +749,12 @@ function GeradorEscala() {
     [profiles, days, dbStatus]
   );
 
-  // Regras que a escala atual (gerada ou ajustada à mão) não cumpre
+  // Regras que a escala atual (gerada ou ajustada à mão) não cumpre,
+  // listadas na ordem de prioridade das regras
   const warnings = useMemo(() => {
-    const list: string[] = [];
+    const items: { rule: RuleId; text: string }[] = [];
+    const add = (rule: RuleId, text: string) => items.push({ rule, text });
+    const short = (dateStr: string) => formatDisplayDate(dateStr).slice(0, 5);
     const isOff = (p: Profile, dateStr: string) => {
       const st = cellStatus(p, dateStr);
       return !!st && OFF_STATUSES.includes(st);
@@ -786,86 +768,89 @@ function GeradorEscala() {
 
       const hasSunday = days.some((d) => d.dateObj.getDay() === 0 && !isBeforeAdmission(p, d.dateStr));
       if (rules.garantirDomingo && hasSunday && s.sundaysOff === 0) {
-        list.push(`${name} está sem domingo de folga no mês.`);
+        add("garantirDomingo", `${name} está sem domingo de folga no mês.`);
       }
       if (rules.maxDomingos !== null && s.sundaysOff > rules.maxDomingos) {
-        list.push(`${name} tem ${s.sundaysOff} domingos de folga (limite: ${rules.maxDomingos}).`);
+        add("maxDomingos", `${name} tem ${s.sundaysOff} domingos de folga (limite: ${rules.maxDomingos}).`);
       }
 
-      // Sequências de folga e segunda após domingo
+      // Sequências de folga, segunda após domingo e dias a evitar
       let run = 0;
       days.forEach((d, i) => {
         const off = !isBeforeAdmission(p, d.dateStr) && isOff(p, d.dateStr);
         run = off ? run + 1 : 0;
         const nextIsOff = i + 1 < days.length && !isBeforeAdmission(p, days[i + 1].dateStr) && isOff(p, days[i + 1].dateStr);
         if (rules.semTresSeguidos && off && run >= 3 && !nextIsOff) {
-          const startStr = days[i - run + 1].dateStr;
-          list.push(`${name} tem ${run} dias seguidos de folga a partir de ${formatDisplayDate(startStr).slice(0, 5)}.`);
+          add("semTresSeguidos", `${name} tem ${run} dias seguidos de folga a partir de ${short(days[i - run + 1].dateStr)}.`);
         }
         if (rules.segundaAposDomingo && off && d.dateObj.getDay() === 0 && i + 1 < days.length) {
           const mon = days[i + 1];
           const st = cellStatus(p, mon.dateStr);
           if (!isBeforeAdmission(p, mon.dateStr) && st && WORKED_STATUSES.includes(st)) {
-            list.push(
-              `${name} folga no domingo ${formatDisplayDate(d.dateStr).slice(0, 5)} mas trabalha na segunda ${formatDisplayDate(mon.dateStr).slice(0, 5)}.`
-            );
+            add("segundaAposDomingo", `${name} folga no domingo ${short(d.dateStr)} mas trabalha na segunda ${short(mon.dateStr)}.`);
           }
+        }
+        if (off && diasEvitar.includes(d.dateObj.getDay())) {
+          add("evitarDias", `${name} folga em ${short(d.dateStr)} (${WEEKDAYS_SHORT[d.dateObj.getDay()]}), dia marcado para evitar.`);
         }
       });
 
       weeks.forEach((week) => {
         const expected = expectedOffInWeek(p, week);
-        if (expected === 0) return;
-        const offs = week.filter((d) => {
-          if (isBeforeAdmission(p, d.dateStr)) return false;
+        let lockedOff = 0;
+        let scheduledOff = 0;
+        week.forEach((d) => {
+          if (isBeforeAdmission(p, d.dateStr)) return;
           const st = cellStatus(p, d.dateStr);
-          return !!st && !WORKED_STATUSES.includes(st);
-        }).length;
-        if (offs < expected) {
-          const first = week[0].dateStr;
-          const last = week[week.length - 1].dateStr;
-          list.push(
-            `${name} tem ${offs} de ${expected} folga(s) na semana de ${formatDisplayDate(first).slice(0, 5)} a ${formatDisplayDate(last).slice(0, 5)}.`
+          if (!st || WORKED_STATUSES.includes(st)) return;
+          if (isLocked(p, d.dateStr)) lockedOff++;
+          else scheduledOff++;
+        });
+        const offs = lockedOff + scheduledOff;
+        if (weekDeviation(lockedOff, scheduledOff, expected) > 0) {
+          add(
+            "folgasSemana",
+            `${name} tem ${offs} folga(s) na semana de ${short(week[0].dateStr)} a ${short(week[week.length - 1].dateStr)} (esperado: ${
+              expected.min === expected.max ? expected.min : `${expected.min} a ${expected.max}`
+            }).`
           );
         }
       });
-    });
 
-    // Pedidos de folga não atendidos
-    profiles.forEach((p) => {
+      // Pedidos de folga não atendidos
       (pedidos[p.id] || []).forEach((dateStr) => {
         if (isBeforeAdmission(p, dateStr) || isOff(p, dateStr)) return;
         const d = days.find((x) => x.dateStr === dateStr);
         if (!d) return;
-        list.push(
-          `Pedido de ${displayName(p)} para ${formatDisplayDate(dateStr).slice(0, 5)} (${WEEKDAYS_SHORT[d.dateObj.getDay()]}) não foi atendido.`
-        );
+        add("pedidos", `Pedido de ${name} para ${short(dateStr)} (${WEEKDAYS_SHORT[d.dateObj.getDay()]}) não foi atendido.`);
       });
     });
 
     days.forEach(({ dateObj, dateStr }) => {
       if (profiles.length === 0) return;
+      const label = `${short(dateStr)} (${WEEKDAYS_SHORT[dateObj.getDay()]})`;
       if (diasBloqueados.includes(dateStr)) {
         const offNames = profiles.filter((p) => !isBeforeAdmission(p, dateStr) && isOff(p, dateStr)).map(displayName);
-        if (offNames.length > 0) {
-          list.push(`${formatDisplayDate(dateStr).slice(0, 5)} é dia sem folga, mas ${offNames.join(", ")} está de folga.`);
-        }
+        if (offNames.length > 0) add("bloqueados", `${label} é dia sem folga, mas ${offNames.join(", ")} está de folga.`);
       }
-      const label = `${formatDisplayDate(dateStr).slice(0, 5)} (${WEEKDAYS_SHORT[dateObj.getDay()]})`;
       const n = workingOnDay(dateStr);
       if (rules.minPessoas !== null && n < rules.minPessoas) {
-        list.push(`${label} tem ${n} pessoa(s) trabalhando (mínimo: ${rules.minPessoas}).`);
+        add("minPessoas", `${label} tem ${n} pessoa(s) trabalhando (mínimo: ${rules.minPessoas}).`);
       } else if (rules.minPessoas === null && n === 0) {
-        list.push(`${label} está sem ninguém trabalhando.`);
+        add("minPessoas", `${label} está sem ninguém trabalhando.`);
       }
       if (rules.domingoExclusivo && dateObj.getDay() === 0) {
         const offs = profiles.filter((p) => !isBeforeAdmission(p, dateStr) && isOff(p, dateStr)).length;
-        if (offs > 1) list.push(`${label} tem ${offs} funcionários de folga no mesmo domingo.`);
+        if (offs > 1) add("domingoExclusivo", `${label} tem ${offs} funcionários de folga no mesmo domingo.`);
       }
     });
-    return list;
+
+    return items
+      .map((item, i) => ({ ...item, i }))
+      .sort((a, b) => RULE_ORDER.indexOf(a.rule) - RULE_ORDER.indexOf(b.rule) || a.i - b.i)
+      .map((item) => item.text);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [profiles, days, weeks, draft, dbStatus, rules, diasBloqueados, pedidos]);
+  }, [profiles, days, weeks, draft, dbStatus, rules, diasBloqueados, pedidos, diasEvitar]);
 
   // ---------- Aprovação ----------
 
@@ -1206,18 +1191,79 @@ function GeradorEscala() {
                     </button>
                   ))}
                 </div>
-                <small className="escala-gen-hint">Usado só se houver outro dia possível na semana.</small>
               </div>
+
             </div>
 
             <div className="escala-gen-actions">
-              <button className="escala-btn escala-btn-primary" onClick={handleAutoGenerate} disabled={loading}>
-                <Icons.BsMagic /> Gerar escala
+              <button
+                className="escala-btn escala-btn-primary"
+                onClick={handleAutoGenerate}
+                disabled={loading || generating || profiles.length === 0}
+              >
+                {generating ? (
+                  <>
+                    <Icons.BsArrowClockwise className="spin" /> Gerando...
+                  </>
+                ) : (
+                  <>
+                    <Icons.BsMagic /> Gerar escala
+                  </>
+                )}
               </button>
-              <button className="escala-btn" onClick={handleClearAll} disabled={loading}>
+              <button className="escala-btn" onClick={handleClearAll} disabled={loading || generating}>
                 <Icons.BsEraser /> Limpar folgas
               </button>
+              {generationStep && (
+                <div className="escala-progress">
+                  <span>{generationStep.label}</span>
+                  <div className="escala-progress-bar">
+                    <div style={{ width: `${Math.round(generationStep.progress * 100)}%` }} />
+                  </div>
+                </div>
+              )}
             </div>
+            <small className="escala-gen-hint">
+              Todas as regras ligadas são obrigatórias. Os pedidos de folga são atendidos sempre que der. Se não existir
+              escala que cumpra todas as regras, a grade não é alterada e o gerador mostra qual regra está impedindo.
+            </small>
+            {generationError && (
+              <div className="escala-generation-error">
+                <strong>
+                  <Icons.BsXOctagonFill /> Não encontrei uma escala que cumpra todas as regras.
+                </strong>
+                {generationError.blocking.length > 0 ? (
+                  <p>
+                    {generationError.blocking.length === 1 ? "A regra que está impedindo é " : "Estas regras estão impedindo (sem qualquer uma delas, a escala fecha): "}
+                    <b>{generationError.blocking.map((r) => RULE_LABELS[r]).join(", ")}</b>. Afrouxe ou desligue{" "}
+                    {generationError.blocking.length === 1 ? "essa regra" : "uma delas"} e gere de novo.
+                  </p>
+                ) : (
+                  <p>
+                    Nenhuma regra sozinha resolve: é a combinação delas. Será preciso afrouxar mais de uma regra (por
+                    exemplo, menos folgas por semana ou um mínimo de pessoas menor).
+                  </p>
+                )}
+                {Object.keys(generationError.counts).length > 0 && (
+                  <p className="escala-generation-error-detail">
+                    Na melhor tentativa ficaram faltando:{" "}
+                    {(Object.keys(generationError.counts) as RuleId[])
+                      .map((r) => `${RULE_LABELS[r]} (${generationError.counts[r]}x)`)
+                      .join(", ")}
+                    .
+                  </p>
+                )}
+                <div className="escala-generation-error-actions">
+                  <button type="button" className="escala-btn" onClick={generationError.apply}>
+                    <Icons.BsExclamationTriangle /> Gerar mesmo assim
+                  </button>
+                  <small>
+                    Coloca na grade a tentativa que menos quebrou as regras. As regras quebradas e os dias afetados
+                    aparecem na caixa de avisos acima da tabela.
+                  </small>
+                </div>
+              </div>
+            )}
           </div>
 
         </div>

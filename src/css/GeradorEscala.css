@@ -871,3 +871,66 @@
 .escala-toggle-row input[type="checkbox"] {
   margin-top: 1px;
 }
+
+/* Progresso da geração */
+.escala-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.3rem;
+  color: var(--text-muted);
+}
+
+.escala-progress-bar {
+  width: 160px;
+  height: 6px;
+  border-radius: 3px;
+  background-color: #eee5da;
+  overflow: hidden;
+}
+
+.escala-progress-bar > div {
+  height: 100%;
+  background-color: var(--primary-color);
+  transition: width 0.2s ease;
+}
+
+/* Quando não existe escala que cumpra todas as regras */
+.escala-generation-error {
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 1.35rem;
+  line-height: 1.5;
+}
+
+.escala-generation-error strong {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.45rem;
+}
+
+.escala-generation-error p {
+  margin: 6px 0 0 0;
+}
+
+.escala-generation-error-detail {
+  color: #b45454;
+  font-size: 1.25rem;
+}
+
+.escala-generation-error-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.escala-generation-error-actions small {
+  font-size: 1.2rem;
+  color: #b45454;
+}
