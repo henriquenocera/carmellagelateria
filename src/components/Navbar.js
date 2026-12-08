@@ -77,6 +77,7 @@ const MENU_CONFIG = [
     id: "compras",
     subItems: [
       { title: "Lista de Compras", path: "/lista-compras" },
+      { title: "Lista de Compras - Automática", path: "/lista-compras-automatica" },
       { title: "Entrada de Mercadoria", path: "/entrada-mercadoria" },
     ]
   },
