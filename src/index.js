@@ -33,6 +33,7 @@ import Login from "./routes/Login.jsx";
 import CadastroPessoas from "./routes/configuracoes/CadastroPessoas.tsx";
 import Frequencia from "./routes/Frequencia.tsx";
 import GeradorEscala from "./routes/GeradorEscala.tsx";
+import OrganizacaoFimSemana from "./routes/OrganizacaoFimSemana.tsx";
 import HistoricoFuncionario from "./routes/HistoricoFuncionario.tsx";
 import OnboardingUsuario from "./routes/configuracoes/OnboardingUsuario.tsx";
 import CalculoVales from "./routes/CalculoVales.tsx";
@@ -158,6 +159,7 @@ const router = createBrowserRouter(
         <Route path="/historico-vt-vr" element={<HistoricoVT_VR />} />
         <Route path="/frequencia" element={<Frequencia />} />
         <Route path="/gerador-escala" element={<GeradorEscala />} />
+        <Route path="/organizacao-fim-semana" element={<OrganizacaoFimSemana />} />
         <Route path="/calculo-vales" element={<CalculoVales />} />
         <Route path="/configuracoes/logs" element={<Logs />} />
         <Route path="/configuracoes/feriados-globais" element={<FeriadosGlobais />} />

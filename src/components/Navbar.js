@@ -125,6 +125,7 @@ const MENU_CONFIG = [
     subItems: [
       { title: "Cálculo de Vales", path: "/calculo-vales", adminOnly: true },
       { title: "Histórico de Vales", subtitle: "VT / VR", subtitleColor: "#10b981", path: "/historico-vt-vr", adminOnly: true },
+      { title: "Organização Fim de Semana", path: "/organizacao-fim-semana", adminOnly: true },
       { title: "Funcionários", path: "/funcionarios" },
       { title: "Frequência", path: "/frequencia" },
       { title: "Gerador de Escala", path: "/gerador-escala" },

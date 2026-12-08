@@ -1,0 +1,323 @@
+/* Organização Fim de Semana — complementa Frequencia.css e GeradorEscala.css */
+
+.fds-loading { padding: 40px; text-align: center; font-size: 1.5rem; color: var(--secondary-color); }
+
+/* Barra acima das lojas */
+.fds-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.fds-sem-escala { font-size: 1.35rem; color: #64748b; }
+
+.fds-sem-escala strong { color: var(--text-dark); }
+
+.fds-toolbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* Lojas lado a lado, cada uma com Sábado e Domingo */
+.fds-lojas-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
+
+.fds-loja h3 { justify-content: space-between; }
+
+.fds-loja-name { display: inline-flex; align-items: center; gap: 6px; }
+
+.fds-loja-meta, .fds-dia-meta { font-size: 1.3rem; font-weight: 600; color: #64748b; }
+
+.fds-loja-dias { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+
+.fds-dia-col {
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 10px;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.fds-dia-header { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; white-space: nowrap; }
+
+.fds-dia-name { font-size: 1.5rem; font-weight: 700; color: var(--text-dark); }
+
+.fds-empty { font-size: 1.35rem; color: #94a3b8; margin: 4px 0; }
+
+/* Lista de escalados: gap = ROW_GAP; a altura mínima vem do componente (maior lista entre lojas/dias) */
+.fds-dia-lista { display: flex; flex-direction: column; gap: 8px; }
+
+/* Altura fixa = ROW_HEIGHT no componente, para as listas ficarem alinhadas */
+.fds-row {
+  box-sizing: border-box;
+  height: 40px;
+  flex-shrink: 0;
+  background: #fff;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 0 4px 0 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.fds-row-name { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 1.45rem; font-weight: 600; color: var(--text-dark); }
+
+.fds-row-nome-txt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.fds-input {
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  background: #fff;
+  color: var(--text-dark);
+  font-family: inherit;
+  font-size: 1.35rem;
+  outline: none;
+  min-width: 0;
+}
+
+.fds-input:focus { border-color: var(--primary-color); }
+
+.fds-icon-btn {
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--secondary-color);
+  cursor: pointer;
+  font-size: 1.3rem;
+  transition: var(--transition);
+}
+
+.fds-icon-btn:hover { border-color: var(--primary-color); color: var(--primary-color); }
+
+.fds-icon-danger:hover { border-color: #fca5a5; color: #dc2626; background: #fef2f2; }
+
+/* Coluna do dia: caixa com os escalados + controles de adicionar abaixo, fora da caixa */
+.fds-dia { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+
+.fds-add { display: flex; flex-direction: column; gap: 6px; padding: 0 2px; }
+
+.fds-add-label { font-size: 1.15rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; color: #94a3b8; }
+
+.fds-avulso-form { display: flex; gap: 6px; }
+
+.fds-avulso-form .fds-input { flex: 1; }
+
+.fds-table { width: 100%; border-collapse: collapse; font-size: 1.4rem; }
+
+.fds-table th {
+  text-align: left;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: #64748b;
+  padding: 8px 10px;
+  border-bottom: 2px solid var(--border-color);
+}
+
+.fds-table td { padding: 8px 10px; border-bottom: 1px solid var(--border-color); color: var(--text-dark); vertical-align: middle; }
+
+/* Tabela de folgas por loja (estilo planilha) */
+.fds-folgas-panel h3 { justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+/* Faixa de título da loja: nome centralizado, botão do WhatsApp à direita */
+.fds-folgas-titulo-inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+}
+
+.fds-folgas-titulo-inner > span { grid-column: 2; }
+
+.fds-wa-btn {
+  grid-column: 3;
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border: 1px solid #16a34a;
+  border-radius: 6px;
+  background: #fff;
+  color: #15803d;
+  font-family: inherit;
+  font-size: 1.2rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: var(--transition);
+}
+
+.fds-wa-btn:hover { background: #16a34a; color: #fff; }
+
+.fds-folgas-topo { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+/* Modal da mensagem de folgas */
+.fds-msg-modal h2 { display: flex; align-items: center; gap: 8px; }
+
+.fds-msg-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 260px;
+  padding: 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 1.4rem;
+  line-height: 1.5;
+  color: var(--text-dark);
+  resize: vertical;
+  outline: none;
+  margin-bottom: 12px;
+}
+
+.fds-msg-textarea:focus { border-color: var(--primary-color); }
+
+.fds-folgas-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+
+.fds-folgas-wrap { min-width: 0; }
+
+.fds-folgas-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+.fds-folgas {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 520px;
+  font-size: 1.3rem;
+  background: #fff;
+}
+
+.fds-folgas th,
+.fds-folgas td {
+  border: 1px dotted #9ca3af;
+  padding: 0;
+  height: 24px;
+}
+
+.fds-folgas-titulo {
+  background: #c9daf8;
+  color: var(--text-dark);
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  padding: 4px 8px !important;
+}
+
+.fds-folgas-cab th {
+  background: #f1f5f9;
+  color: #64748b;
+  font-size: 1.15rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  text-align: center;
+}
+
+.fds-folgas-cab th.fds-folgas-pessoa {
+  color: var(--text-dark);
+  font-size: 1.25rem;
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Linha mais grossa separando Sábado de Domingo */
+.fds-folgas-dia + .fds-folgas-dia tr:first-child > * { border-top: 3px solid #64748b; }
+
+.fds-folgas-diacell {
+  width: 52px;
+  text-align: center;
+  vertical-align: middle;
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: var(--text-dark);
+  background: #f8fafc;
+}
+
+.fds-folgas-hora {
+  width: 64px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  color: #475569;
+  white-space: nowrap;
+}
+
+.fds-folgas-cell {
+  min-width: 100px;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  color: var(--text-dark);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.fds-folgas-cell:hover { background: #f1f5f9; }
+
+.fds-folgas-cell.marcada { background: #fde68a; }
+
+.fds-folgas-cell.marcada:hover { background: #fcd34d; }
+
+.fds-folgas-sobra { background: #fafafa; }
+
+.fds-folgas-vazio { padding: 8px 10px !important; color: #94a3b8; font-size: 1.3rem; }
+
+.fds-folgas-count {
+  width: 64px;
+  text-align: center;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.fds-folgas-count.sozinha { background: #ffedd5; color: #c2410c; }
+
+.fds-folgas-count.vazia { background: #fee2e2; color: #b91c1c; }
+
+.fds-folgas-resumo td {
+  padding: 6px 8px !important;
+  height: auto;
+  background: #fafafa;
+}
+
+.fds-folgas-resumo td > span,
+.fds-folgas-resumo td > div { display: inline-block; vertical-align: top; margin: 2px 6px 2px 0; }
+
+.fds-alerta-titulo { margin-bottom: 2px; }
+
+.fds-alerta-lista { margin: 0; padding-left: 18px; font-weight: 500; }
+
+.fds-alerta-lista li { margin: 1px 0; }
+
+.fds-folgas-ok { font-size: 1.25rem; font-weight: 600; color: #047857; }
+
+.fds-alerta { font-size: 1.25rem; font-weight: 600; padding: 3px 8px; border-radius: 6px; border: 1px solid; }
+
+.fds-alerta-sozinha { background: #fff7ed; color: #c2410c; border-color: #fed7aa; }
+
+.fds-alerta-vazia { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+
+@media (min-width: 1700px) {
+  .fds-folgas-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 1300px) {
+  .fds-lojas-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 900px) {
+  .fds-loja-dias { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  .fds-table { font-size: 1.3rem; }
+}
