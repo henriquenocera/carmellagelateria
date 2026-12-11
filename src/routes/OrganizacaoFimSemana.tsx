@@ -100,7 +100,7 @@ const faixasSaidaVolta = (slots: string[]) =>
     fim > ini ? `${SLOTS[ini]}–${SLOTS[fim]}` : `${SLOTS[ini]}–${slotEnd(SLOTS[ini])}`
   );
 
-const ordenarSlots =(slots: string[]) => [...slots].sort((a, b) => SLOTS.indexOf(a) - SLOTS.indexOf(b));
+const ordenarSlots = (slots: string[]) => [...slots].sort((a, b) => SLOTS.indexOf(a) - SLOTS.indexOf(b));
 
 interface Profile {
   id: string;
