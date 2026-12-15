@@ -12,8 +12,10 @@ export type TemplateTransferItem = { cubaId: string; flavor: string; store: "ahu
 type Props = {
   open: boolean;
   onClose: () => void;
-  /** "ordem": coluna Produzir (ordem de produção). "transferencia": colunas para enviar cubas da fábrica para Ahú e XV. */
-  mode?: "ordem" | "transferencia";
+  /** "ordem": coluna Produzir (ordem de produção). "transferencia": colunas para enviar cubas da fábrica para Ahú e XV. "visualizacao": só o estoque, sem ações. */
+  mode?: "ordem" | "transferencia" | "visualizacao";
+  /** Renderiza como página (sem fundo escuro de modal). */
+  inline?: boolean;
   products?: TemplateProduct[];
   onApply?: (items: Array<{ produto_id: string; quantidade: number }>) => void;
   onApplyTransfer?: (items: TemplateTransferItem[]) => void;
@@ -147,8 +149,11 @@ async function fetchFactoryGelato() {
   return rows;
 }
 
-function TemplateOrdemProducaoModal({ open, products = [], onClose, onApply, onApplyTransfer, mode = "ordem" }: Props) {
+function TemplateOrdemProducaoModal({ open, products = [], onClose, onApply, onApplyTransfer, mode = "ordem", inline = false }: Props) {
   const isTransfer = mode === "transferencia";
+  const isView = mode === "visualizacao";
+  // Colunas: Sabor + Ahú (2) + XV (2) + Fábrica + ações (Enviar 2 / Produzir 1 / nenhuma)
+  const columnCount = 6 + (isTransfer ? 2 : isView ? 0 : 1);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [stockByFlavor, setStockByFlavor] = useState<Record<string, FlavorStock>>({});
@@ -376,10 +381,20 @@ function TemplateOrdemProducaoModal({ open, products = [], onClose, onApply, onA
   };
 
   return (
-    <div className="op2-tpl-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) onClose(); }}>
+    <div className={inline ? "op2-tpl-inline" : "op2-tpl-backdrop"} onMouseDown={inline ? undefined : event => { if (event.target === event.currentTarget) onClose(); }}>
       <style>{`
         .op2-tpl-backdrop { position: fixed; inset: 0; z-index: 1250; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(15, 23, 42, .52); }
         .op2-tpl-modal { box-sizing: border-box; width: min(1480px, calc(100vw - 32px)); max-height: calc(100vh - 32px); overflow: auto; padding: 24px; border: 1px solid #e2e8f0; border-radius: 14px; background: #fff; box-shadow: 0 24px 70px rgba(15,23,42,.25); font-size: 16px; }
+        .op2-tpl-inline { width: 100%; }
+        .op2-tpl-inline .op2-tpl-modal { width: 100%; max-height: none; overflow: visible; box-shadow: 0 4px 20px rgba(15,23,42,.06); }
+        .op2-tpl-inline .op2-tpl-wrap { max-height: calc(100vh - 230px); }
+        .op2-tpl-inline .op2-tpl-table { font-size: 17px; }
+        .op2-tpl-inline .op2-tpl-table th, .op2-tpl-inline .op2-tpl-table td { padding: 8px 12px !important; }
+        .op2-tpl-inline .op2-tpl-table thead th { font-size: 15px !important; }
+        .op2-tpl-inline .op2-tpl-table .op2-tpl-flavor { width: 1%; min-width: 0; white-space: nowrap; padding-right: 24px !important; }
+        .op2-tpl-inline .op2-tpl-group td { font-size: 14px !important; }
+        .op2-tpl-inline .op2-tpl-chip { font-size: 14px; padding: 3px 10px; }
+        .op2-tpl-inline .op2-tpl-count { font-size: 12px; }
         .op2-tpl-button { height: 38px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 12px; border: 1px solid #d6c4af; border-radius: 8px; background: #fbf7f2; color: #80501f; font-weight: 700; font-size: .88rem; cursor: pointer; white-space: nowrap; }
         .op2-tpl-button:hover { background: #f4eadf; border-color: #c7aa8a; }
         .op2-tpl-over input.op2-tpl-qty { border-color: #f87171 !important; background: #fef2f2; }
@@ -423,15 +438,15 @@ function TemplateOrdemProducaoModal({ open, products = [], onClose, onApply, onA
         .op2-tpl-qty:disabled { background: #f1f5f9; cursor: not-allowed; }
         .op2-tpl-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 10px; color: #64748b; font-size: .85rem; }
       `}</style>
-      <section className="op2-tpl-modal" role="dialog" aria-modal="true" aria-labelledby="op2-template-title">
+      <section className="op2-tpl-modal" role={inline ? undefined : "dialog"} aria-modal={inline ? undefined : true} aria-labelledby="op2-template-title">
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, marginBottom: 14 }}>
           <div>
-            <h2 id="op2-template-title" style={{ margin: 0, display: "flex", alignItems: "center", gap: 10, color: "#334155", fontSize: "1.6rem" }}><Icons.BsTable style={{ color: "#80501f" }} /> {isTransfer ? "Transferir pelo template" : "Criar pelo template"}</h2>
+            <h2 id="op2-template-title" style={{ margin: 0, display: "flex", alignItems: "center", gap: 10, color: "#334155", fontSize: "1.6rem" }}><Icons.BsTable style={{ color: "#80501f" }} /> {isTransfer ? "Transferir pelo template" : isView ? "Estoque de cubas" : "Criar pelo template"}</h2>
             <p style={{ margin: "4px 0 0", color: "#64748b", fontSize: ".92rem" }}>Estoque atual de cada sabor nas lojas (vitrine e freezer) e na fábrica. As datas são as datas de produção de cada cuba.{isTransfer ? " Arraste as cubas da Fábrica para o estoque do Ahú ou da XV, ou digite a quantidade em Enviar (nesse caso as mais antigas são escolhidas primeiro)." : ""}{loadedAt ? ` Atualizado às ${loadedAt.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}.` : ""}</p>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
             <button type="button" className="op2-tpl-button" onClick={() => void loadStock()} disabled={loading}>{loading ? <Icons.BsArrowClockwise className="spin" /> : <Icons.BsArrowClockwise />} Atualizar</button>
-            <button type="button" aria-label="Fechar template" onClick={onClose} style={{ border: 0, background: "transparent", color: "#64748b", fontSize: "1.7rem", cursor: "pointer" }}><Icons.BsX /></button>
+            {!inline && <button type="button" aria-label="Fechar template" onClick={onClose} style={{ border: 0, background: "transparent", color: "#64748b", fontSize: "1.7rem", cursor: "pointer" }}><Icons.BsX /></button>}
           </div>
         </div>
 
@@ -454,7 +469,7 @@ function TemplateOrdemProducaoModal({ open, products = [], onClose, onApply, onA
                 <th className="op2-tpl-sep op2-tpl-store-fab" rowSpan={2}>FÁBRICA <span className="op2-tpl-count">{totals.fabrica}</span></th>
                 {isTransfer ? (
                   <th className="op2-tpl-sep op2-tpl-store-send" colSpan={2}>ENVIAR</th>
-                ) : (
+                ) : isView ? null : (
                   <th className="op2-tpl-sep" rowSpan={2} style={{ minWidth: 96 }}>Produzir<br /><span style={{ fontSize: ".78rem", color: "#64748b", fontWeight: 600 }}>{totalToProduce} cuba(s)</span></th>
                 )}
               </tr>
@@ -471,10 +486,10 @@ function TemplateOrdemProducaoModal({ open, products = [], onClose, onApply, onA
             </thead>
             <tbody>
               {loading && Object.keys(stockByFlavor).length === 0 ? (
-                <tr><td colSpan={isTransfer ? 8 : 7} style={{ padding: 24, textAlign: "center", color: "#64748b" }}><Icons.BsArrowClockwise className="spin" /> Carregando estoque...</td></tr>
+                <tr><td colSpan={columnCount} style={{ padding: 24, textAlign: "center", color: "#64748b" }}><Icons.BsArrowClockwise className="spin" /> Carregando estoque...</td></tr>
               ) : TEMPLATE_GROUPS.map(group => (
                 <React.Fragment key={group.group}>
-                  <tr className="op2-tpl-group"><td className="op2-tpl-flavor op2-tpl-group-label" style={{ color: group.color }}><span>{group.group}</span></td><td colSpan={isTransfer ? 7 : 6} /></tr>
+                  <tr className="op2-tpl-group"><td className="op2-tpl-flavor op2-tpl-group-label" style={{ color: group.color }}><span>{group.group}</span></td><td colSpan={columnCount - 1} /></tr>
                   {group.flavors.map(flavor => {
                     const entry = stockByFlavor[flavor.name] || emptyStock();
                     const product = productByFlavor[flavor.name];
@@ -499,7 +514,7 @@ function TemplateOrdemProducaoModal({ open, products = [], onClose, onApply, onA
                           <td>
                             <input className="op2-tpl-qty" type="number" min="0" max={factoryCount} step="1" aria-label={`Cubas de ${flavor.name} para XV`} disabled={factoryCount === 0} title={factoryCount === 0 ? "Sem cubas deste sabor na fábrica" : `${factoryCount} cuba(s) na fábrica`} value={sendXv} onChange={event => setStoreCount(flavor.name, "xv", event.target.value)} />
                           </td>
-                        </> : <td className="op2-tpl-sep">
+                        </> : isView ? null : <td className="op2-tpl-sep">
                           <input
                             className="op2-tpl-qty"
                             type="number"
@@ -530,14 +545,16 @@ function TemplateOrdemProducaoModal({ open, products = [], onClose, onApply, onA
           </details>
         )}
 
+        {!inline && (
         <div style={{ display: "flex", justifyContent: "flex-end", gap: 10, marginTop: 16, paddingTop: 14, borderTop: "1px solid #e2e8f0" }}>
           <button type="button" onClick={onClose} style={{ padding: "10px 16px", border: "1px solid #cbd5e1", borderRadius: 6, background: "#fff", color: "#475569", fontWeight: 700, cursor: "pointer" }}>Fechar</button>
           {isTransfer ? (
             <button type="button" onClick={handleApplyTransfer} disabled={totalToTransfer === 0} style={{ minWidth: 200, padding: "10px 16px", border: 0, borderRadius: 6, background: "#16a34a", color: "#fff", fontWeight: 700, cursor: totalToTransfer === 0 ? "not-allowed" : "pointer", opacity: totalToTransfer === 0 ? .6 : 1, display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8 }}><Icons.BsTruck /> Separar {totalToTransfer} cuba(s)</button>
-          ) : (
+          ) : isView ? null : (
             <button type="button" onClick={handleApply} disabled={totalToProduce === 0} style={{ minWidth: 170, padding: "10px 16px", border: 0, borderRadius: 6, background: "var(--primary-color)", color: "#fff", fontWeight: 700, cursor: totalToProduce === 0 ? "not-allowed" : "pointer", opacity: totalToProduce === 0 ? .6 : 1, display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8 }}><Icons.BsPlusCircleFill /> Adicionar à ordem</button>
           )}
         </div>
+        )}
       </section>
     </div>
   );

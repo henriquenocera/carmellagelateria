@@ -59,6 +59,7 @@ function TransferenciasEstoque() {
   const [transferLoading, setTransferLoading] = useState(false);
   const [transferSaving, setTransferSaving] = useState(false);
   const [showTransferConfirmation, setShowTransferConfirmation] = useState(false);
+  const [editingTransfer, setEditingTransfer] = useState<TransferRecord | null>(null);
   const [availableCubas, setAvailableCubas] = useState<any[]>([]);
   const [storeCards, setStoreCards] = useState<{ ahu: any[]; altoxv: any[] }>({ ahu: [], altoxv: [] });
   const [storeCounts, setStoreCounts] = useState({ ahu: 0, altoxv: 0 });
@@ -192,7 +193,7 @@ function TransferenciasEstoque() {
     }
   }
 
-  async function openNewTransfer() {
+  async function openNewTransfer(transferToEdit: TransferRecord | null = null) {
     setTransferLoading(true);
     try {
       const batchSize = 1000;
@@ -215,6 +216,25 @@ function TransferenciasEstoque() {
         from += batchSize;
       }
 
+      // Cubas já incluídas em transferências pendentes ficam reservadas e não podem entrar em outra transferência.
+      const { data: pendingTransfers, error: pendingError } = await supabase.from("transferencias_cubas")
+        .select("id, cubas_ids")
+        .or("status.is.null,status.eq.Pendente");
+      if (pendingError) throw pendingError;
+      // Ao editar, as cubas da própria transferência continuam disponíveis para ela.
+      const otherPendingTransfers = (pendingTransfers || []).filter((transfer: any) => transfer.id !== transferToEdit?.id);
+      const reservedIds = new Set<number>();
+      otherPendingTransfers.forEach((transfer: any) => (transfer.cubas_ids || []).forEach((id: number) => reservedIds.add(Number(id))));
+      const legacyPendingIds = otherPendingTransfers.filter((transfer: any) => !transfer.cubas_ids?.length).map((transfer: any) => transfer.id);
+      if (legacyPendingIds.length) {
+        const { data: legacyCubes, error: legacyError } = await supabase.from("producao_realizada")
+          .select("id")
+          .in("transferencia_cubas_id", legacyPendingIds);
+        if (legacyError) throw legacyError;
+        (legacyCubes || []).forEach((cube: any) => reservedIds.add(Number(cube.id)));
+      }
+      cubes = cubes.filter(cube => !reservedIds.has(Number(cube.id)));
+
       const [ahuResponse, altoXvResponse] = await Promise.all([
         supabase.from("cardsahu").select("id, title, status, production_date, entry_date, created_at").in("status", ["vitrine-atual", "freezer-estoque"]).order("created_at", { ascending: false }),
         supabase.from("cardsaltoxv").select("id, title, status, production_date, entry_date, created_at").in("status", ["vitrine-atual", "freezer-estoque"]).order("created_at", { ascending: false })
@@ -226,7 +246,14 @@ function TransferenciasEstoque() {
       setAvailableCubas(cubes.sort((a, b) => String(b.data_producao).localeCompare(String(a.data_producao)) || String(a.cadastro_produtos?.nome || "").localeCompare(String(b.cadastro_produtos?.nome || ""), "pt-BR", { sensitivity: "base", numeric: true })));
       setStoreCards({ ahu: ahuCards, altoxv: altoXvCards });
       setStoreCounts({ ahu: ahuCards.length, altoxv: altoXvCards.length });
-      setDestinationByCuba({});
+      const initialDestinations: Record<string, "Loja Ahu" | "Loja Alto XV"> = {};
+      if (transferToEdit && (transferToEdit.destino === "Loja Ahu" || transferToEdit.destino === "Loja Alto XV")) {
+        const loadedIds = new Set(cubes.map(cube => String(cube.id)));
+        const ownIds = transferToEdit.cubas_ids?.length ? transferToEdit.cubas_ids : transferToEdit.cubas.map(cube => cube.id);
+        ownIds.forEach(id => { if (loadedIds.has(String(id))) initialDestinations[String(id)] = transferToEdit.destino as "Loja Ahu" | "Loja Alto XV"; });
+      }
+      setEditingTransfer(transferToEdit);
+      setDestinationByCuba(initialDestinations);
       setShowTransferTemplate(false);
       setShowCategorySelection(false);
       setShowNewTransfer(true);
@@ -280,7 +307,7 @@ function TransferenciasEstoque() {
     });
     setDestinationByCuba(next);
     setShowTransferTemplate(false);
-    if (missing.length) alert(`Estas cubas não estão mais disponíveis na fábrica e ficaram de fora:\n${missing.join("\n")}`);
+    if (missing.length) alert(`Estas cubas não estão mais disponíveis na fábrica (ou já estão reservadas em outra transferência pendente) e ficaram de fora:\n${missing.join("\n")}`);
   }
 
   async function saveCubeWeight(cube: any, field: "peso_bruto" | "tara") {
@@ -338,6 +365,51 @@ function TransferenciasEstoque() {
     setTransferSaving(true);
     const today = new Date();
     const transferDate = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+    if (editingTransfer) {
+      try {
+        // Cubas que continuam no destino original atualizam o registro; cubas movidas para a outra loja geram um novo registro pendente.
+        const ownGroup = groups.find(group => group.destination === editingTransfer.destino);
+        const otherGroups = groups.filter(group => group.destination !== editingTransfer.destino);
+        const pendingFilter = "status.is.null,status.eq.Pendente";
+        if (ownGroup) {
+          const { data: updated, error } = await supabase.from("transferencias_cubas")
+            .update({ cubas_ids: ownGroup.cubas.map(cuba => Number(cuba.id)) })
+            .eq("id", editingTransfer.id)
+            .or(pendingFilter)
+            .select("id");
+          if (error) throw error;
+          if (!updated?.length) throw new Error("esta transferência não está mais pendente");
+        } else {
+          const { data: deleted, error } = await supabase.from("transferencias_cubas")
+            .delete()
+            .eq("id", editingTransfer.id)
+            .or(pendingFilter)
+            .select("id");
+          if (error) throw error;
+          if (!deleted?.length) throw new Error("esta transferência não está mais pendente");
+        }
+        if (otherGroups.length) {
+          const { error } = await supabase.from("transferencias_cubas").insert(otherGroups.map(group => ({
+            data_transferencia: transferDate,
+            descricao: "Transferência de Cubas - Lojas",
+            destino: group.destination,
+            cubas_ids: group.cubas.map(cuba => Number(cuba.id)),
+            user_id: user?.id || null
+          })));
+          if (error) throw error;
+        }
+        setShowTransferConfirmation(false);
+        setShowNewTransfer(false);
+        setEditingTransfer(null);
+        await fetchTransfers();
+      } catch (error: any) {
+        console.error("Erro ao editar transferência:", error);
+        alert(`Não foi possível salvar as alterações: ${error.message || "erro inesperado"}`);
+      } finally {
+        setTransferSaving(false);
+      }
+      return;
+    }
     try {
       const transferRows = groups.map(group => ({
         data_transferencia: transferDate,
@@ -749,7 +821,7 @@ function TransferenciasEstoque() {
                     <td style={{ textAlign: "center" }}><span style={{ display: "inline-block", padding: "6px 10px", borderRadius: 5, background: transfer.status === "Concluída" ? "#f0fdf4" : transfer.status === "Cancelada" ? "#fef2f2" : "#fffbeb", color: transfer.status === "Concluída" ? "#15803d" : transfer.status === "Cancelada" ? "#b91c1c" : "#a16207", fontWeight: 700 }}>{transfer.status || "Pendente"}</span></td>
                     <td style={{ textAlign: "center" }}>{transfer.status === "Concluída" && transfer.cubas.length > 0 && <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 7 }}><button type="button" title="Baixar romaneio de envio" aria-label={`Baixar romaneio de ${transfer.destino || "destino não selecionado"}`} onClick={event => { event.stopPropagation(); printTransferReport(transfer); }} style={{ width: 34, height: 34, border: "1px solid #bfdbfe", borderRadius: 6, background: "#eff6ff", color: "#2563eb", cursor: "pointer" }}><Icons.BsDownload /></button><button type="button" title={copiedTransferId === transfer.id ? "Mensagem copiada!" : "Copiar mensagem para WhatsApp"} aria-label={copiedTransferId === transfer.id ? "Mensagem copiada para a área de transferência" : `Copiar mensagem para avisar ${transfer.destino || "a loja"} pelo WhatsApp`} onClick={event => { event.stopPropagation(); void copyTransferMessage(transfer); }} style={{ width: 34, height: 34, border: "1px solid #bbf7d0", borderRadius: 6, background: "#f0fdf4", color: "#16a34a", cursor: "pointer" }}>{copiedTransferId === transfer.id ? <Icons.BsCheck /> : <Icons.BsWhatsapp />}</button></div>}</td>
                     <td style={{ textAlign: "center", color: "#64748b" }}><strong style={{ display: "block", color: "#475569" }}>{transfer.profiles?.name || "—"}</strong><span style={{ fontSize: ".82rem" }}>{formatDateTime(transfer.created_at)}</span></td>
-                    <td style={{ textAlign: "center" }}><button type="button" title="Excluir transferência" aria-label={`Excluir transferência ${transfer.id}`} onClick={event => { event.stopPropagation(); setTransferToDelete(transfer); }} style={{ width: 34, height: 34, border: "1px solid #fecaca", borderRadius: 6, background: "#fff1f2", color: "#dc2626", cursor: "pointer" }}><Icons.BsTrash /></button></td>
+                    <td style={{ textAlign: "center" }}><div style={{ display: "inline-flex", alignItems: "center", gap: 7 }}>{(transfer.status || "Pendente") === "Pendente" && (transfer.destino === "Loja Ahu" || transfer.destino === "Loja Alto XV") && <button type="button" title="Editar transferência" aria-label={`Editar transferência ${transfer.id}`} disabled={transferLoading} onClick={event => { event.stopPropagation(); void openNewTransfer(transfer); }} style={{ width: 34, height: 34, border: "1px solid #fed7aa", borderRadius: 6, background: "#fff7ed", color: "#c2410c", cursor: transferLoading ? "wait" : "pointer" }}><Icons.BsPencilSquare /></button>}<button type="button" title="Excluir transferência" aria-label={`Excluir transferência ${transfer.id}`} onClick={event => { event.stopPropagation(); setTransferToDelete(transfer); }} style={{ width: 34, height: 34, border: "1px solid #fecaca", borderRadius: 6, background: "#fff1f2", color: "#dc2626", cursor: "pointer" }}><Icons.BsTrash /></button></div></td>
                   </tr>)}
               {hasMore && <tr><td colSpan={9} style={{ padding: 14, textAlign: "center" }}><button type="button" onClick={() => void fetchTransfers(true)} disabled={loadingMore} style={{ display: "inline-flex", alignItems: "center", gap: 7, border: 0, background: "transparent", color: "var(--primary-color)", fontWeight: 700, fontSize: "1rem", cursor: loadingMore ? "wait" : "pointer" }}>{loadingMore ? <><Icons.BsArrowClockwise className="spin" /> Carregando...</> : <><Icons.BsChevronDown /> Carregar mais transferências</>}</button></td></tr>}
             </tbody>
@@ -844,7 +916,7 @@ function TransferenciasEstoque() {
       <section role="dialog" aria-modal="true" aria-labelledby="transfer-created-title" style={{ width: "min(480px, 100%)", padding: 26, borderRadius: 12, background: "#fff", boxShadow: "0 20px 60px rgba(15,23,42,.25)", textAlign: "center", fontSize: "16px" }}>
         <Icons.BsCheckCircleFill style={{ color: "#16a34a", fontSize: 36 }} />
         <h2 id="transfer-created-title" style={{ margin: "12px 0", color: "#334155", fontSize: "26px" }}>Transferência registrada</h2>
-        <p style={{ color: "#475569", lineHeight: 1.5, fontSize: "16px" }}>O registro foi criado. As cubas continuam disponíveis no Estoque Fábrica até você confirmar quais foram transferidas.</p>
+        <p style={{ color: "#475569", lineHeight: 1.5, fontSize: "16px" }}>O registro foi criado. As cubas ficam reservadas para esta transferência (não aparecem em novas transferências) até você confirmar quais foram transferidas ou excluir o registro.</p>
         <button type="button" autoFocus onClick={() => setShowTransferCreated(false)} style={{ marginTop: 14, padding: "10px 24px", border: 0, borderRadius: 6, background: "#80501f", color: "#fff", fontWeight: 700, fontSize: "16px", cursor: "pointer" }}>Entendi</button>
       </section>
     </div>}
@@ -864,7 +936,7 @@ function TransferenciasEstoque() {
     {showNewTransfer && <div role="presentation" onMouseDown={event => { if (event.target === event.currentTarget && !transferSaving) { setShowNewTransfer(false); setPickerStore(null); } }} style={{ position: "fixed", inset: 0, zIndex: 1200, display: "flex", alignItems: "center", justifyContent: "center", padding: 12, background: "rgba(15,23,42,.52)" }}>
       <section role="dialog" aria-modal="true" aria-labelledby="new-transfer-title" style={{ boxSizing: "border-box", width: "min(1600px, calc(100vw - 24px))", maxHeight: "96vh", overflowY: "auto", padding: 24, border: "1px solid #e2e8f0", borderRadius: 14, background: "#fff", boxShadow: "0 24px 70px rgba(15,23,42,.25)", fontSize: "16px" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 16, marginBottom: 8 }}>
-          <div><h2 id="new-transfer-title" style={{ margin: "0 0 6px", color: "#334155", fontSize: "24px" }}>Transferir cubas para Lojas</h2><p style={{ margin: 0, color: "#64748b" }}>Arraste cada cuba de <strong>Cubas Disponíveis</strong> para a Loja Ahú ou Loja Alto XV. As alterações só serão gravadas ao salvar.</p>
+          <div><h2 id="new-transfer-title" style={{ margin: "0 0 6px", color: "#334155", fontSize: "24px" }}>{editingTransfer ? `Editar transferência pendente — ${editingTransfer.destino}` : "Transferir cubas para Lojas"}</h2><p style={{ margin: 0, color: "#64748b" }}>Arraste cada cuba de <strong>Cubas Disponíveis</strong> para a Loja Ahú ou Loja Alto XV. As alterações só serão gravadas ao salvar.</p>
             <button type="button" onClick={() => setShowTransferTemplate(true)} disabled={transferLoading || transferSaving} style={{ display: "inline-flex", alignItems: "center", gap: 7, marginTop: 12, padding: "9px 14px", border: "1px solid #d6c4af", borderRadius: 8, background: "#fbf7f2", color: "#80501f", fontWeight: 700, fontSize: "15px", cursor: "pointer" }}><Icons.BsTable /> Transferir pelo template</button></div>
           <button type="button" aria-label="Fechar nova transferência" onClick={() => { if (!transferSaving) { setShowNewTransfer(false); setPickerStore(null); } }} style={{ border: 0, background: "transparent", color: "#64748b", fontSize: "26px", cursor: transferSaving ? "wait" : "pointer" }}><Icons.BsX /></button>
         </div>
@@ -880,7 +952,7 @@ function TransferenciasEstoque() {
           <span style={{ color: "#64748b", fontWeight: 600 }}>{Object.keys(destinationByCuba).length} cuba(s) selecionadas para transferência</span>
           <div style={{ display: "flex", gap: 9 }}>
             <button type="button" onClick={() => { setShowNewTransfer(false); setPickerStore(null); }} disabled={transferSaving} style={{ padding: "10px 15px", border: "1px solid #cbd5e1", borderRadius: 6, background: "#fff", color: "#475569", fontWeight: 700, fontSize: "16px", cursor: "pointer" }}>Cancelar</button>
-            <button type="button" onClick={() => void saveNewTransfer(false)} disabled={transferSaving || !Object.keys(destinationByCuba).length} style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "10px 18px", border: 0, borderRadius: 6, background: "#16a34a", color: "#fff", fontWeight: 700, fontSize: "16px", cursor: transferSaving || !Object.keys(destinationByCuba).length ? "not-allowed" : "pointer", opacity: transferSaving || !Object.keys(destinationByCuba).length ? .65 : 1 }}><Icons.BsCheckCircleFill /> Registrar transferência</button>
+            <button type="button" onClick={() => void saveNewTransfer(false)} disabled={transferSaving || !Object.keys(destinationByCuba).length} style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "10px 18px", border: 0, borderRadius: 6, background: "#16a34a", color: "#fff", fontWeight: 700, fontSize: "16px", cursor: transferSaving || !Object.keys(destinationByCuba).length ? "not-allowed" : "pointer", opacity: transferSaving || !Object.keys(destinationByCuba).length ? .65 : 1 }}><Icons.BsCheckCircleFill /> {editingTransfer ? "Salvar alterações" : "Registrar transferência"}</button>
           </div>
         </div>
       </section>
@@ -893,15 +965,15 @@ function TransferenciasEstoque() {
     />}
     {showTransferConfirmation && <div role="presentation" onMouseDown={event => { if (event.target === event.currentTarget && !transferSaving) setShowTransferConfirmation(false); }} style={{ position: "fixed", inset: 0, zIndex: 1300, display: "flex", alignItems: "center", justifyContent: "center", padding: 18, background: "rgba(15,23,42,.52)" }}>
       <section role="alertdialog" aria-modal="true" aria-labelledby="transfer-cubes-confirm-title" style={{ boxSizing: "border-box", width: "min(650px, 100%)", maxHeight: "85vh", overflowY: "auto", padding: 24, border: "1px solid #e2e8f0", borderRadius: 12, background: "#fff", boxShadow: "0 20px 60px rgba(15,23,42,.25)", fontSize: "16px" }}>
-        <h2 id="transfer-cubes-confirm-title" style={{ margin: "0 0 7px", color: "#334155", fontSize: "24px" }}>Confirmar registro de transferência</h2>
-        <p style={{ margin: "0 0 16px", color: "#64748b", lineHeight: 1.5 }}>Confira as cubas e os destinos. Será criado apenas o registro; nenhuma cuba será movimentada ainda.</p>
+        <h2 id="transfer-cubes-confirm-title" style={{ margin: "0 0 7px", color: "#334155", fontSize: "24px" }}>{editingTransfer ? "Confirmar alterações da transferência" : "Confirmar registro de transferência"}</h2>
+        <p style={{ margin: "0 0 16px", color: "#64748b", lineHeight: 1.5 }}>{editingTransfer ? `A transferência pendente para ${editingTransfer.destino} passará a ter as cubas abaixo. Cubas colocadas na outra loja viram uma nova transferência pendente, e cubas retiradas voltam a ficar disponíveis.` : "Confira as cubas e os destinos. Será criado apenas o registro; nenhuma cuba será movimentada ainda."}</p>
         {[{ store: "Loja Ahu", cubas: assignedAhuCubas }, { store: "Loja Alto XV", cubas: assignedAltoXvCubas }].filter(group => group.cubas.length > 0).map(group => <div key={group.store} style={{ marginTop: 12, padding: 13, border: "1px solid #dbe3ec", borderRadius: 8, background: "#f8fafc" }}>
           <h3 style={{ margin: "0 0 8px", color: "#475569", fontSize: "17px" }}>{group.store} — {group.cubas.length} cuba(s)</h3>
           <ul style={{ display: "grid", gap: 5, margin: 0, paddingLeft: 20, color: "#334155", fontSize: "15px" }}>{group.cubas.map(cube => <li key={cube.id}>{cube.cadastro_produtos?.nome || "Sabor"} · {cube.codigo || "Sem código"} · {cube.peso_liquido != null ? `${Number(cube.peso_liquido).toFixed(3)} kg` : "Peso líquido —"}</li>)}</ul>
         </div>)}
         <div style={{ display: "flex", justifyContent: "flex-end", gap: 9, marginTop: 20 }}>
           <button type="button" onClick={() => setShowTransferConfirmation(false)} disabled={transferSaving} style={{ padding: "10px 15px", border: "1px solid #cbd5e1", borderRadius: 6, background: "#fff", color: "#475569", fontWeight: 700, fontSize: "16px", cursor: "pointer" }}>Voltar</button>
-          <button type="button" onClick={() => void saveNewTransfer(true)} disabled={transferSaving} style={{ display: "inline-flex", alignItems: "center", gap: 7, padding: "10px 16px", border: 0, borderRadius: 6, background: "#16a34a", color: "#fff", fontWeight: 700, fontSize: "16px", cursor: transferSaving ? "wait" : "pointer" }}>{transferSaving ? <><Icons.BsArrowClockwise className="spin" /> Registrando...</> : <><Icons.BsCheckCircleFill /> Registrar transferência</>}</button>
+          <button type="button" onClick={() => void saveNewTransfer(true)} disabled={transferSaving} style={{ display: "inline-flex", alignItems: "center", gap: 7, padding: "10px 16px", border: 0, borderRadius: 6, background: "#16a34a", color: "#fff", fontWeight: 700, fontSize: "16px", cursor: transferSaving ? "wait" : "pointer" }}>{transferSaving ? <><Icons.BsArrowClockwise className="spin" /> {editingTransfer ? "Salvando..." : "Registrando..."}</> : <><Icons.BsCheckCircleFill /> {editingTransfer ? "Salvar alterações" : "Registrar transferência"}</>}</button>
         </div>
       </section>
     </div>}
