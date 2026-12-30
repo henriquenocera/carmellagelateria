@@ -4,7 +4,7 @@ SET session_replication_role = replica;
 -- PostgreSQL database dump
 --
 
--- \restrict w9pt43LfiddRRdkv1zbila7CxNPipHbdknVd7vhWhqAYfG5wxyk4Udxssfrw3if
+-- \restrict HOwV9iPFxh0IpUFHMlVIBbM3hoPR9jty7zNQalxhUIyyaMM5nOdOcR8IvSqiQ4w
 
 -- Dumped from database version 15.14
 -- Dumped by pg_dump version 17.12
@@ -72049,6 +72049,6 @@ SELECT pg_catalog.setval('"public"."transferencias_cubas_id_seq"', 69, true);
 -- PostgreSQL database dump complete
 --
 
--- \unrestrict w9pt43LfiddRRdkv1zbila7CxNPipHbdknVd7vhWhqAYfG5wxyk4Udxssfrw3if
+-- \unrestrict HOwV9iPFxh0IpUFHMlVIBbM3hoPR9jty7zNQalxhUIyyaMM5nOdOcR8IvSqiQ4w
 
 RESET ALL;
