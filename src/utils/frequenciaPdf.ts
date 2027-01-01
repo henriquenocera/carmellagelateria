@@ -10,6 +10,8 @@ export interface FrequenciaPdfEmployee {
   shortId?: string | null;
   // status por data (yyyy-mm-dd) já resolvido (salvo ou padrão); null = antes da admissão
   statusByDate: { [date: string]: string | null };
+  // os 4 horários do dia na ordem de HORARIOS_HEAD ("HH:MM" ou ""); só dias com algum horário anotado
+  horariosByDate?: { [date: string]: string[] };
   workedDays: number;
 }
 
@@ -44,6 +46,9 @@ const BRAND_LIGHT = "#f7f1eb";
 const WEEKEND_BG = "#faf6f1";
 const HOLIDAY_BG = "#fee2e2";
 const WEEKDAYS = ["D", "S", "T", "Q", "Q", "S", "S"];
+
+const WEEKDAYS_SHORT = ["dom.", "seg.", "ter.", "qua.", "qui.", "sex.", "sáb."];
+const HORARIOS_HEAD = ["Entrada", "Saída pro intervalo", "Retorno do intervalo", "Saída"];
 
 const hexToRgb = (hex: string): [number, number, number] => {
   const h = hex.replace("#", "");
@@ -231,6 +236,54 @@ export function generateFrequenciaPdf({ monthLabel, year, dates, holidays, emplo
       y += 4.5;
     });
   }
+
+  // Horários: uma página por funcionário que tem algum horário anotado no mês
+  employees.forEach((emp) => {
+    const horarios = emp.horariosByDate || {};
+    if (!Object.keys(horarios).length) return;
+
+    doc.addPage();
+    drawHeader();
+    doc.setTextColor(...hexToRgb("#3f2a17"));
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(10);
+    doc.text(`Horários · ${emp.shortId ? emp.shortId + " - " : ""}${emp.name}`, margin, 24);
+
+    autoTable(doc, {
+      head: [["Data", "Dia", "Situação", ...HORARIOS_HEAD]],
+      body: dates.map((d, i) => {
+        const ds = dateStrs[i];
+        const st = emp.statusByDate[ds];
+        const [yy, mm, dd] = ds.split("-");
+        return [
+          `${dd}/${mm}/${yy}`,
+          WEEKDAYS_SHORT[d.getDay()],
+          st ? STATUS_STYLE[st]?.label ?? st : "-",
+          ...(horarios[ds] || ["", "", "", ""]),
+        ];
+      }),
+      startY: 27,
+      margin: { left: margin, right: margin, bottom: 9 },
+      theme: "grid",
+      styles: {
+        font: "helvetica",
+        fontSize: 8,
+        halign: "center",
+        valign: "middle",
+        cellPadding: 0.9,
+        lineColor: hexToRgb("#e5ddd3"),
+        lineWidth: 0.2,
+        textColor: hexToRgb("#3f2a17"),
+      },
+      headStyles: { fillColor: hexToRgb(BRAND_LIGHT), textColor: hexToRgb("#3f2a17"), fontStyle: "bold" },
+      didParseCell: (data) => {
+        if (data.section !== "body") return;
+        const d = dates[data.row.index];
+        if (holidays[dateStrs[data.row.index]]) data.cell.styles.fillColor = hexToRgb(HOLIDAY_BG);
+        else if (d.getDay() === 0 || d.getDay() === 6) data.cell.styles.fillColor = hexToRgb(WEEKEND_BG);
+      },
+    });
+  });
 
   // Rodapé com numeração
   const pages = doc.getNumberOfPages();

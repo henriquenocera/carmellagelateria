@@ -23,6 +23,23 @@ interface AttendanceMap {
   [key: string]: string; // key: employeeId_dateStr, value: status
 }
 
+// Os 4 horários anotados por dia (colunas da tabela frequencia), na ordem em que acontecem
+const HORARIOS = [
+  { key: "hora_entrada", label: "Entrada", short: "Entrada" },
+  { key: "hora_saida_intervalo", label: "Saída pro intervalo", short: "Saída int." },
+  { key: "hora_retorno_intervalo", label: "Retorno do intervalo", short: "Retorno int." },
+  { key: "hora_saida", label: "Saída", short: "Saída" },
+] as const;
+
+type HorarioKey = (typeof HORARIOS)[number]["key"];
+type HorariosDia = { [K in HorarioKey]: string }; // "HH:MM" ou "" se não anotado
+
+interface HorariosMap {
+  [key: string]: HorariosDia; // key: employeeId_dateStr (só dias com algum horário anotado)
+}
+
+const HORARIOS_VAZIOS: HorariosDia = { hora_entrada: "", hora_saida_intervalo: "", hora_retorno_intervalo: "", hora_saida: "" };
+
 const STATUS_OPTIONS = [
   { value: "Trabalhado", label: "Trabalhado", className: "status-trabalhado" },
   { value: "Falta Não Justificada", label: "Falta Não Justificada", className: "status-falta-n-just" },
@@ -39,6 +56,60 @@ const STATUS_OPTIONS = [
   { value: "Rescisão de Contrato", label: "Rescisão de Contrato", className: "status-rescisao-contrato" },
   { value: "Outro", label: "Outro", className: "status-outro" },
 ];
+
+// Aceita "8", "830", "0830", "8:30" ou "8h30" e devolve "HH:MM"; "" se vazio e null se inválido
+const parseHorario = (text: string): string | null => {
+  const t = text.trim();
+  if (!t) return "";
+  const m = t.match(/^(\d{1,2})(?:[:h.]?(\d{2}))?h?$/i);
+  if (!m || Number(m[1]) > 23 || Number(m[2] || 0) > 59) return null;
+  return `${m[1].padStart(2, "0")}:${m[2] || "00"}`;
+};
+
+// Campo de um horário: salva ao sair do campo (Tab, Enter ou clique fora)
+function HorarioInput({ value, label, onSave }: { value: string; label: string; onSave: (value: string) => Promise<void> }) {
+  const [draft, setDraft] = useState<string | null>(null); // null = mostrando o valor salvo
+  const [invalid, setInvalid] = useState(false);
+
+  const commit = async () => {
+    if (draft === null) return;
+    const parsed = parseHorario(draft);
+    if (parsed === null) {
+      setInvalid(true);
+      return;
+    }
+    if (parsed === value) {
+      setDraft(null);
+      return;
+    }
+    setDraft(parsed);
+    await onSave(parsed);
+    // Salvou: passa a mostrar o valor novo. Falhou: volta ao anterior. Não apaga o que foi digitado depois.
+    setDraft((cur) => (cur === parsed ? null : cur));
+  };
+
+  return (
+    <input
+      type="text"
+      inputMode="numeric"
+      maxLength={5}
+      className={`horario-input ${invalid ? "invalid" : ""}`}
+      aria-label={label}
+      aria-invalid={invalid}
+      title={invalid ? "Horário inválido. Digite, por exemplo, 0830 ou 08:30." : label}
+      value={draft ?? value}
+      onFocus={(e) => e.target.select()}
+      onChange={(e) => {
+        setInvalid(false);
+        setDraft(e.target.value);
+      }}
+      onBlur={commit}
+      onKeyDown={(e) => {
+        if (e.key === "Enter") e.currentTarget.blur();
+      }}
+    />
+  );
+}
 
 function Frequencia() {
   const { user } = useAuth();
@@ -67,6 +138,7 @@ function Frequencia() {
   // Modal de exportação em PDF: funcionários marcados para entrar no arquivo
   const [showPdfModal, setShowPdfModal] = useState(false);
   const [pdfSelectedIds, setPdfSelectedIds] = useState<string[]>([]);
+  const [pdfIncludeHorarios, setPdfIncludeHorarios] = useState(true);
 
   interface CommentData {
     text: string;
@@ -78,6 +150,11 @@ function Frequencia() {
   }
 
   const [comments, setComments] = useState<CommentsMap>({});
+  const [horarios, setHorarios] = useState<HorariosMap>({});
+  const [horariosError, setHorariosError] = useState<string | null>(null);
+
+  // Visualização de horários (não é salva, a página sempre abre na visualização padrão)
+  const [showHorarios, setShowHorarios] = useState(false);
   const [profileNames, setProfileNames] = useState<{[key: string]: string}>({});
   const [hoveredCell, setHoveredCell] = useState<{ employeeId: string; date: string } | null>(null);
   const [activeCommentModal, setActiveCommentModal] = useState<{ employeeId: string; date: string; text: string } | null>(null);
@@ -114,7 +191,7 @@ function Frequencia() {
   useEffect(() => {
     if (!loading && profiles.length > 0) {
       setTimeout(() => {
-        if (isTransposed) {
+        if (isTransposed && !showHorarios) {
           const todayCol = document.querySelector('.frequencia-table th.today-col');
           if (todayCol) {
             todayCol.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
@@ -127,7 +204,7 @@ function Frequencia() {
         }
       }, 300);
     }
-  }, [loading, month, year, profiles.length, isTransposed]);
+  }, [loading, month, year, profiles.length, isTransposed, showHorarios]);
 
   async function checkAccess() {
     if (!user) return;
@@ -202,32 +279,47 @@ function Frequencia() {
       const startOfMonthStr = `${startOfPrevMonth.getFullYear()}-${String(startOfPrevMonth.getMonth() + 1).padStart(2, "0")}-01`;
       const endOfMonthStr = `${endOfNextMonth.getFullYear()}-${String(endOfNextMonth.getMonth() + 1).padStart(2, "0")}-${String(endOfNextMonth.getDate()).padStart(2, "0")}`;
 
-      const { data, error: dbError } = await supabase
-        .from("frequencia")
-        .select("*")
-        .gte("date", startOfMonthStr)
-        .lte("date", endOfMonthStr);
+      // O Supabase devolve no máximo 1000 linhas por consulta, então busca em partes
+      const PAGE_SIZE = 1000;
+      const data: any[] = [];
+      for (let from = 0; ; from += PAGE_SIZE) {
+        const { data: pageData, error: dbError } = await supabase
+          .from("frequencia")
+          .select("*")
+          .gte("date", startOfMonthStr)
+          .lte("date", endOfMonthStr)
+          .order("id", { ascending: true })
+          .range(from, from + PAGE_SIZE - 1);
 
-      if (dbError) throw dbError;
+        if (dbError) throw dbError;
+        data.push(...(pageData || []));
+        if (!pageData || pageData.length < PAGE_SIZE) break;
+      }
 
       // Map rows to map key: 'employeeId_date'
       const attMap: AttendanceMap = {};
       const commMap: CommentsMap = {};
-      if (data) {
-        data.forEach((row: any) => {
-          const key = `${row.employee_id}_${row.date}`;
-          attMap[key] = row.status;
-          if (row.observacao) {
-            commMap[key] = {
-              text: row.observacao,
-              created_by: row.observacao_by || "",
-              created_at: row.observacao_at || ""
-            };
-          }
-        });
-      }
+      const horMap: HorariosMap = {};
+      data.forEach((row: any) => {
+        const key = `${row.employee_id}_${row.date}`;
+        attMap[key] = row.status;
+        if (row.observacao) {
+          commMap[key] = {
+            text: row.observacao,
+            created_by: row.observacao_by || "",
+            created_at: row.observacao_at || ""
+          };
+        }
+        if (HORARIOS.some((h) => row[h.key])) {
+          const dia = { ...HORARIOS_VAZIOS };
+          // O banco devolve "HH:MM:SS"
+          HORARIOS.forEach((h) => { dia[h.key] = (row[h.key] || "").slice(0, 5); });
+          horMap[key] = dia;
+        }
+      });
       setAttendance(attMap);
       setComments(commMap);
+      setHorarios(horMap);
       const { data: feriadosData, error: feriadosError } = await supabase
         .from("feriados_globais")
         .select("*")
@@ -346,6 +438,56 @@ function Frequencia() {
       if (prevComment) {
         setComments((prev) => ({ ...prev, [key]: prevComment }));
       }
+    }
+  };
+
+  const handleSaveHorario = async (p: Profile, dateObj: Date, field: HorarioKey, value: string) => {
+    const dateStr = getLocalDateString(dateObj);
+    const key = `${p.id}_${dateStr}`;
+
+    // Dia ainda sem registro: grava junto o status que a tela já mostra (folga fixa ou trabalhado)
+    const isFixedOff = (p.folgas_fixas || "").split(",").includes(String(dateObj.getDay()));
+    const currentStatus = attendance[key] || (isFixedOff ? "Folga Fixa Semanal" : "Trabalhado");
+
+    setSaveStatus("saving");
+    setHorariosError(null);
+
+    try {
+      // Envia só o horário alterado, para não mexer nos outros três
+      const { error } = await supabase
+        .from("frequencia")
+        .upsert(
+          {
+            employee_id: p.id,
+            date: dateStr,
+            status: currentStatus,
+            [field]: value || null,
+            updated_at: new Date().toISOString(),
+          },
+          { onConflict: "employee_id,date" }
+        );
+
+      if (error) throw error;
+
+      setAttendance((prev) => ({ ...prev, [key]: currentStatus }));
+      setHorarios((prev) => {
+        const dia = { ...(prev[key] || HORARIOS_VAZIOS), [field]: value };
+        const copy = { ...prev };
+        if (HORARIOS.some((h) => dia[h.key])) copy[key] = dia;
+        else delete copy[key];
+        return copy;
+      });
+      setSaveStatus("saved");
+      setTimeout(() => setSaveStatus("idle"), 2000);
+    } catch (err: any) {
+      console.error("Erro ao salvar horário:", err);
+      setSaveStatus("error");
+      // PGRST204: coluna não existe (o SQL dos horários ainda não foi rodado)
+      setHorariosError(
+        err?.code === "PGRST204"
+          ? "As colunas de horário ainda não existem no banco. Rode o arquivo supabase/frequencia_horarios.sql no SQL Editor."
+          : `Não foi possível salvar o horário de ${p.name.split(" ")[0]} em ${formatDisplayDate(dateStr)}. Digite de novo.`
+      );
     }
   };
 
@@ -510,11 +652,21 @@ function Frequencia() {
     const displayProfiles = selectedEmployee === "all" ? profiles : profiles.filter(p => p.id === selectedEmployee);
     if (displayProfiles.length === 0) return;
 
+    // Quem tem horário anotado no período ganha mais 4 colunas, logo depois da coluna do status
+    const comHorarios = new Set(
+      displayProfiles
+        .filter((p) => datesList.some((d) => horarios[`${p.id}_${getLocalDateString(d)}`]))
+        .map((p) => p.id)
+    );
+
     // Build CSV Headers
     const headers = [
       "Data",
       "Dia",
-      ...displayProfiles.map((p) => `${p.short_id ? p.short_id + " - " : ""}${p.name}`),
+      ...displayProfiles.flatMap((p) => {
+        const name = `${p.short_id ? p.short_id + " - " : ""}${p.name}`;
+        return comHorarios.has(p.id) ? [name, ...HORARIOS.map((h) => `${name} - ${h.label}`)] : [name];
+      }),
     ];
 
     // Build CSV Rows
@@ -523,7 +675,7 @@ function Frequencia() {
       const displayDate = formatDisplayDate(dateStr);
       const weekday = getWeekdayAbbreviation(dateObj);
 
-      const empStatuses = displayProfiles.map((p) => {
+      const empCells = displayProfiles.flatMap((p) => {
         const key = `${p.id}_${dateStr}`;
         const weekdayVal = String(dateObj.getDay());
         const fixedOffDays = p.folgas_fixas ? p.folgas_fixas.split(",") : [];
@@ -532,10 +684,11 @@ function Frequencia() {
 
         const status = attendance[key] || defaultStatus;
         // Valor salvo continua "Folga Fixa Semanal"; no CSV exibe apenas "Folga"
-        return status === "Folga Fixa Semanal" ? "Folga" : status;
+        const statusLabel = status === "Folga Fixa Semanal" ? "Folga" : status;
+        return comHorarios.has(p.id) ? [statusLabel, ...HORARIOS.map((h) => horarios[key]?.[h.key] || "")] : [statusLabel];
       });
 
-      return [displayDate, weekday, ...empStatuses];
+      return [displayDate, weekday, ...empCells];
     });
 
     // Create CSV content with semicolon separator for direct Excel import in PT-BR
@@ -578,6 +731,7 @@ function Frequencia() {
     const employees = chosen.map((p) => {
       const fixedOffDays = p.folgas_fixas ? p.folgas_fixas.split(",") : [];
       const statusByDate: { [date: string]: string | null } = {};
+      const horariosByDate: { [date: string]: string[] } = {};
       monthDates.forEach((dateObj) => {
         const dateStr = getLocalDateString(dateObj);
         if (p.data_registro && dateStr < p.data_registro) {
@@ -586,12 +740,15 @@ function Frequencia() {
         }
         const isFixedOff = fixedOffDays.includes(String(dateObj.getDay()));
         statusByDate[dateStr] = attendance[`${p.id}_${dateStr}`] || (isFixedOff ? "Folga Fixa Semanal" : "Trabalhado");
+        const dia = horarios[`${p.id}_${dateStr}`];
+        if (pdfIncludeHorarios && dia) horariosByDate[dateStr] = HORARIOS.map((h) => dia[h.key]);
       });
       return {
         id: p.id,
         name: p.name,
         shortId: p.short_id,
         statusByDate,
+        horariosByDate,
         workedDays: getWorkedDaysCount(p.id),
       };
     });
@@ -720,7 +877,7 @@ function Frequencia() {
 
   // Rola até o dia de hoje (linha na visualização padrão, coluna na invertida)
   const scrollToToday = () => {
-    if (isTransposed) {
+    if (isTransposed && !showHorarios) {
       const todayCol = document.querySelector('.frequencia-table th.today-col');
       if (todayCol) {
         todayCol.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
@@ -799,6 +956,15 @@ function Frequencia() {
               Hoje
             </button>
             <button
+              className={`nav-btn transpose-btn ${showHorarios ? "active" : ""}`}
+              onClick={() => setShowHorarios((v) => !v)}
+              title={showHorarios ? "Voltar para a tabela de frequência" : "Ver e anotar os horários de cada dia"}
+              style={{ marginLeft: "8px" }}
+            >
+              <Icons.BsClock />
+              <span style={{ marginLeft: "6px" }}>{showHorarios ? "Ver frequência" : "Ver horários"}</span>
+            </button>
+            {!showHorarios && <button
               className={`nav-btn transpose-btn ${isTransposed ? "active" : ""}`}
               onClick={() => setIsTransposed((v) => !v)}
               title={isTransposed ? "Voltar para dias nas linhas e funcionários nas colunas" : "Inverter: dias nas colunas e funcionários nas linhas"}
@@ -806,7 +972,7 @@ function Frequencia() {
             >
               <Icons.BsArrowLeftRight />
               <span style={{ marginLeft: "6px" }}>{isTransposed ? "Dias nas linhas" : "Dias nas colunas"}</span>
-            </button>
+            </button>}
 
             <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
               <select
@@ -854,6 +1020,8 @@ function Frequencia() {
           </div>
         </div>
 
+        {showHorarios && horariosError && <p className="horarios-error" role="alert">{horariosError}</p>}
+
         {/* Main Grid Sheet */}
         {loading ? (
           <div className="frequencia-table-wrapper" style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '300px' }}>
@@ -877,6 +1045,56 @@ function Frequencia() {
               <p>Nenhum funcionário cadastrado no sistema.</p>
               <p style={{ fontSize: "1.2rem", marginTop: "4px" }}>Cadastre pessoas na aba de Usuários primeiro.</p>
             </div>
+          </div>
+        ) : showHorarios ? (
+          <div className="frequencia-table-wrapper">
+            <table className="frequencia-table horarios-table">
+              <thead>
+                <tr>
+                  <th className="sticky-date" rowSpan={2}>Data</th>
+                  <th className="sticky-day" rowSpan={2}>Dia</th>
+                  {displayProfiles.map((p) => (
+                    <th key={p.id} colSpan={HORARIOS.length} className="horarios-name" title={p.name}>{p.name.split(" ")[0]}</th>
+                  ))}
+                  {selectedEmployee !== "all" && <th rowSpan={2} style={{ width: "100%", background: "transparent", borderRight: "none" }}></th>}
+                </tr>
+                <tr>
+                  {displayProfiles.map((p) => HORARIOS.map((h) => (
+                    <th key={`${p.id}_${h.key}`} className={`horarios-sub ${h.key === "hora_saida" ? "horarios-last" : ""}`} title={h.label}>{h.short}</th>
+                  )))}
+                </tr>
+              </thead>
+              <tbody>
+                {datesList.filter((d) => d.getMonth() === month - 1).map((dateObj) => {
+                  const dateStr = getLocalDateString(dateObj);
+                  const holiday = globalHolidays[dateStr];
+                  return (
+                    <tr key={dateStr} className={`${dateStr === todayStr ? "today" : ""} ${holiday ? "holiday-row" : ""}`}>
+                      <td className="sticky-date" title={holiday}>{formatDisplayDate(dateStr)}</td>
+                      <td className="sticky-day">{getWeekdayAbbreviation(dateObj)}</td>
+                      {displayProfiles.map((p) => {
+                        if (p.data_registro && dateStr < p.data_registro) {
+                          return <td key={p.id} colSpan={HORARIOS.length} className="horarios-last" style={{ backgroundColor: "#f3f4f6", color: "#9ca3af" }}>-</td>;
+                        }
+                        const isFixedOff = (p.folgas_fixas || "").split(",").includes(String(dateObj.getDay()));
+                        const status = attendance[`${p.id}_${dateStr}`] || (isFixedOff ? "Folga Fixa Semanal" : "Trabalhado");
+                        const option = STATUS_OPTIONS.find((opt) => opt.value === status);
+                        return HORARIOS.map((h) => (
+                          <td key={`${p.id}_${h.key}`} className={`${option?.className || ""} ${h.key === "hora_saida" ? "horarios-last" : ""}`}>
+                            <HorarioInput
+                              value={horarios[`${p.id}_${dateStr}`]?.[h.key] || ""}
+                              label={`${p.name.split(" ")[0]}, ${formatDisplayDate(dateStr)} (${option?.label || status}): ${h.label}`}
+                              onSave={(value) => handleSaveHorario(p, dateObj, h.key, value)}
+                            />
+                          </td>
+                        ));
+                      })}
+                      {selectedEmployee !== "all" && <td style={{ width: "100%", borderRight: "none" }}></td>}
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
           </div>
         ) : isTransposed ? (
           <div className="frequencia-table-wrapper">
@@ -1099,6 +1317,15 @@ function Frequencia() {
                 </label>
               ))}
             </div>
+
+            <label className="pdf-export-item">
+              <input
+                type="checkbox"
+                checked={pdfIncludeHorarios}
+                onChange={(e) => setPdfIncludeHorarios(e.target.checked)}
+              />
+              <span>Incluir os horários (uma página para cada funcionário com horário anotado)</span>
+            </label>
 
             <div className="modal-actions">
               <button type="button" className="cancel-btn" onClick={() => setShowPdfModal(false)}>
