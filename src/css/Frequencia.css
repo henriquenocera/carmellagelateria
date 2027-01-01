@@ -640,7 +640,8 @@
 }
 
 /* Elevando o z-index da célula em hover para garantir que o popover flutuante fique sempre por cima das outras linhas e dropdowns */
-.frequencia-table td:hover {
+/* (as colunas fixas ficam de fora: com position relative elas saem do lugar) */
+.frequencia-table td:hover:not(.sticky-date):not(.sticky-day):not(.sticky-name) {
   position: relative;
   z-index: 250 !important;
 }
@@ -1051,19 +1052,48 @@ button.gm-ui-hover-effect:hover {
 }
 .horarios-table th.horarios-sub {
   top: 28px;
-  min-width: 72px;
+  width: 88px;
+  min-width: 88px;
   font-size: 1.05rem;
   font-weight: 600;
   color: var(--text-muted);
   white-space: nowrap;
 }
 .horarios-table .horarios-last { border-right: 2px solid #b9a898; }
+.horarios-dia {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  height: 100%;
+}
+/* Texto do status: numa linha acima dos horários ou, em dia sem expediente, no lugar deles */
+.horarios-status {
+  grid-column: 1 / -1;
+  padding-top: 3px;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.horarios-status.no-lugar {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  pointer-events: none;
+}
+/* Ao clicar para anotar, o texto dá lugar aos campos */
+.horarios-dia:focus-within .horarios-status.no-lugar,
+.horarios-dia:has(.invalid) .horarios-status.no-lugar { visibility: hidden; }
 .horario-input {
   display: block;
   width: 100%;
-  min-width: 72px;
-  height: 26px;
+  min-width: 0;
+  height: 100%;
+  min-height: 26px;
   border: none;
+  border-right: 1px solid var(--border-color);
   outline: none;
   background: transparent;
   color: var(--text-dark);
@@ -1072,6 +1102,8 @@ button.gm-ui-hover-effect:hover {
   font-weight: 600;
   text-align: center;
 }
+.horario-input:last-of-type { border-right: none; }
+.horarios-dia:not(:focus-within):not(:has(.invalid)) .no-lugar ~ .horario-input { border-right-color: transparent; }
 .status-rescisao-contrato .horario-input { color: #fff; }
 .horario-input:hover { box-shadow: inset 0 0 0 1px var(--border-color); }
 .horario-input:focus {
@@ -1083,6 +1115,45 @@ button.gm-ui-hover-effect:hover {
   background: #fee2e2;
   color: #b91c1c;
   box-shadow: inset 0 0 0 2px #ef4444;
+}
+/* Botão que preenche o horário padrão em um clique */
+.horarios-padrao-btn {
+  position: absolute;
+  right: 2px;
+  bottom: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--primary-color);
+  font-size: 1.1rem;
+  opacity: 0.4;
+  cursor: pointer;
+}
+.horarios-dia:hover .horarios-padrao-btn { opacity: 1; }
+.horarios-padrao-btn:hover { background: var(--primary-color); color: #fff; }
+.status-rescisao-contrato .horarios-padrao-btn { color: #fff; }
+/* Apaga os horários do dia: ocupa o lugar do raio; em dia incompleto os dois aparecem, então fica do outro lado da Saída */
+.horarios-padrao-btn.horarios-apagar-btn {
+  color: #b91c1c;
+  opacity: 0;
+}
+.horarios-padrao-btn.horarios-apagar-btn.ao-lado {
+  right: auto;
+  left: calc(75% + 2px);
+}
+.horarios-dia:hover .horarios-padrao-btn.horarios-apagar-btn { opacity: 1; }
+.horarios-padrao-btn.horarios-apagar-btn:hover { background: #ef4444; color: #fff; }
+@media (hover: none) {
+  .horarios-padrao-btn.horarios-apagar-btn { opacity: 0.5; }
+}
+/* Sem comentários flutuantes aqui: a célula com o mouse não deve cobrir as colunas Data e Dia */
+.frequencia-table.horarios-table td:hover:not(.sticky-date):not(.sticky-day):not(.sticky-name) {
+  z-index: 1 !important;
 }
 .horarios-error {
   margin: 0 0 12px;

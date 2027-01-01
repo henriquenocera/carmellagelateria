@@ -86,7 +86,7 @@ const AnaliseVales = () => {
       const { data: prodData } = await supabase.from('produtos_vale').select('*').order('nome');
       if (prodData) setProdutos(prodData);
 
-      const { data: profData } = await supabase.from('profiles').select('*').order('name');
+      const { data: profData } = await supabase.from('profiles').select('id, name, ativo, is_lider, unidade_registrada').order('name');
       if (profData) setProfiles(profData);
     } catch (err) {
       console.error('Erro ao buscar dados auxiliares:', err);

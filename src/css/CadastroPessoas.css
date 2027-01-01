@@ -314,3 +314,14 @@
   line-height: 1.5;
   text-transform: none; /* Garante que não ficará tudo em maiúsculo */
 }
+
+/* Campos do cadastro: dividem a linha sem passar da borda da janela */
+.pessoa-form .form-group {
+  min-width: 0;
+}
+
+.pessoa-form .form-group input,
+.pessoa-form .form-group select {
+  width: 100%;
+  box-sizing: border-box;
+}

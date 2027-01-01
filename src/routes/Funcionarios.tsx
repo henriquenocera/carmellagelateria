@@ -34,7 +34,7 @@ function Funcionarios() {
       setError(null);
       const { data: profilesData, error: dbError } = await supabase
         .from("profiles")
-        .select("*")
+        .select("id, short_id, name, email, ativo, is_admin, is_lider, data_registro, folgas_fixas, controlar_frequencia")
         .eq("controlar_frequencia", true)
         .order("name", { ascending: true });
 

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Helmet } from "react-helmet";
 import * as Icons from "react-icons/bs";
 import { Link } from "react-router-dom";
@@ -40,6 +40,9 @@ interface HorariosMap {
 
 const HORARIOS_VAZIOS: HorariosDia = { hora_entrada: "", hora_saida_intervalo: "", hora_retorno_intervalo: "", hora_saida: "" };
 
+// Horários preenchidos pelo botão de raio na visualização de horários
+const HORARIOS_PADRAO: HorariosDia = { hora_entrada: "11:20", hora_saida_intervalo: "14:30", hora_retorno_intervalo: "15:30", hora_saida: "19:40" };
+
 const STATUS_OPTIONS = [
   { value: "Trabalhado", label: "Trabalhado", className: "status-trabalhado" },
   { value: "Falta Não Justificada", label: "Falta Não Justificada", className: "status-falta-n-just" },
@@ -56,6 +59,9 @@ const STATUS_OPTIONS = [
   { value: "Rescisão de Contrato", label: "Rescisão de Contrato", className: "status-rescisao-contrato" },
   { value: "Outro", label: "Outro", className: "status-outro" },
 ];
+
+// Dias sem expediente: na visualização de horários, o texto do status ocupa o lugar dos horários vazios
+const STATUS_SEM_EXPEDIENTE = ["Falta Não Justificada", "Atestado", "Folga Fixa Semanal", "Domingo de Folga", "Folga Compensatória", "Férias"];
 
 // Aceita "8", "830", "0830", "8:30" ou "8h30" e devolve "HH:MM"; "" se vazio e null se inválido
 const parseHorario = (text: string): string | null => {
@@ -152,6 +158,8 @@ function Frequencia() {
   const [comments, setComments] = useState<CommentsMap>({});
   const [horarios, setHorarios] = useState<HorariosMap>({});
   const [horariosError, setHorariosError] = useState<string | null>(null);
+  const savingFields = useRef<Set<string>>(new Set()); // horários com gravação em andamento
+  const lastFill = useRef({ key: "", at: 0 }); // último clique no raio
 
   // Visualização de horários (não é salva, a página sempre abre na visualização padrão)
   const [showHorarios, setShowHorarios] = useState(false);
@@ -441,7 +449,7 @@ function Frequencia() {
     }
   };
 
-  const handleSaveHorario = async (p: Profile, dateObj: Date, field: HorarioKey, value: string) => {
+  const handleSaveHorarios = async (p: Profile, dateObj: Date, changes: Partial<HorariosDia>) => {
     const dateStr = getLocalDateString(dateObj);
     const key = `${p.id}_${dateStr}`;
 
@@ -449,11 +457,18 @@ function Frequencia() {
     const isFixedOff = (p.folgas_fixas || "").split(",").includes(String(dateObj.getDay()));
     const currentStatus = attendance[key] || (isFixedOff ? "Folga Fixa Semanal" : "Trabalhado");
 
+    const fields = Object.keys(changes) as HorarioKey[];
+    const columns: { [field: string]: string | null } = {};
+    fields.forEach((f) => {
+      columns[f] = changes[f] || null;
+      savingFields.current.add(`${key}_${f}`);
+    });
+
     setSaveStatus("saving");
     setHorariosError(null);
 
     try {
-      // Envia só o horário alterado, para não mexer nos outros três
+      // Envia só os horários alterados, para não mexer nos outros
       const { error } = await supabase
         .from("frequencia")
         .upsert(
@@ -461,7 +476,7 @@ function Frequencia() {
             employee_id: p.id,
             date: dateStr,
             status: currentStatus,
-            [field]: value || null,
+            ...columns,
             updated_at: new Date().toISOString(),
           },
           { onConflict: "employee_id,date" }
@@ -471,7 +486,7 @@ function Frequencia() {
 
       setAttendance((prev) => ({ ...prev, [key]: currentStatus }));
       setHorarios((prev) => {
-        const dia = { ...(prev[key] || HORARIOS_VAZIOS), [field]: value };
+        const dia = { ...(prev[key] || HORARIOS_VAZIOS), ...changes };
         const copy = { ...prev };
         if (HORARIOS.some((h) => dia[h.key])) copy[key] = dia;
         else delete copy[key];
@@ -486,9 +501,35 @@ function Frequencia() {
       setHorariosError(
         err?.code === "PGRST204"
           ? "As colunas de horário ainda não existem no banco. Rode o arquivo supabase/frequencia_horarios.sql no SQL Editor."
-          : `Não foi possível salvar o horário de ${p.name.split(" ")[0]} em ${formatDisplayDate(dateStr)}. Digite de novo.`
+          : `Não foi possível salvar o horário de ${p.name.split(" ")[0]} em ${formatDisplayDate(dateStr)}. Tente de novo.`
       );
+    } finally {
+      fields.forEach((f) => savingFields.current.delete(`${key}_${f}`));
     }
+  };
+
+  // Um clique: preenche com o horário padrão só os campos vazios do dia, sem trocar o que já foi anotado
+  const handleFillPadrao = (p: Profile, dateObj: Date) => {
+    const key = `${p.id}_${getLocalDateString(dateObj)}`;
+    const changes: Partial<HorariosDia> = {};
+    HORARIOS.forEach((h) => {
+      if (!horarios[key]?.[h.key] && !savingFields.current.has(`${key}_${h.key}`)) changes[h.key] = HORARIOS_PADRAO[h.key];
+    });
+    if (Object.keys(changes).length > 0) {
+      lastFill.current = { key, at: Date.now() };
+      handleSaveHorarios(p, dateObj, changes);
+    }
+  };
+
+  // Apaga os 4 horários do dia (status e comentário ficam). Só pede confirmação se houver algo diferente do padrão.
+  const handleClearHorarios = (p: Profile, dateObj: Date, dia: HorariosDia) => {
+    // A lixeira aparece no lugar do raio: ignora o segundo clique de um clique duplo, que apagaria o que acabou de preencher
+    const key = `${p.id}_${getLocalDateString(dateObj)}`;
+    if (lastFill.current.key === key && Date.now() - lastFill.current.at < 700) return;
+
+    const isPadrao = HORARIOS.every((h) => !dia[h.key] || dia[h.key] === HORARIOS_PADRAO[h.key]);
+    if (!isPadrao && !window.confirm(`Apagar os horários de ${p.name.split(" ")[0]} em ${formatDisplayDate(getLocalDateString(dateObj))}?`)) return;
+    handleSaveHorarios(p, dateObj, HORARIOS_VAZIOS);
   };
 
   // Generate days array for 3 months (prev, current, next)
@@ -1079,15 +1120,50 @@ function Frequencia() {
                         const isFixedOff = (p.folgas_fixas || "").split(",").includes(String(dateObj.getDay()));
                         const status = attendance[`${p.id}_${dateStr}`] || (isFixedOff ? "Folga Fixa Semanal" : "Trabalhado");
                         const option = STATUS_OPTIONS.find((opt) => opt.value === status);
-                        return HORARIOS.map((h) => (
-                          <td key={`${p.id}_${h.key}`} className={`${option?.className || ""} ${h.key === "hora_saida" ? "horarios-last" : ""}`}>
-                            <HorarioInput
-                              value={horarios[`${p.id}_${dateStr}`]?.[h.key] || ""}
-                              label={`${p.name.split(" ")[0]}, ${formatDisplayDate(dateStr)} (${option?.label || status}): ${h.label}`}
-                              onSave={(value) => handleSaveHorario(p, dateObj, h.key, value)}
-                            />
+                        const dia = horarios[`${p.id}_${dateStr}`];
+                        const textoNoLugar = !dia && STATUS_SEM_EXPEDIENTE.includes(status);
+                        return (
+                          <td key={p.id} colSpan={HORARIOS.length} className={`horarios-last ${option?.className || ""}`}>
+                            <div className="horarios-dia">
+                              {status !== "Trabalhado" && (
+                                <span className={`horarios-status ${textoNoLugar ? "no-lugar" : ""}`}>{option?.label || status}</span>
+                              )}
+                              {HORARIOS.map((h) => (
+                                <HorarioInput
+                                  key={h.key}
+                                  value={dia?.[h.key] || ""}
+                                  label={`${p.name.split(" ")[0]}, ${formatDisplayDate(dateStr)} (${option?.label || status}): ${h.label}`}
+                                  onSave={(value) => handleSaveHorarios(p, dateObj, { [h.key]: value })}
+                                />
+                              ))}
+                              {dia && (
+                                <button
+                                  type="button"
+                                  className={`horarios-padrao-btn horarios-apagar-btn ${HORARIOS.some((h) => !dia[h.key]) ? "ao-lado" : ""}`}
+                                  tabIndex={-1}
+                                  title="Apagar os horários deste dia"
+                                  aria-label={`Apagar os horários de ${p.name.split(" ")[0]} em ${formatDisplayDate(dateStr)}`}
+                                  onClick={() => handleClearHorarios(p, dateObj, dia)}
+                                >
+                                  <Icons.BsTrash />
+                                </button>
+                              )}
+                              {!textoNoLugar && HORARIOS.some((h) => !dia?.[h.key]) && (
+                                <button
+                                  type="button"
+                                  className="horarios-padrao-btn"
+                                  tabIndex={-1}
+                                  title={`Preencher horário padrão: ${HORARIOS.map((h) => HORARIOS_PADRAO[h.key]).join(", ")}`}
+                                  aria-label={`Preencher horário padrão de ${p.name.split(" ")[0]} em ${formatDisplayDate(dateStr)}`}
+                                  onMouseDown={(e) => e.preventDefault()} // mantém o foco no campo que estiver sendo digitado
+                                  onClick={() => handleFillPadrao(p, dateObj)}
+                                >
+                                  <Icons.BsLightningFill />
+                                </button>
+                              )}
+                            </div>
                           </td>
-                        ));
+                        );
                       })}
                       {selectedEmployee !== "all" && <td style={{ width: "100%", borderRight: "none" }}></td>}
                     </tr>

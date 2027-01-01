@@ -36,10 +36,26 @@ const WEEKDAYS = [
   { value: "0", label: "Dom" }
 ];
 
+// Mesmas unidades usadas em Análise de Vales
+const LOJAS = ["Alto da XV", "Batel", "Ahu", "Fábrica"];
+
+const selectStyle = { padding: "10px", border: "1px solid var(--border-color)", borderRadius: "6px", fontFamily: "inherit", fontSize: "14px", width: "100%", backgroundColor: "#fff" };
+
+// 00.000.000/0000-00 (aceita letras: CNPJs novos podem ser alfanuméricos)
+const formatCnpj = (value: string) => {
+  const c = value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 14);
+  return [c.slice(0, 2), c.slice(2, 5), c.slice(5, 8)].filter(Boolean).join(".")
+    + (c.length > 8 ? `/${c.slice(8, 12)}` : "")
+    + (c.length > 12 ? `-${c.slice(12)}` : "");
+};
+
+// name = Nome Abreviado (usado em todo o sistema) | unidade_registrada = Loja | data_registro = Admissão
 interface Profile {
   id: string;
   short_id: string | null;
   name: string;
+  nome_completo?: string | null;
+  cnpj_registrado?: string | null;
   email: string;
   updated_at: string;
   is_admin: boolean | null;
@@ -81,10 +97,11 @@ function CadastroPessoas() {
   const [saving, setSaving] = useState(false);
   
   const initialFormData = {
-    id: "", name: "", email: "", short_id: "", is_admin: false, is_lider: false, controlar_frequencia: true, folgas_fixas: "", ativo: true, data_registro: "", passagens_urbs: 0, passagens_metrocard: 0,
+    id: "", name: "", nome_completo: "", cnpj_registrado: "", email: "", short_id: "", is_admin: false, is_lider: false, controlar_frequencia: true, folgas_fixas: "", ativo: true, data_registro: "", passagens_urbs: 0, passagens_metrocard: 0,
     data_demissao: "", cpf: "", rg: "", cargo: "", telefone: "", endereco: "", sexo: "", data_nascimento: "", cidade_nascimento: "", estado_civil: "", dependentes: 0, ctps: "", unidade_registrada: "", chaves: "", uniformes: ""
   };
   const [formData, setFormData] = useState(initialFormData);
+  const [cnpjsContas, setCnpjsContas] = useState<string[]>([]);
   const [createLogin, setCreateLogin] = useState(false);
   const [generatedPassword, setGeneratedPassword] = useState<string | null>(null);
 
@@ -128,6 +145,7 @@ function CadastroPessoas() {
       if (data && data.is_admin) {
         setIsAuthorized(true);
         fetchProfiles();
+        fetchCnpjs();
       } else {
         setIsAuthorized(false);
       }
@@ -141,14 +159,16 @@ function CadastroPessoas() {
     try {
       setLoading(true);
       setError(null);
-      const { data, error: dbError } = await supabase
-        .from("profiles")
-        .select("*")
-        .order("name", { ascending: true });
+      // Os dados pessoais só saem por esta função, que confere se quem chama é administrador
+      let { data, error: dbError } = await supabase.rpc("listar_pessoas_admin");
+      if (dbError?.code === "PGRST202") {
+        // supabase/seguranca_cadastro_pessoas.sql ainda não foi rodado: lê a tabela direto
+        ({ data, error: dbError } = await supabase.from("profiles").select("*"));
+      }
 
       if (dbError) throw dbError;
 
-      const sorted = (data || []).sort((a, b) => {
+      const sorted = (data || []).sort((a: Profile, b: Profile) => {
         const aActive = a.ativo !== false;
         const bActive = b.ativo !== false;
         if (aActive && !bActive) return -1;
@@ -171,11 +191,29 @@ function CadastroPessoas() {
     }
   }
 
+  // CNPJs da empresa já cadastrados em Contas, para sugerir no campo
+  async function fetchCnpjs() {
+    const { data } = await supabase.from("contas").select("cnpj");
+    setCnpjsContas((data || []).map((c: any) => formatCnpj(c.cnpj || "")).filter(Boolean));
+  }
+
+  // Sugere o próximo ID nunca usado (dá para trocar antes de salvar)
+  async function suggestShortId(personId = "") {
+    const { data, error } = await supabase.rpc("proximo_id_pessoa");
+    if (error || !data) {
+      console.error("Erro ao sugerir ID:", error);
+      return;
+    }
+    setFormData((prev) => (prev.id !== personId || prev.short_id ? prev : { ...prev, short_id: data }));
+  }
+
   const openModal = (profile?: Profile) => {
     if (profile) {
       setFormData({
         id: profile.id,
         name: profile.name || "",
+        nome_completo: profile.nome_completo || "",
+        cnpj_registrado: profile.cnpj_registrado || "",
         email: profile.email || "",
         short_id: profile.short_id || "",
         is_admin: profile.is_admin || false,
@@ -206,6 +244,7 @@ function CadastroPessoas() {
     } else {
       setFormData(initialFormData);
       setCreateLogin(true); // Default to true for new users
+      suggestShortId();
     }
     setActiveTab("pessoais");
     setGeneratedPassword(null);
@@ -221,10 +260,55 @@ function CadastroPessoas() {
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name || !formData.email) {
-      alert("Preencha nome e e-mail.");
+    if (!formData.name.trim() || !formData.email) {
+      alert("Preencha nome abreviado e e-mail.");
       return;
     }
+    const original = profiles.find((p) => p.id === formData.id);
+    const idMudou = formData.short_id !== (original?.short_id || "");
+    if ((!formData.id || idMudou) && !/^\d{4}$/.test(formData.short_id)) {
+      setActiveTab("contratuais");
+      alert("O ID precisa ter exatamente 4 dígitos.");
+      return;
+    }
+    const cnpjMudou = formData.cnpj_registrado !== (original?.cnpj_registrado || "");
+    if (cnpjMudou && formData.cnpj_registrado && formData.cnpj_registrado.length !== 18) {
+      setActiveTab("contratuais");
+      alert("O CNPJ está incompleto.");
+      return;
+    }
+
+    const dadosPessoa = {
+      name: formData.name.trim(),
+      nome_completo: formData.nome_completo.trim() || null,
+      cnpj_registrado: formData.cnpj_registrado || null,
+      email: formData.email,
+      short_id: formData.short_id || null,
+      is_admin: formData.is_admin,
+      is_lider: formData.is_lider,
+      controlar_frequencia: formData.controlar_frequencia,
+      folgas_fixas: formData.folgas_fixas,
+      ativo: formData.ativo,
+      data_registro: formData.data_registro || null,
+      passagens_urbs: formData.passagens_urbs,
+      passagens_metrocard: formData.passagens_metrocard,
+      data_demissao: formData.data_demissao || null,
+      cpf: formData.cpf || null,
+      rg: formData.rg || null,
+      cargo: formData.cargo || null,
+      telefone: formData.telefone || null,
+      endereco: formData.endereco || null,
+      sexo: formData.sexo || null,
+      data_nascimento: formData.data_nascimento || null,
+      cidade_nascimento: formData.cidade_nascimento || null,
+      estado_civil: formData.estado_civil || null,
+      dependentes: formData.dependentes || 0,
+      ctps: formData.ctps || null,
+      unidade_registrada: formData.unidade_registrada || null,
+      chaves: formData.chaves || null,
+      uniformes: formData.uniformes || null,
+      updated_at: new Date().toISOString()
+    };
 
     try {
       setSaving(true);
@@ -232,41 +316,18 @@ function CadastroPessoas() {
         // Update
         const { error: updateError } = await supabase
           .from("profiles")
-          .update({
-            name: formData.name,
-            email: formData.email,
-            short_id: formData.short_id,
-            is_admin: formData.is_admin,
-            is_lider: formData.is_lider,
-            controlar_frequencia: formData.controlar_frequencia,
-            folgas_fixas: formData.folgas_fixas,
-            ativo: formData.ativo,
-            data_registro: formData.data_registro || null,
-            passagens_urbs: formData.passagens_urbs,
-            passagens_metrocard: formData.passagens_metrocard,
-            data_demissao: formData.data_demissao || null,
-            cpf: formData.cpf || null,
-            rg: formData.rg || null,
-            cargo: formData.cargo || null,
-            telefone: formData.telefone || null,
-            endereco: formData.endereco || null,
-            sexo: formData.sexo || null,
-            data_nascimento: formData.data_nascimento || null,
-            cidade_nascimento: formData.cidade_nascimento || null,
-            estado_civil: formData.estado_civil || null,
-            dependentes: formData.dependentes || 0,
-            ctps: formData.ctps || null,
-            unidade_registrada: formData.unidade_registrada || null,
-            chaves: formData.chaves || null,
-            uniformes: formData.uniformes || null,
-            updated_at: new Date().toISOString()
-          })
+          .update(dadosPessoa)
           .eq("id", formData.id);
         if (updateError) throw updateError;
         closeModal();
       } else {
         // Create
         if (createLogin) {
+          // Confere o ID antes, para não criar o login e depois falhar ao gravar os dados
+          const { data: idLivre, error: idError } = await supabase.rpc("id_pessoa_livre", { p_short_id: formData.short_id });
+          if (idError) throw idError;
+          if (!idLivre) throw new Error(`O ID ${formData.short_id} já foi usado por outra pessoa e não pode ser repetido.`);
+
           // Generate a random 8-character password
           const newPassword = Math.random().toString(36).slice(-8);
 
@@ -290,40 +351,21 @@ function CadastroPessoas() {
           // To be safe and ensure the profile table matches what the user entered:
           const userId = authData?.user?.id;
           if (userId) {
-            const { error: upsertError } = await supabase
+            // O perfil normalmente já foi criado junto com o login; se não foi, cria agora
+            const { data: atualizados, error: updateError } = await supabase
               .from("profiles")
-              .upsert([{
-                id: userId,
-                name: formData.name,
-                email: formData.email,
-                short_id: formData.short_id,
-                is_admin: formData.is_admin,
-                is_lider: formData.is_lider,
-                controlar_frequencia: formData.controlar_frequencia,
-                folgas_fixas: formData.folgas_fixas,
-                ativo: formData.ativo,
-                data_registro: formData.data_registro || null,
-                passagens_urbs: formData.passagens_urbs,
-                passagens_metrocard: formData.passagens_metrocard,
-                data_demissao: formData.data_demissao || null,
-                cpf: formData.cpf || null,
-                rg: formData.rg || null,
-                cargo: formData.cargo || null,
-                telefone: formData.telefone || null,
-                endereco: formData.endereco || null,
-                sexo: formData.sexo || null,
-                data_nascimento: formData.data_nascimento || null,
-                cidade_nascimento: formData.cidade_nascimento || null,
-                estado_civil: formData.estado_civil || null,
-                dependentes: formData.dependentes || 0,
-                ctps: formData.ctps || null,
-                unidade_registrada: formData.unidade_registrada || null,
-                chaves: formData.chaves || null,
-                uniformes: formData.uniformes || null,
-                updated_at: new Date().toISOString()
-              }], { onConflict: 'id' });
+              .update(dadosPessoa)
+              .eq("id", userId)
+              .select("id");
+            let upsertError = updateError;
+            if (!updateError && !atualizados?.length) {
+              ({ error: upsertError } = await supabase.from("profiles").insert([{ id: userId, ...dadosPessoa }]));
+            }
 
-            if (upsertError) console.error("Erro ao fazer upsert no profile:", upsertError);
+            if (upsertError) {
+              console.error("Erro ao gravar os dados do perfil:", upsertError);
+              alert(`O login foi criado, mas os dados da pessoa não foram salvos: ${upsertError.message}\nAnote a senha a seguir e depois edite a pessoa na lista para completar o cadastro.`);
+            }
           }
 
           setGeneratedPassword(newPassword);
@@ -332,36 +374,7 @@ function CadastroPessoas() {
           const newId = crypto.randomUUID();
           const { error: insertError } = await supabase
             .from("profiles")
-            .insert([{
-              id: newId,
-              name: formData.name,
-              email: formData.email,
-              short_id: formData.short_id,
-              is_admin: formData.is_admin,
-              is_lider: formData.is_lider,
-              controlar_frequencia: formData.controlar_frequencia,
-              folgas_fixas: formData.folgas_fixas,
-              ativo: formData.ativo,
-              data_registro: formData.data_registro || null,
-              passagens_urbs: formData.passagens_urbs,
-              passagens_metrocard: formData.passagens_metrocard,
-              data_demissao: formData.data_demissao || null,
-              cpf: formData.cpf || null,
-              rg: formData.rg || null,
-              cargo: formData.cargo || null,
-              telefone: formData.telefone || null,
-              endereco: formData.endereco || null,
-              sexo: formData.sexo || null,
-              data_nascimento: formData.data_nascimento || null,
-              cidade_nascimento: formData.cidade_nascimento || null,
-              estado_civil: formData.estado_civil || null,
-              dependentes: formData.dependentes || 0,
-              ctps: formData.ctps || null,
-              unidade_registrada: formData.unidade_registrada || null,
-              chaves: formData.chaves || null,
-              uniformes: formData.uniformes || null,
-              updated_at: new Date().toISOString()
-            }]);
+            .insert([{ id: newId, ...dadosPessoa }]);
           if (insertError) throw insertError;
           closeModal();
         }
@@ -370,6 +383,11 @@ function CadastroPessoas() {
       fetchProfiles();
     } catch (err: any) {
       console.error("Erro ao salvar perfil:", err);
+      // Coluna ou função inexistente: o SQL desta página ainda não foi rodado
+      if (["PGRST202", "PGRST204", "42703", "42883"].includes(err.code)) {
+        alert("Falta atualizar o banco: rode o arquivo supabase/cadastro_pessoas_campos.sql no SQL Editor do Supabase.");
+        return;
+      }
       alert(`Erro ao salvar: ${err.message || "Verifique se as permissões do banco permitem esta ação."}`);
     } finally {
       setSaving(false);
@@ -499,6 +517,7 @@ function CadastroPessoas() {
                       {p.is_admin && <span style={{ marginLeft: "8px", background: "#fef3c7", color: "#d97706", fontSize: "11px", padding: "2px 6px", borderRadius: "10px", fontWeight: "bold" }}>Admin</span>}
                       {p.is_lider && <span style={{ marginLeft: "8px", background: "#dbeafe", color: "#2563eb", fontSize: "11px", padding: "2px 6px", borderRadius: "10px", fontWeight: "bold" }}>Líder</span>}
                       {p.ativo === false && <span style={{ marginLeft: "8px", background: "#fee2e2", color: "#ef4444", fontSize: "11px", padding: "2px 6px", borderRadius: "10px", fontWeight: "bold" }}>Inativo</span>}
+                      {p.nome_completo && p.nome_completo !== p.name && <div style={{ fontWeight: 400, fontSize: "12px", color: "var(--text-muted)" }}>{p.nome_completo}</div>}
                     </td>
                     <td>{p.email || "-"}</td>
                     <td>
@@ -575,7 +594,7 @@ function CadastroPessoas() {
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSave} style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+              <form onSubmit={handleSave} className="pessoa-form" style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
                 <div className="tabs-header" style={{ display: "flex", gap: "16px", borderBottom: "1px solid var(--border-color)", marginBottom: "12px" }}>
                   <button type="button" onClick={() => setActiveTab("pessoais")} style={{ background: "none", border: "none", borderBottom: activeTab === "pessoais" ? "2px solid var(--primary-color)" : "2px solid transparent", color: activeTab === "pessoais" ? "var(--primary-color)" : "var(--text-muted)", padding: "8px 16px", cursor: "pointer", fontWeight: "bold", fontSize: "14px", transition: "all 0.2s" }}>Dados Pessoais</button>
                   <button type="button" onClick={() => setActiveTab("contratuais")} style={{ background: "none", border: "none", borderBottom: activeTab === "contratuais" ? "2px solid var(--primary-color)" : "2px solid transparent", color: activeTab === "contratuais" ? "var(--primary-color)" : "var(--text-muted)", padding: "8px 16px", cursor: "pointer", fontWeight: "bold", fontSize: "14px", transition: "all 0.2s" }}>Dados Contratuais</button>
@@ -586,7 +605,11 @@ function CadastroPessoas() {
                     <div style={{ display: "flex", gap: "12px", alignItems: "flex-end" }}>
                       <div className="form-group" style={{ flex: 2 }}>
                         <label>Nome Completo</label>
-                        <input type="text" required value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} placeholder="Ex: João Silva" />
+                        <input type="text" value={formData.nome_completo} onChange={(e) => setFormData({ ...formData, nome_completo: e.target.value })} placeholder="Ex: João da Silva Santos" />
+                      </div>
+                      <div className="form-group" style={{ flex: 1 }}>
+                        <label style={{ whiteSpace: "nowrap" }}>Nome Abreviado</label>
+                        <input type="text" required value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} placeholder="Ex: João" title="Nome usado no sistema (Frequência, Escala, Vales). Os vales são ligados à pessoa por este nome." />
                       </div>
                       <div className="form-group" style={{ flex: 2 }}>
                         <label>E-mail</label>
@@ -656,17 +679,26 @@ function CadastroPessoas() {
                         <label>Cargo</label>
                         <input type="text" value={formData.cargo || ""} onChange={(e) => setFormData({ ...formData, cargo: e.target.value })} />
                       </div>
-                      <div className="form-group" style={{ flex: "1 1 150px" }}>
-                        <label>Unidade Registrada</label>
-                        <input type="text" value={formData.unidade_registrada || ""} onChange={(e) => setFormData({ ...formData, unidade_registrada: e.target.value })} placeholder="Ex: Matriz" />
+                      <div className="form-group" style={{ flex: "1 1 130px" }}>
+                        <label>Loja</label>
+                        <select value={formData.unidade_registrada || ""} onChange={(e) => setFormData({ ...formData, unidade_registrada: e.target.value })} style={selectStyle}>
+                          <option value="">Selecione</option>
+                          {formData.unidade_registrada && !LOJAS.includes(formData.unidade_registrada) && (
+                            <option value={formData.unidade_registrada}>{formData.unidade_registrada}</option>
+                          )}
+                          {LOJAS.map((loja) => <option key={loja} value={loja}>{loja}</option>)}
+                        </select>
+                      </div>
+                      <div className="form-group" style={{ flex: "1 1 180px" }}>
+                        <label>CNPJ Registrado</label>
+                        <input type="text" list="cnpjsRegistrados" value={formData.cnpj_registrado} onChange={(e) => setFormData({ ...formData, cnpj_registrado: formatCnpj(e.target.value) })} placeholder="00.000.000/0000-00" />
+                        <datalist id="cnpjsRegistrados">
+                          {Array.from(new Set([...cnpjsContas, ...profiles.map((p) => p.cnpj_registrado || "")])).filter(Boolean).map((c) => <option key={c} value={c} />)}
+                        </datalist>
                       </div>
                       <div className="form-group" style={{ flex: "1 1 150px" }}>
                         <label>Nº CTPS</label>
                         <input type="text" value={formData.ctps || ""} onChange={(e) => setFormData({ ...formData, ctps: e.target.value })} />
-                      </div>
-                      <div className="form-group" style={{ flex: "1 1 80px" }}>
-                        <label>ID (Máx 4)</label>
-                        <input type="text" maxLength={4} value={formData.short_id || ""} onChange={(e) => setFormData({ ...formData, short_id: e.target.value.replace(/\D/g, '') })} placeholder="1234" />
                       </div>
                     </div>
 
@@ -698,7 +730,20 @@ function CadastroPessoas() {
                         <label style={{ textTransform: "none", whiteSpace: "nowrap" }}>Metrocard/Dia</label>
                         <input type="number" min={0} value={formData.passagens_metrocard || 0} onChange={(e) => setFormData({ ...formData, passagens_metrocard: parseInt(e.target.value) || 0 })} />
                       </div>
-                      <div style={{ flex: "2 1 300px" }}></div>
+                      <div className="form-group" style={{ flex: "1 1 150px" }}>
+                        <label>Status</label>
+                        <select value={formData.ativo ? "ativo" : "inativo"} onChange={(e) => setFormData({ ...formData, ativo: e.target.value === "ativo" })} style={selectStyle}>
+                          <option value="ativo">Ativo</option>
+                          <option value="inativo">Inativo</option>
+                        </select>
+                      </div>
+                      <div className="form-group" style={{ flex: "1 1 150px" }}>
+                        <label>ID (4 dígitos)</label>
+                        <input type="text" maxLength={4} value={formData.short_id || ""} onChange={(e) => setFormData({ ...formData, short_id: e.target.value.replace(/\D/g, '') })} placeholder="1234" />
+                        {formData.id && !formData.short_id && (
+                          <button type="button" onClick={() => suggestShortId(formData.id)} style={{ background: "none", border: "none", padding: 0, color: "var(--primary-color)", fontSize: "12px", fontWeight: 600, cursor: "pointer", textAlign: "left" }}>Gerar ID livre</button>
+                        )}
+                      </div>
                     </div>
 
                     <div className="form-group" style={{ marginTop: "4px" }}>
@@ -719,10 +764,6 @@ function CadastroPessoas() {
                 )}
 
                 <div style={{ display: "flex", flexWrap: "wrap", gap: "16px", marginTop: "8px", padding: "12px", background: "#f8fafc", borderRadius: "8px", border: "1px solid #e2e8f0" }}>
-                  <div className="checkbox-group">
-                    <input type="checkbox" id="ativoCheckbox" checked={formData.ativo} onChange={(e) => setFormData({ ...formData, ativo: e.target.checked })} />
-                    <label htmlFor="ativoCheckbox">Usuário Ativo</label>
-                  </div>
                   <div className="checkbox-group">
                     <input type="checkbox" id="controlarFrequenciaCheckbox" checked={formData.controlar_frequencia} onChange={(e) => setFormData({ ...formData, controlar_frequencia: e.target.checked })} />
                     <label htmlFor="controlarFrequenciaCheckbox">Controlar Frequência</label>
