@@ -4,7 +4,7 @@ SET session_replication_role = replica;
 -- PostgreSQL database dump
 --
 
--- \restrict FHg7z0VLogyipcXMlIrRj650C2XUqfekglvOG4yeOnBgmszpFkSgcSaKZfCcyFK
+-- \restrict EJN9jPXO99jylA3Dyo1mdlUXunI9aEqPp2bVyfM9gP2IS3COIEI9znZAbP9p64Z
 
 -- Dumped from database version 15.14
 -- Dumped by pg_dump version 17.12
@@ -16135,6 +16135,8 @@ COPY "auth"."audit_log_entries" ("instance_id", "id", "payload", "created_at", "
 00000000-0000-0000-0000-000000000000	3b520f37-0fc2-440b-a3b2-84a53940f897	{"action":"login","actor_id":"3e256b24-5324-4a89-b920-2ea6ca355527","actor_name":"Manuela","actor_username":"demeloaguiar2009@gmail.com","actor_via_sso":false,"log_type":"account","traits":{"provider":"email"}}	2026-12-21 17:59:01.598518+00	
 00000000-0000-0000-0000-000000000000	28b19d1a-bb36-4f16-bc28-2b555df22517	{"action":"login","actor_id":"3e256b24-5324-4a89-b920-2ea6ca355527","actor_name":"Manuela","actor_username":"demeloaguiar2009@gmail.com","actor_via_sso":false,"log_type":"account","traits":{"provider":"email"}}	2026-12-22 14:45:57.095182+00	
 00000000-0000-0000-0000-000000000000	4bc1a9e1-5ca4-42e1-88ec-078dbdfb831b	{"action":"logout","actor_id":"3e256b24-5324-4a89-b920-2ea6ca355527","actor_name":"Manuela","actor_username":"demeloaguiar2009@gmail.com","actor_via_sso":false,"log_type":"account"}	2026-12-22 22:08:48.15286+00	
+00000000-0000-0000-0000-000000000000	cab07e6e-ea7b-407b-b99a-ea7ba295b3d7	{"action":"token_refreshed","actor_id":"35cae5eb-f980-4be0-9998-ac8173ed2afc","actor_username":"henocera@gmail.com","actor_via_sso":false,"log_type":"token"}	2027-01-01 14:57:24.026931+00	
+00000000-0000-0000-0000-000000000000	cdffdaad-931e-4288-aea7-11743e3f218c	{"action":"token_revoked","actor_id":"35cae5eb-f980-4be0-9998-ac8173ed2afc","actor_username":"henocera@gmail.com","actor_via_sso":false,"log_type":"token"}	2027-01-01 14:57:24.058055+00	
 00000000-0000-0000-0000-000000000000	551ad29b-efd1-4510-ab14-23e0132c38db	{"action":"token_refreshed","actor_id":"1d621888-613a-4a15-b796-3c4120f51af2","actor_username":"mh.escritoriocarmella@gmail.com","actor_via_sso":false,"log_type":"token"}	2026-12-21 13:02:08.63357+00	
 00000000-0000-0000-0000-000000000000	3a1b2e3a-f1cb-42c7-8d40-e7c361552349	{"action":"token_revoked","actor_id":"1d621888-613a-4a15-b796-3c4120f51af2","actor_username":"mh.escritoriocarmella@gmail.com","actor_via_sso":false,"log_type":"token"}	2026-12-21 13:02:08.661158+00	
 00000000-0000-0000-0000-000000000000	e24550bd-e3ce-464a-a763-b2a4d1e3b3b4	{"action":"login","actor_id":"054e1fc1-7d77-4ae0-addb-13e440f53d6b","actor_username":"cassiafernanda344@gmail.com","actor_via_sso":false,"log_type":"account","traits":{"provider":"email"}}	2026-12-21 18:12:03.379461+00	
@@ -16142,18 +16144,24 @@ COPY "auth"."audit_log_entries" ("instance_id", "id", "payload", "created_at", "
 00000000-0000-0000-0000-000000000000	87a3eb12-5b49-4314-846a-d27d4e1025b5	{"action":"login","actor_id":"35cae5eb-f980-4be0-9998-ac8173ed2afc","actor_username":"henocera@gmail.com","actor_via_sso":false,"log_type":"account","traits":{"provider":"email"}}	2026-12-22 14:58:44.46489+00	
 00000000-0000-0000-0000-000000000000	e35b48a3-b2af-4f92-8ea9-32a3e4761ab8	{"action":"token_refreshed","actor_id":"b5668aed-dbb4-4d19-918e-c4e62e308487","actor_name":"Loja Ahu","actor_username":"mh.loja.ahu@gmail.com","actor_via_sso":false,"log_type":"token"}	2026-12-22 22:38:19.542182+00	
 00000000-0000-0000-0000-000000000000	86238322-47be-46d2-a38e-216d7b3c0057	{"action":"token_revoked","actor_id":"b5668aed-dbb4-4d19-918e-c4e62e308487","actor_name":"Loja Ahu","actor_username":"mh.loja.ahu@gmail.com","actor_via_sso":false,"log_type":"token"}	2026-12-22 22:38:19.567607+00	
+00000000-0000-0000-0000-000000000000	47bee93a-fd40-49d3-b2f5-f5f06adb5141	{"action":"token_refreshed","actor_id":"d956fdab-0d1c-463c-9cfc-63f42d3645a5","actor_username":"marina_nocera@yahoo.com.br","actor_via_sso":false,"log_type":"token"}	2027-01-01 15:24:55.6806+00	
+00000000-0000-0000-0000-000000000000	2bda5b65-2ae8-4b61-b555-da214185cb92	{"action":"token_revoked","actor_id":"d956fdab-0d1c-463c-9cfc-63f42d3645a5","actor_username":"marina_nocera@yahoo.com.br","actor_via_sso":false,"log_type":"token"}	2027-01-01 15:24:55.705187+00	
 00000000-0000-0000-0000-000000000000	8884f770-df0d-4882-a6b3-4faea14d41d3	{"action":"token_refreshed","actor_id":"d956fdab-0d1c-463c-9cfc-63f42d3645a5","actor_username":"marina_nocera@yahoo.com.br","actor_via_sso":false,"log_type":"token"}	2026-12-21 13:15:17.006696+00	
 00000000-0000-0000-0000-000000000000	cede54a2-060b-47f6-b43e-b29bea572336	{"action":"token_revoked","actor_id":"d956fdab-0d1c-463c-9cfc-63f42d3645a5","actor_username":"marina_nocera@yahoo.com.br","actor_via_sso":false,"log_type":"token"}	2026-12-21 13:15:17.047419+00	
 00000000-0000-0000-0000-000000000000	70fceeac-89c1-4810-bd56-71e1ea05c08a	{"action":"token_refreshed","actor_id":"054e1fc1-7d77-4ae0-addb-13e440f53d6b","actor_username":"cassiafernanda344@gmail.com","actor_via_sso":false,"log_type":"token"}	2026-12-21 18:13:20.113084+00	
 00000000-0000-0000-0000-000000000000	1c50c166-f0f9-4e4f-b4cf-e8e2bc0d2e10	{"action":"token_revoked","actor_id":"054e1fc1-7d77-4ae0-addb-13e440f53d6b","actor_username":"cassiafernanda344@gmail.com","actor_via_sso":false,"log_type":"token"}	2026-12-21 18:13:20.119051+00	
 00000000-0000-0000-0000-000000000000	20df897c-582b-4796-9d92-4ce5a17a5788	{"action":"logout","actor_id":"3e256b24-5324-4a89-b920-2ea6ca355527","actor_name":"Manuela","actor_username":"demeloaguiar2009@gmail.com","actor_via_sso":false,"log_type":"account"}	2026-12-22 15:11:37.106826+00	
 00000000-0000-0000-0000-000000000000	342bbb2f-23ab-43e7-b25d-6788098068c6	{"action":"login","actor_id":"35cae5eb-f980-4be0-9998-ac8173ed2afc","actor_username":"henocera@gmail.com","actor_via_sso":false,"log_type":"account","traits":{"provider":"email"}}	2026-12-23 12:52:11.046821+00	
+00000000-0000-0000-0000-000000000000	1e4a7535-2df1-47c3-a04e-a6a3fa84e41a	{"action":"token_refreshed","actor_id":"35cae5eb-f980-4be0-9998-ac8173ed2afc","actor_username":"henocera@gmail.com","actor_via_sso":false,"log_type":"token"}	2027-01-01 15:55:44.695946+00	
+00000000-0000-0000-0000-000000000000	308033de-2812-4a92-bc1d-36f319970f98	{"action":"token_revoked","actor_id":"35cae5eb-f980-4be0-9998-ac8173ed2afc","actor_username":"henocera@gmail.com","actor_via_sso":false,"log_type":"token"}	2027-01-01 15:55:44.717703+00	
 00000000-0000-0000-0000-000000000000	82505210-46bb-4382-851e-6a667b4173e1	{"action":"token_refreshed","actor_id":"1d621888-613a-4a15-b796-3c4120f51af2","actor_username":"mh.escritoriocarmella@gmail.com","actor_via_sso":false,"log_type":"token"}	2026-12-21 14:02:08.707167+00	
 00000000-0000-0000-0000-000000000000	30b9b2b4-e0c9-44ea-b63c-42dfc725fc7a	{"action":"token_revoked","actor_id":"1d621888-613a-4a15-b796-3c4120f51af2","actor_username":"mh.escritoriocarmella@gmail.com","actor_via_sso":false,"log_type":"token"}	2026-12-21 14:02:08.730498+00	
 00000000-0000-0000-0000-000000000000	d115d7ea-2331-4387-b32a-b720acbaccea	{"action":"token_refreshed","actor_id":"35cae5eb-f980-4be0-9998-ac8173ed2afc","actor_username":"henocera@gmail.com","actor_via_sso":false,"log_type":"token"}	2026-12-21 18:29:39.699707+00	
 00000000-0000-0000-0000-000000000000	739b1830-e5d4-4305-a51b-17b5d22a1b10	{"action":"token_revoked","actor_id":"35cae5eb-f980-4be0-9998-ac8173ed2afc","actor_username":"henocera@gmail.com","actor_via_sso":false,"log_type":"token"}	2026-12-21 18:29:39.726786+00	
 00000000-0000-0000-0000-000000000000	54500486-b3c3-42e5-854a-3bae16de35d9	{"action":"login","actor_id":"3e256b24-5324-4a89-b920-2ea6ca355527","actor_name":"Manuela","actor_username":"demeloaguiar2009@gmail.com","actor_via_sso":false,"log_type":"account","traits":{"provider":"email"}}	2026-12-22 15:16:10.13369+00	
 00000000-0000-0000-0000-000000000000	b899f2dc-ba97-4feb-a51f-b3b6430fde82	{"action":"login","actor_id":"d956fdab-0d1c-463c-9cfc-63f42d3645a5","actor_username":"marina_nocera@yahoo.com.br","actor_via_sso":false,"log_type":"account","traits":{"provider":"email"}}	2026-12-23 19:07:19.696351+00	
+00000000-0000-0000-0000-000000000000	44fdf7c5-3876-4f3c-af76-a57ea814dc64	{"action":"token_refreshed","actor_id":"35cae5eb-f980-4be0-9998-ac8173ed2afc","actor_username":"henocera@gmail.com","actor_via_sso":false,"log_type":"token"}	2027-01-01 18:36:58.495063+00	
+00000000-0000-0000-0000-000000000000	17f6e34c-8642-4942-819e-6a4dea54dcf5	{"action":"token_revoked","actor_id":"35cae5eb-f980-4be0-9998-ac8173ed2afc","actor_username":"henocera@gmail.com","actor_via_sso":false,"log_type":"token"}	2027-01-01 18:36:58.523056+00	
 00000000-0000-0000-0000-000000000000	f217b95f-22f6-41a3-ad31-978606b1f34f	{"action":"token_refreshed","actor_id":"d68a59d3-2331-4ada-a377-60659501c047","actor_name":"Loja Alto XV","actor_username":"mh.loja.altoxv@gmail.com","actor_via_sso":false,"log_type":"token"}	2026-12-21 14:31:06.175521+00	
 00000000-0000-0000-0000-000000000000	48cd37ec-6de5-41d6-bf57-8986d818012c	{"action":"token_revoked","actor_id":"d68a59d3-2331-4ada-a377-60659501c047","actor_name":"Loja Alto XV","actor_username":"mh.loja.altoxv@gmail.com","actor_via_sso":false,"log_type":"token"}	2026-12-21 14:31:06.197823+00	
 00000000-0000-0000-0000-000000000000	64f2a851-a8ca-4e31-b099-17341f88aeb7	{"action":"login","actor_id":"054e1fc1-7d77-4ae0-addb-13e440f53d6b","actor_username":"cassiafernanda344@gmail.com","actor_via_sso":false,"log_type":"account","traits":{"provider":"email"}}	2026-12-21 18:35:18.814174+00	
@@ -16162,6 +16170,8 @@ COPY "auth"."audit_log_entries" ("instance_id", "id", "payload", "created_at", "
 00000000-0000-0000-0000-000000000000	a58c2882-429a-4107-9f25-74cadf24a130	{"action":"login","actor_id":"d956fdab-0d1c-463c-9cfc-63f42d3645a5","actor_username":"marina_nocera@yahoo.com.br","actor_via_sso":false,"log_type":"account","traits":{"provider":"email"}}	2026-12-22 15:23:18.987389+00	
 00000000-0000-0000-0000-000000000000	17e69ff9-7b2a-42ea-b7b7-025a7d1ceada	{"action":"login","actor_id":"d956fdab-0d1c-463c-9cfc-63f42d3645a5","actor_username":"marina_nocera@yahoo.com.br","actor_via_sso":false,"log_type":"account","traits":{"provider":"email"}}	2026-12-28 12:49:06.592322+00	
 00000000-0000-0000-0000-000000000000	afc9a44d-3b44-4b8d-84ef-ee0f9bd137b8	{"action":"login","actor_id":"d956fdab-0d1c-463c-9cfc-63f42d3645a5","actor_username":"marina_nocera@yahoo.com.br","actor_via_sso":false,"log_type":"account","traits":{"provider":"email"}}	2026-12-28 12:49:10.032341+00	
+00000000-0000-0000-0000-000000000000	adad93a7-ce1d-4b31-9ae7-44ff4466f3b4	{"action":"token_refreshed","actor_id":"35cae5eb-f980-4be0-9998-ac8173ed2afc","actor_username":"henocera@gmail.com","actor_via_sso":false,"log_type":"token"}	2027-01-01 19:53:57.164883+00	
+00000000-0000-0000-0000-000000000000	2eecc148-d2db-4bf6-baae-aa275c39dc27	{"action":"token_revoked","actor_id":"35cae5eb-f980-4be0-9998-ac8173ed2afc","actor_username":"henocera@gmail.com","actor_via_sso":false,"log_type":"token"}	2027-01-01 19:53:57.194255+00	
 00000000-0000-0000-0000-000000000000	784186d5-ad98-4d94-a566-bef90e514675	{"action":"token_refreshed","actor_id":"b5668aed-dbb4-4d19-918e-c4e62e308487","actor_name":"Loja Ahu","actor_username":"mh.loja.ahu@gmail.com","actor_via_sso":false,"log_type":"token"}	2026-12-21 14:39:12.250385+00	
 00000000-0000-0000-0000-000000000000	802cfcd0-f820-4cd3-b4d8-11baf06d4dcd	{"action":"token_revoked","actor_id":"b5668aed-dbb4-4d19-918e-c4e62e308487","actor_name":"Loja Ahu","actor_username":"mh.loja.ahu@gmail.com","actor_via_sso":false,"log_type":"token"}	2026-12-21 14:39:12.271147+00	
 00000000-0000-0000-0000-000000000000	24f0b4af-c264-48d3-8e6b-b545ffafe757	{"action":"token_refreshed","actor_id":"b5668aed-dbb4-4d19-918e-c4e62e308487","actor_name":"Loja Ahu","actor_username":"mh.loja.ahu@gmail.com","actor_via_sso":false,"log_type":"token"}	2026-12-21 18:56:21.135824+00	
@@ -16169,6 +16179,8 @@ COPY "auth"."audit_log_entries" ("instance_id", "id", "payload", "created_at", "
 00000000-0000-0000-0000-000000000000	76646326-016e-4d6f-a4b2-c2152f937ac2	{"action":"token_refreshed","actor_id":"b5668aed-dbb4-4d19-918e-c4e62e308487","actor_name":"Loja Ahu","actor_username":"mh.loja.ahu@gmail.com","actor_via_sso":false,"log_type":"token"}	2026-12-22 15:41:04.783738+00	
 00000000-0000-0000-0000-000000000000	0d2a90e8-d2cf-42de-920f-af1f90b6c544	{"action":"token_revoked","actor_id":"b5668aed-dbb4-4d19-918e-c4e62e308487","actor_name":"Loja Ahu","actor_username":"mh.loja.ahu@gmail.com","actor_via_sso":false,"log_type":"token"}	2026-12-22 15:41:04.812214+00	
 00000000-0000-0000-0000-000000000000	5dad63e3-237e-4fce-a45e-44f455192881	{"action":"logout","actor_id":"d956fdab-0d1c-463c-9cfc-63f42d3645a5","actor_username":"marina_nocera@yahoo.com.br","actor_via_sso":false,"log_type":"account"}	2026-12-28 12:54:12.880397+00	
+00000000-0000-0000-0000-000000000000	227479ac-248f-46d7-8020-bab4fa5b9a39	{"action":"token_refreshed","actor_id":"35cae5eb-f980-4be0-9998-ac8173ed2afc","actor_username":"henocera@gmail.com","actor_via_sso":false,"log_type":"token"}	2027-01-01 20:52:00.399428+00	
+00000000-0000-0000-0000-000000000000	023eb670-9fda-4379-a9cc-59acd94d86cb	{"action":"token_revoked","actor_id":"35cae5eb-f980-4be0-9998-ac8173ed2afc","actor_username":"henocera@gmail.com","actor_via_sso":false,"log_type":"token"}	2027-01-01 20:52:00.424551+00	
 00000000-0000-0000-0000-000000000000	af482f07-856c-40f0-9869-9bf86220921d	{"action":"token_refreshed","actor_id":"1d621888-613a-4a15-b796-3c4120f51af2","actor_username":"mh.escritoriocarmella@gmail.com","actor_via_sso":false,"log_type":"token"}	2026-12-21 14:43:39.476043+00	
 00000000-0000-0000-0000-000000000000	30851cca-e2ee-4094-bc63-f96defab77cf	{"action":"token_revoked","actor_id":"1d621888-613a-4a15-b796-3c4120f51af2","actor_username":"mh.escritoriocarmella@gmail.com","actor_via_sso":false,"log_type":"token"}	2026-12-21 14:43:39.494528+00	
 00000000-0000-0000-0000-000000000000	ca427ddc-717e-43f3-a8bf-abf3c250f28f	{"action":"token_refreshed","actor_id":"054e1fc1-7d77-4ae0-addb-13e440f53d6b","actor_username":"cassiafernanda344@gmail.com","actor_via_sso":false,"log_type":"token"}	2026-12-21 19:11:36.054119+00	
@@ -16176,6 +16188,8 @@ COPY "auth"."audit_log_entries" ("instance_id", "id", "payload", "created_at", "
 00000000-0000-0000-0000-000000000000	fe7930ea-0f63-4ea8-83b4-14eea559d494	{"action":"token_refreshed","actor_id":"054e1fc1-7d77-4ae0-addb-13e440f53d6b","actor_username":"cassiafernanda344@gmail.com","actor_via_sso":false,"log_type":"token"}	2026-12-22 15:59:28.58921+00	
 00000000-0000-0000-0000-000000000000	3d92b15e-17b3-4026-ae26-76cbf5df104a	{"action":"token_revoked","actor_id":"054e1fc1-7d77-4ae0-addb-13e440f53d6b","actor_username":"cassiafernanda344@gmail.com","actor_via_sso":false,"log_type":"token"}	2026-12-22 15:59:28.622609+00	
 00000000-0000-0000-0000-000000000000	d11583ed-abc2-4dcd-997c-6daa20e58c25	{"action":"login","actor_id":"d956fdab-0d1c-463c-9cfc-63f42d3645a5","actor_username":"marina_nocera@yahoo.com.br","actor_via_sso":false,"log_type":"account","traits":{"provider":"email"}}	2026-12-28 13:00:46.325188+00	
+00000000-0000-0000-0000-000000000000	36579888-a217-4574-bd1b-7677e333ced3	{"action":"token_refreshed","actor_id":"d956fdab-0d1c-463c-9cfc-63f42d3645a5","actor_username":"marina_nocera@yahoo.com.br","actor_via_sso":false,"log_type":"token"}	2027-01-01 22:44:03.330785+00	
+00000000-0000-0000-0000-000000000000	cfed6855-1e7e-49c8-a983-7080461073a2	{"action":"token_revoked","actor_id":"d956fdab-0d1c-463c-9cfc-63f42d3645a5","actor_username":"marina_nocera@yahoo.com.br","actor_via_sso":false,"log_type":"token"}	2027-01-01 22:44:03.361808+00	
 00000000-0000-0000-0000-000000000000	b0073a66-4b8d-4c39-8359-dd9a00f7e384	{"action":"token_revoked","actor_id":"35cae5eb-f980-4be0-9998-ac8173ed2afc","actor_username":"henocera@gmail.com","actor_via_sso":false,"log_type":"token"}	2026-12-20 18:54:30.623951+00	
 \.
 
@@ -16202,15 +16216,15 @@ COPY "auth"."flow_state" ("id", "user_id", "auth_code", "code_challenge_method",
 
 COPY "auth"."users" ("instance_id", "id", "aud", "role", "email", "encrypted_password", "email_confirmed_at", "invited_at", "confirmation_token", "confirmation_sent_at", "recovery_token", "recovery_sent_at", "email_change_token_new", "email_change", "email_change_sent_at", "last_sign_in_at", "raw_app_meta_data", "raw_user_meta_data", "is_super_admin", "created_at", "updated_at", "phone", "phone_confirmed_at", "phone_change", "phone_change_token", "phone_change_sent_at", "email_change_token_current", "email_change_confirm_status", "banned_until", "reauthentication_token", "reauthentication_sent_at", "is_sso_user", "deleted_at", "is_anonymous") FROM stdin;
 00000000-0000-0000-0000-000000000000	16ddd940-9f73-4313-ba08-9ee96735181c	authenticated	authenticated	amandacorte053@gmail.com	$2a$10$DiZUEAb7ePIxIhUn/I/hv.guB8rywVnsr2EiQH3sX529igqPsDIli	2026-04-27 17:21:12.002925+00	\N		\N		\N			\N	2026-06-28 21:51:19.61459+00	{"provider": "email", "providers": ["email"]}	{"email_verified": true}	\N	2026-04-27 17:21:11.949358+00	2026-06-28 21:51:19.662388+00	\N	\N			\N		0	\N		\N	f	\N	f
+00000000-0000-0000-0000-000000000000	d956fdab-0d1c-463c-9cfc-63f42d3645a5	authenticated	authenticated	marina_nocera@yahoo.com.br	$2a$10$cVtT.MzkAieOYwWH8WzNw.h5whgnSThkeB9qTHH08dVcoXMwNF5nW	2026-02-26 18:29:52.887042+00	\N		\N		\N			\N	2026-12-28 13:20:52.19016+00	{"provider": "email", "providers": ["email"]}	{"email_verified": true}	\N	2026-02-26 18:29:52.862737+00	2027-01-01 22:44:03.400703+00	\N	\N			\N		0	\N		\N	f	\N	f
 00000000-0000-0000-0000-000000000000	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	authenticated	authenticated	sthefani.alves.def@gmail.com	$2a$10$DoOD5ASwp.wuun38yWnFuuR9OAvluqQcdZMRvRnZQYkAo8ERHp0xW	2026-02-26 18:22:13.361012+00	\N		\N		\N			\N	2026-12-22 18:34:33.128114+00	{"provider": "email", "providers": ["email"]}	{"email_verified": true}	\N	2026-02-26 18:22:13.334517+00	2026-12-22 20:24:16.18216+00	\N	\N			\N		0	\N		\N	f	\N	f
-00000000-0000-0000-0000-000000000000	d956fdab-0d1c-463c-9cfc-63f42d3645a5	authenticated	authenticated	marina_nocera@yahoo.com.br	$2a$10$cVtT.MzkAieOYwWH8WzNw.h5whgnSThkeB9qTHH08dVcoXMwNF5nW	2026-02-26 18:29:52.887042+00	\N		\N		\N			\N	2026-12-28 13:20:52.19016+00	{"provider": "email", "providers": ["email"]}	{"email_verified": true}	\N	2026-02-26 18:29:52.862737+00	2026-12-31 12:03:19.891776+00	\N	\N			\N		0	\N		\N	f	\N	f
-00000000-0000-0000-0000-000000000000	35cae5eb-f980-4be0-9998-ac8173ed2afc	authenticated	authenticated	henocera@gmail.com	$2a$10$K4uc/W0Rgsu9KDKHs3lbEueaX4Y6AO0Uv9EmRp4gMpVIxzyKf4zTW	2026-02-16 17:12:12.866708+00	\N		\N		\N			\N	2026-12-30 14:55:28.408096+00	{"provider": "email", "providers": ["email"]}	{"email_verified": true}	\N	2026-02-16 17:12:12.854688+00	2026-12-31 14:10:03.919894+00	\N	\N			\N		0	\N		\N	f	\N	f
 00000000-0000-0000-0000-000000000000	094ba8bc-5b4a-41d6-8859-32c390f723ce	authenticated	authenticated	tayna@gmail.com	$2a$10$p9L0MDtaTS4EVqp86lzrj.Ha4xlCO3jREXvllz5gpM0sQLsgq2mh.	2026-11-25 21:11:50.423378+00	\N		\N		\N			\N	2026-11-25 21:11:50.443085+00	{"provider": "email", "providers": ["email"]}	{"sub": "094ba8bc-5b4a-41d6-8859-32c390f723ce", "email": "tayna@gmail.com", "full_name": "Tayna", "email_verified": true, "phone_verified": false}	\N	2026-11-25 21:11:50.323872+00	2026-11-25 21:11:50.501678+00	\N	\N			\N		0	\N		\N	f	\N	f
 00000000-0000-0000-0000-000000000000	054e1fc1-7d77-4ae0-addb-13e440f53d6b	authenticated	authenticated	cassiafernanda344@gmail.com	$2a$10$sNM/k2lnM5z86Gzs3BcAqeQks9XvQfVXmfyxna4EnX53JU1FaJFti	2026-03-09 14:25:48.917968+00	\N		\N		\N			\N	2026-12-22 21:03:53.329489+00	{"provider": "email", "providers": ["email"]}	{"email_verified": true}	\N	2026-03-09 14:25:48.914495+00	2026-12-22 21:03:53.386182+00	\N	\N			\N		0	\N		\N	f	\N	f
 00000000-0000-0000-0000-000000000000	d68a59d3-2331-4ada-a377-60659501c047	authenticated	authenticated	mh.loja.altoxv@gmail.com	$2a$06$w0wSRvnIF9CKQLotC8Y2NOreCl/cX9nXs1cKVIbs6zxs2x5LPobjK	2026-06-01 00:52:00.1153+00	\N		\N		\N			\N	2026-06-08 17:15:39.710148+00	{"provider": "email", "providers": ["email"]}	{"sub": "d68a59d3-2331-4ada-a377-60659501c047", "email": "mh.loja.altoxv@gmail.com", "full_name": "Loja Alto XV", "email_verified": true, "phone_verified": false}	\N	2026-06-01 00:52:00.101036+00	2026-12-22 22:05:45.746247+00	\N	\N			\N		0	\N		\N	f	\N	f
 00000000-0000-0000-0000-000000000000	b5668aed-dbb4-4d19-918e-c4e62e308487	authenticated	authenticated	mh.loja.ahu@gmail.com	$2a$06$5StYE87c9dxfiZrERy3fi.GjjFytRz.0ZOAy91TAhxwWIQWiTDAre	2026-06-01 00:51:42.797067+00	\N		\N		\N			\N	2026-12-02 20:13:17.424197+00	{"provider": "email", "providers": ["email"]}	{"sub": "b5668aed-dbb4-4d19-918e-c4e62e308487", "email": "mh.loja.ahu@gmail.com", "full_name": "Loja Ahu", "email_verified": true, "phone_verified": false}	\N	2026-06-01 00:51:42.715596+00	2026-12-22 22:38:19.602699+00	\N	\N			\N		0	\N		\N	f	\N	f
 00000000-0000-0000-0000-000000000000	1d621888-613a-4a15-b796-3c4120f51af2	authenticated	authenticated	mh.escritoriocarmella@gmail.com	$2a$10$1o604cOGIPZ6poFC/u7AXu6EhjJXmBAnSsgJijzF9NXidFMwESXSm	2026-04-29 15:56:53.664651+00	\N		\N		\N			\N	2026-12-21 16:36:48.169563+00	{"provider": "email", "providers": ["email"]}	{"email_verified": true}	\N	2026-04-29 15:56:53.64283+00	2026-12-21 16:36:48.174175+00	\N	\N			\N		0	\N		\N	f	\N	f
 00000000-0000-0000-0000-000000000000	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	authenticated	authenticated	endrywgabrielx@gmail.com	$2a$06$rtDUkZg6mFr.jBNKzeYUieRdp4DNwDmdad7epwQawAbn2DlJvThTa	2026-03-09 14:28:18.45909+00	\N		\N		\N			\N	2026-07-17 21:26:02.440443+00	{"provider": "email", "providers": ["email"]}	{"email_verified": true}	\N	2026-03-09 14:28:18.45085+00	2026-07-18 21:09:55.549905+00	\N	\N			\N		0	\N		\N	f	\N	f
+00000000-0000-0000-0000-000000000000	35cae5eb-f980-4be0-9998-ac8173ed2afc	authenticated	authenticated	henocera@gmail.com	$2a$10$K4uc/W0Rgsu9KDKHs3lbEueaX4Y6AO0Uv9EmRp4gMpVIxzyKf4zTW	2026-02-16 17:12:12.866708+00	\N		\N		\N			\N	2026-12-30 14:55:28.408096+00	{"provider": "email", "providers": ["email"]}	{"email_verified": true}	\N	2026-02-16 17:12:12.854688+00	2027-01-01 20:52:00.473879+00	\N	\N			\N		0	\N		\N	f	\N	f
 00000000-0000-0000-0000-000000000000	8ff1141c-c3aa-44a9-9e73-8891578b7ba2	authenticated	authenticated	rafaellacambraia861@gmail.com	$2a$06$XOCocktwujUnPjPfxpEBSu6Q/WKWlCWzufPb3kbYl9y1/6dpFUypC	2026-07-27 17:32:29.739784+00	\N		\N		\N			\N	2026-09-28 15:42:03.212093+00	{"provider": "email", "providers": ["email"]}	{"sub": "8ff1141c-c3aa-44a9-9e73-8891578b7ba2", "email": "rafaellacambraia861@gmail.com", "full_name": " Anna Rafaella Andrade Cambraia", "email_verified": true, "phone_verified": false}	\N	2026-07-27 17:32:29.596991+00	2026-09-28 20:51:19.556749+00	\N	\N			\N		0	\N		\N	f	\N	f
 00000000-0000-0000-0000-000000000000	472e0c54-d84e-4d05-aeff-b45723346f9b	authenticated	authenticated	jhenifergabrieli347@gmail.com	$2a$06$/1NV7qeSBfrbL6kwN3EMtuDj0KGKQWG3XgG4YbkluiFlZQarqqFge	2026-08-07 17:50:33.576069+00	\N		\N		\N			\N	2026-09-20 18:09:52.086652+00	{"provider": "email", "providers": ["email"]}	{"sub": "472e0c54-d84e-4d05-aeff-b45723346f9b", "email": "jhenifergabrieli347@gmail.com", "full_name": "Jhenifer Gabrieli Almeida da Silva", "email_verified": true, "phone_verified": false}	\N	2026-08-07 17:50:33.452357+00	2026-09-20 21:53:02.167625+00	\N	\N			\N		0	\N		\N	f	\N	f
 00000000-0000-0000-0000-000000000000	419e79f6-0728-4827-9f41-53df07d3d941	authenticated	authenticated	sararaniely733@gmail.com	$2a$06$OFlmYtuMjt8j8K9bOZ3rp.mtSFGSn.9O1bFLAsHMtI4UWVOWp03jm	2026-12-14 11:26:05.196595+00	\N		\N		\N			\N	2026-12-14 18:47:13.316086+00	{"provider": "email", "providers": ["email"]}	{"sub": "419e79f6-0728-4827-9f41-53df07d3d941", "email": "sararaniely733@gmail.com", "full_name": "Sara", "email_verified": true, "phone_verified": false}	\N	2026-12-14 11:26:05.030122+00	2026-12-14 18:47:13.322824+00	\N	\N			\N		0	\N		\N	f	\N	f
@@ -16273,9 +16287,9 @@ aa0214ff-6c47-4ee6-b0ac-d088c81540e3	35cae5eb-f980-4be0-9998-ac8173ed2afc	2026-1
 56d49054-82e1-4291-9848-1e9a4e943a59	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-12-21 18:35:18.845236+00	2026-12-21 18:35:18.845236+00	\N	aal1	\N	\N	Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/31.0 Chrome/148.0.0.0 Mobile Safari/537.36	179.68.96.74	\N	\N	\N	\N	\N
 66598ba5-2b17-4220-b1f5-3e21b1a26d8d	472e0c54-d84e-4d05-aeff-b45723346f9b	2026-09-20 18:09:52.086764+00	2026-09-20 21:53:02.171405+00	\N	aal1	\N	2026-09-20 21:53:02.171318	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/153.0.0.0 Safari/537.36 Edg/153.0.0.0	177.146.179.121	\N	\N	\N	\N	\N
 7693ce60-76fd-4fb6-93c4-13a7bf32e93e	b5668aed-dbb4-4d19-918e-c4e62e308487	2026-06-01 01:06:12.589515+00	2026-06-01 01:06:12.589515+00	\N	aal1	\N	\N	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36 Edg/148.0.0.0	168.194.163.36	\N	\N	\N	\N	\N
-623534da-94ad-4bb4-b88f-1019e5bed12c	d956fdab-0d1c-463c-9cfc-63f42d3645a5	2026-12-28 13:20:52.191975+00	2026-12-31 12:03:19.90717+00	\N	aal1	\N	2026-12-31 12:03:19.907071	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36	179.130.91.36	\N	\N	\N	\N	\N
 29ecc1ad-c4f3-4b07-ac44-ced29f630b89	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-12-21 15:47:51.062441+00	2026-12-22 20:00:32.102247+00	\N	aal1	\N	2026-12-22 20:00:32.102129	Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/31.0 Chrome/148.0.0.0 Mobile Safari/537.36	179.68.108.145	\N	\N	\N	\N	\N
 54205df3-5987-4c5b-a40e-8ad6f4f2dcbd	d68a59d3-2331-4ada-a377-60659501c047	2026-06-07 22:38:19.336197+00	2026-06-12 12:39:07.469139+00	\N	aal1	\N	2026-06-12 12:39:07.469035	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36 Edg/149.0.0.0	168.194.161.91	\N	\N	\N	\N	\N
+623534da-94ad-4bb4-b88f-1019e5bed12c	d956fdab-0d1c-463c-9cfc-63f42d3645a5	2026-12-28 13:20:52.191975+00	2027-01-01 22:44:03.412508+00	\N	aal1	\N	2027-01-01 22:44:03.412385	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36	181.77.192.175	\N	\N	\N	\N	\N
 1e7ffd98-3366-4f3f-b966-50eb4de2bb88	d68a59d3-2331-4ada-a377-60659501c047	2026-06-08 17:15:39.710246+00	2026-12-22 22:05:45.762669+00	\N	aal1	\N	2026-12-22 22:05:45.762562	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0	177.96.116.57	\N	\N	\N	\N	\N
 661ca661-483f-4a42-b95f-b333dae4d1d9	35cae5eb-f980-4be0-9998-ac8173ed2afc	2026-12-23 12:52:11.089783+00	2026-12-23 12:52:11.089783+00	\N	aal1	\N	\N	Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.4402.72	138.204.26.175	\N	\N	\N	\N	\N
 409cad5d-a07f-4d71-a382-453c68e1af3a	16ddd940-9f73-4313-ba08-9ee96735181c	2026-06-28 21:51:19.615329+00	2026-06-28 21:51:19.615329+00	\N	aal1	\N	\N	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36 Edg/149.0.0.0	138.204.25.53	\N	\N	\N	\N	\N
@@ -16284,6 +16298,7 @@ ef4a4bc7-dc39-4582-af73-82b662fcdc93	094ba8bc-5b4a-41d6-8859-32c390f723ce	2026-1
 82781b52-4fd4-4432-9874-07ac766607f0	b5668aed-dbb4-4d19-918e-c4e62e308487	2026-06-01 16:22:29.101158+00	2026-11-29 22:01:56.455595+00	\N	aal1	\N	2026-11-29 22:01:56.455491	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0	177.146.133.157	\N	\N	\N	\N	\N
 e29c8cc1-e6b4-4de0-a507-eab1459d2329	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-12-22 18:34:33.130019+00	2026-12-22 20:24:16.198864+00	\N	aal1	\N	2026-12-22 20:24:16.198759	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0	177.95.252.16	\N	\N	\N	\N	\N
 49f53189-3eb3-4bb2-b2b0-1f5490509654	1d621888-613a-4a15-b796-3c4120f51af2	2026-12-21 16:29:42.302241+00	2026-12-21 16:29:42.302241+00	\N	aal1	\N	\N	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36	181.77.194.173	\N	\N	\N	\N	\N
+a00469a6-41c9-4866-8a34-90bfea19e0c3	35cae5eb-f980-4be0-9998-ac8173ed2afc	2026-12-21 16:11:34.981069+00	2027-01-01 20:52:00.486868+00	\N	aal1	\N	2027-01-01 20:52:00.486774	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0	138.204.27.157	\N	\N	\N	\N	\N
 c0102792-bcb7-4340-802b-5a40323de8cb	35cae5eb-f980-4be0-9998-ac8173ed2afc	2026-12-21 17:54:25.025354+00	2026-12-21 17:54:25.025354+00	\N	aal1	\N	\N	Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.4402.56	181.77.195.53	\N	\N	\N	\N	\N
 484c7943-d574-4a18-b3b1-477299fca503	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-12-22 21:03:53.329601+00	2026-12-22 21:03:53.329601+00	\N	aal1	\N	\N	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0	177.96.116.57	\N	\N	\N	\N	\N
 b0e74013-d845-444e-9bb7-e225a4b25026	b5668aed-dbb4-4d19-918e-c4e62e308487	2026-12-02 20:13:17.42431+00	2026-12-22 22:38:19.617485+00	\N	aal1	\N	2026-12-22 22:38:19.617353	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0	177.95.252.16	\N	\N	\N	\N	\N
@@ -16292,9 +16307,8 @@ b0e74013-d845-444e-9bb7-e225a4b25026	b5668aed-dbb4-4d19-918e-c4e62e308487	2026-1
 0e17dd08-e043-4369-a964-e931bb4b04c9	d68a59d3-2331-4ada-a377-60659501c047	2026-06-01 00:52:00.120765+00	2026-06-01 00:52:00.120765+00	\N	aal1	\N	\N	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36 Edg/148.0.0.0	168.194.163.36	\N	\N	\N	\N	\N
 cf39f7d2-c6b3-4fd2-a90a-eeb7800576e8	d956fdab-0d1c-463c-9cfc-63f42d3645a5	2026-12-28 13:00:46.343608+00	2026-12-28 13:00:46.343608+00	\N	aal1	\N	\N	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36	177.146.176.229	\N	\N	\N	\N	\N
 e051992d-5bcb-47bf-abdf-e0fa6b9af542	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-12-21 20:09:44.040821+00	2026-12-21 20:09:44.040821+00	\N	aal1	\N	\N	Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/31.0 Chrome/148.0.0.0 Mobile Safari/537.36	179.68.96.74	\N	\N	\N	\N	\N
-4d642b45-1c6c-4e34-8199-4c2a084ab6e2	35cae5eb-f980-4be0-9998-ac8173ed2afc	2026-12-30 14:55:28.408971+00	2026-12-30 23:39:10.895055+00	\N	aal1	\N	2026-12-30 23:39:10.89495	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0	168.181.50.69	\N	\N	\N	\N	\N
-a00469a6-41c9-4866-8a34-90bfea19e0c3	35cae5eb-f980-4be0-9998-ac8173ed2afc	2026-12-21 16:11:34.981069+00	2026-12-31 12:44:48.142765+00	\N	aal1	\N	2026-12-31 12:44:48.142656	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0	177.146.176.229	\N	\N	\N	\N	\N
 b67b7f7b-fc11-4be0-98e5-f910da98993f	35cae5eb-f980-4be0-9998-ac8173ed2afc	2026-12-21 12:53:15.600889+00	2026-12-31 14:10:03.935913+00	\N	aal1	\N	2026-12-31 14:10:03.935812	Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.4402.72	177.30.181.186	\N	\N	\N	\N	\N
+4d642b45-1c6c-4e34-8199-4c2a084ab6e2	35cae5eb-f980-4be0-9998-ac8173ed2afc	2026-12-30 14:55:28.408971+00	2027-01-01 15:55:44.771909+00	\N	aal1	\N	2027-01-01 15:55:44.77181	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0	168.181.50.69	\N	\N	\N	\N	\N
 \.
 
 
@@ -18159,9 +18173,9 @@ COPY "auth"."refresh_tokens" ("instance_id", "id", "token", "user_id", "revoked"
 00000000-0000-0000-0000-000000000000	8734	uuxg6mc7e5sh	d68a59d3-2331-4ada-a377-60659501c047	t	2026-12-11 22:10:45.094655+00	2026-12-12 14:01:44.164018+00	bb2bgw3ty72n	1e7ffd98-3366-4f3f-b966-50eb4de2bb88
 00000000-0000-0000-0000-000000000000	9224	pgrc5dyjutek	35cae5eb-f980-4be0-9998-ac8173ed2afc	t	2026-12-30 21:21:16.641671+00	2026-12-30 23:39:10.829531+00	ltxodh6adqq6	4d642b45-1c6c-4e34-8199-4c2a084ab6e2
 00000000-0000-0000-0000-000000000000	8955	d6bqvtckeguo	b5668aed-dbb4-4d19-918e-c4e62e308487	t	2026-12-16 21:41:50.095425+00	2026-12-17 14:21:12.094874+00	3uvrzghl76wf	b0e74013-d845-444e-9bb7-e225a4b25026
-00000000-0000-0000-0000-000000000000	9226	ikjfybirte3q	35cae5eb-f980-4be0-9998-ac8173ed2afc	f	2026-12-30 23:39:10.861511+00	2026-12-30 23:39:10.861511+00	pgrc5dyjutek	4d642b45-1c6c-4e34-8199-4c2a084ab6e2
-00000000-0000-0000-0000-000000000000	9228	xqru43itqz7e	d956fdab-0d1c-463c-9cfc-63f42d3645a5	f	2026-12-31 12:03:19.878958+00	2026-12-31 12:03:19.878958+00	pvulbyqyw4hn	623534da-94ad-4bb4-b88f-1019e5bed12c
 00000000-0000-0000-0000-000000000000	9230	zrlgspdr5tks	35cae5eb-f980-4be0-9998-ac8173ed2afc	f	2026-12-31 14:10:03.908522+00	2026-12-31 14:10:03.908522+00	5hfksbvnney6	b67b7f7b-fc11-4be0-98e5-f910da98993f
+00000000-0000-0000-0000-000000000000	9226	ikjfybirte3q	35cae5eb-f980-4be0-9998-ac8173ed2afc	t	2026-12-30 23:39:10.861511+00	2027-01-01 14:57:24.060233+00	pgrc5dyjutek	4d642b45-1c6c-4e34-8199-4c2a084ab6e2
+00000000-0000-0000-0000-000000000000	9228	xqru43itqz7e	d956fdab-0d1c-463c-9cfc-63f42d3645a5	t	2026-12-31 12:03:19.878958+00	2027-01-01 15:24:55.707542+00	pvulbyqyw4hn	623534da-94ad-4bb4-b88f-1019e5bed12c
 00000000-0000-0000-0000-000000000000	8513	ieys3getbz7m	b5668aed-dbb4-4d19-918e-c4e62e308487	t	2026-12-06 21:45:50.325399+00	2026-12-07 14:21:24.356406+00	4cnzxfuhhu55	b0e74013-d845-444e-9bb7-e225a4b25026
 00000000-0000-0000-0000-000000000000	8512	yw6zpphiphfy	d68a59d3-2331-4ada-a377-60659501c047	t	2026-12-06 21:21:47.947517+00	2026-12-07 14:22:51.252009+00	bpsgopayngvs	1e7ffd98-3366-4f3f-b966-50eb4de2bb88
 00000000-0000-0000-0000-000000000000	8787	kb6c7gumvhk5	d68a59d3-2331-4ada-a377-60659501c047	t	2026-12-13 17:43:38.436131+00	2026-12-13 20:02:48.448183+00	4ybujdz2mcmb	1e7ffd98-3366-4f3f-b966-50eb4de2bb88
@@ -18198,10 +18212,11 @@ COPY "auth"."refresh_tokens" ("instance_id", "id", "token", "user_id", "revoked"
 00000000-0000-0000-0000-000000000000	8952	2g5mmmu6vgtv	d68a59d3-2331-4ada-a377-60659501c047	t	2026-12-16 20:06:11.945661+00	2026-12-16 21:56:28.637712+00	zt6ob7ghbi7u	1e7ffd98-3366-4f3f-b966-50eb4de2bb88
 00000000-0000-0000-0000-000000000000	9222	pvulbyqyw4hn	d956fdab-0d1c-463c-9cfc-63f42d3645a5	t	2026-12-30 18:16:25.447199+00	2026-12-31 12:03:19.853752+00	3rrwzetkrp2b	623534da-94ad-4bb4-b88f-1019e5bed12c
 00000000-0000-0000-0000-000000000000	9227	7gs2djsigfcm	35cae5eb-f980-4be0-9998-ac8173ed2afc	t	2026-12-31 11:46:56.051505+00	2026-12-31 12:44:48.082852+00	3i7uyoomcyjz	a00469a6-41c9-4866-8a34-90bfea19e0c3
-00000000-0000-0000-0000-000000000000	9229	qjij4ikw2nft	35cae5eb-f980-4be0-9998-ac8173ed2afc	f	2026-12-31 12:44:48.112624+00	2026-12-31 12:44:48.112624+00	7gs2djsigfcm	a00469a6-41c9-4866-8a34-90bfea19e0c3
 00000000-0000-0000-0000-000000000000	8957	6weaeyk2sr5k	d68a59d3-2331-4ada-a377-60659501c047	t	2026-12-16 21:56:28.653873+00	2026-12-17 14:35:55.664169+00	2g5mmmu6vgtv	1e7ffd98-3366-4f3f-b966-50eb4de2bb88
 00000000-0000-0000-0000-000000000000	9225	5hfksbvnney6	35cae5eb-f980-4be0-9998-ac8173ed2afc	t	2026-12-30 21:42:01.364098+00	2026-12-31 14:10:03.87858+00	6t6rtfqgfzy6	b67b7f7b-fc11-4be0-98e5-f910da98993f
 00000000-0000-0000-0000-000000000000	8703	6clvvhjeelvu	b5668aed-dbb4-4d19-918e-c4e62e308487	t	2026-12-11 15:00:03.900342+00	2026-12-11 16:18:06.48767+00	xsgqohdlosgd	b0e74013-d845-444e-9bb7-e225a4b25026
+00000000-0000-0000-0000-000000000000	9229	qjij4ikw2nft	35cae5eb-f980-4be0-9998-ac8173ed2afc	t	2026-12-31 12:44:48.112624+00	2027-01-01 18:36:58.526564+00	7gs2djsigfcm	a00469a6-41c9-4866-8a34-90bfea19e0c3
+00000000-0000-0000-0000-000000000000	9232	gzfalzswccnc	d956fdab-0d1c-463c-9cfc-63f42d3645a5	t	2027-01-01 15:24:55.738103+00	2027-01-01 22:44:03.364121+00	xqru43itqz7e	623534da-94ad-4bb4-b88f-1019e5bed12c
 00000000-0000-0000-0000-000000000000	8972	rkigpobywxge	b5668aed-dbb4-4d19-918e-c4e62e308487	t	2026-12-17 14:21:12.09962+00	2026-12-17 16:32:33.915613+00	d6bqvtckeguo	b0e74013-d845-444e-9bb7-e225a4b25026
 00000000-0000-0000-0000-000000000000	8716	5rbtywwlfok4	d68a59d3-2331-4ada-a377-60659501c047	t	2026-12-11 16:32:45.711543+00	2026-12-11 19:29:03.103499+00	o3jfhwe2d42n	1e7ffd98-3366-4f3f-b966-50eb4de2bb88
 00000000-0000-0000-0000-000000000000	8991	ydxo6a3icuso	b5668aed-dbb4-4d19-918e-c4e62e308487	t	2026-12-17 16:32:33.944245+00	2026-12-17 17:46:09.24498+00	rkigpobywxge	b0e74013-d845-444e-9bb7-e225a4b25026
@@ -18224,6 +18239,12 @@ COPY "auth"."refresh_tokens" ("instance_id", "id", "token", "user_id", "revoked"
 00000000-0000-0000-0000-000000000000	9128	vtaxoxbhohyo	d68a59d3-2331-4ada-a377-60659501c047	t	2026-12-20 18:54:30.643936+00	2026-12-20 21:15:02.802948+00	si6ythia6dwk	1e7ffd98-3366-4f3f-b966-50eb4de2bb88
 00000000-0000-0000-0000-000000000000	9135	fzasj7l7do5u	d68a59d3-2331-4ada-a377-60659501c047	t	2026-12-20 21:15:02.831153+00	2026-12-20 22:13:10.696894+00	vtaxoxbhohyo	1e7ffd98-3366-4f3f-b966-50eb4de2bb88
 00000000-0000-0000-0000-000000000000	9130	2gzztxtigldq	b5668aed-dbb4-4d19-918e-c4e62e308487	t	2026-12-20 19:40:24.654969+00	2026-12-20 22:30:01.449271+00	2se62nkt33sm	b0e74013-d845-444e-9bb7-e225a4b25026
+00000000-0000-0000-0000-000000000000	9231	jjoarb346tvs	35cae5eb-f980-4be0-9998-ac8173ed2afc	t	2027-01-01 14:57:24.094081+00	2027-01-01 15:55:44.719552+00	ikjfybirte3q	4d642b45-1c6c-4e34-8199-4c2a084ab6e2
+00000000-0000-0000-0000-000000000000	9233	hd4jnj3x3epp	35cae5eb-f980-4be0-9998-ac8173ed2afc	f	2027-01-01 15:55:44.745876+00	2027-01-01 15:55:44.745876+00	jjoarb346tvs	4d642b45-1c6c-4e34-8199-4c2a084ab6e2
+00000000-0000-0000-0000-000000000000	9234	s2fkuhmsw7nb	35cae5eb-f980-4be0-9998-ac8173ed2afc	t	2027-01-01 18:36:58.560645+00	2027-01-01 19:53:57.197336+00	qjij4ikw2nft	a00469a6-41c9-4866-8a34-90bfea19e0c3
+00000000-0000-0000-0000-000000000000	9235	n4o73d763esl	35cae5eb-f980-4be0-9998-ac8173ed2afc	t	2027-01-01 19:53:57.228278+00	2027-01-01 20:52:00.426427+00	s2fkuhmsw7nb	a00469a6-41c9-4866-8a34-90bfea19e0c3
+00000000-0000-0000-0000-000000000000	9236	afnxryzoihk4	35cae5eb-f980-4be0-9998-ac8173ed2afc	f	2027-01-01 20:52:00.448478+00	2027-01-01 20:52:00.448478+00	n4o73d763esl	a00469a6-41c9-4866-8a34-90bfea19e0c3
+00000000-0000-0000-0000-000000000000	9237	ob2fwnefh6z4	d956fdab-0d1c-463c-9cfc-63f42d3645a5	f	2027-01-01 22:44:03.390632+00	2027-01-01 22:44:03.390632+00	gzfalzswccnc	623534da-94ad-4bb4-b88f-1019e5bed12c
 \.
 
 
@@ -27816,22 +27837,22 @@ f3bbf57d-802a-4840-8b80-1fe7620f7906	ahu	Manuela	3	1 copinho médio de 140g do s
 -- Data for Name: profiles; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY "public"."profiles" ("id", "email", "name", "updated_at", "short_id", "is_admin", "controlar_frequencia", "folgas_fixas", "ativo", "data_registro", "passagens_urbs", "passagens_metrocard", "data_demissao", "cpf", "rg", "cargo", "telefone", "endereco", "sexo", "data_nascimento", "cidade_nascimento", "estado_civil", "dependentes", "ctps", "unidade_registrada", "chaves", "uniformes", "total_vales", "rules_confirmed_at", "is_lider") FROM stdin;
-3e256b24-5324-4a89-b920-2ea6ca355527	demeloaguiar2009@gmail.com	Manuela	2026-12-04 19:51:36.156+00	9542	f	t		t	2026-10-15	2	0	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	0	\N	\N	\N	\N	1208.4	\N	f
-419e79f6-0728-4827-9f41-53df07d3d941	sararaniely733@gmail.com	Sara	2026-12-30 14:57:27.35+00	6945	f	f		f	2026-12-11	0	0	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	0	\N	\N	\N	\N	-110	\N	f
-b5668aed-dbb4-4d19-918e-c4e62e308487	mh.loja.ahu@gmail.com	Loja Ahu	2026-11-25 21:11:14.818+00		f	f		t	\N	0	0	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	0	\N	\N	\N	\N	0	\N	f
-472e0c54-d84e-4d05-aeff-b45723346f9b	jhenifergabrieli347@gmail.com	Jhenifer Gabrieli Almeida da Silva	2026-09-23 21:10:49.529+00	7295	f	f	4	f	2026-08-07	1	1	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	0	\N	\N	\N	\N	1158.9	\N	f
-094ba8bc-5b4a-41d6-8859-32c390f723ce	tayna.andreatta@gmail.com	Tayna	2026-12-06 17:53:11.297+00	1968	f	f		f	2026-11-25	2	2	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	0	\N	\N	\N	\N	-185.3	\N	f
-d68a59d3-2331-4ada-a377-60659501c047	mh.loja.altoxv@gmail.com	Loja Alto XV	2026-06-01 00:52:00.005+00		f	f		t	\N	0	0	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	0	\N	f
-8ff1141c-c3aa-44a9-9e73-8891578b7ba2	rafaellacambraia861@gmail.com	Anna Rafaella	2026-10-20 17:07:17.258+00	3298	f	f	2	f	2026-07-28	2	0	2026-09-30	\N	\N	\N	\N	\N	\N	\N	\N	\N	0	\N	\N	\N	\N	1149.9	\N	f
-88cd6f6d-780c-4069-aada-88391c3c61fd	danielle.clvaz@gmail.com	Danielle	2026-11-25 21:12:05.889+00	1539	f	f	2	f	2026-10-26	0	0	2026-11-10	\N	\N	\N	\N	\N	\N	\N	\N	\N	0	\N	\N	\N	\N	552.5	\N	f
-35cae5eb-f980-4be0-9998-ac8173ed2afc	henocera@gmail.com	Henrique	2026-06-08 03:37:23.54+00	2703	t	f		t	\N	0	0	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	0	\N	\N	\N	\N	4253.0	2026-07-03 17:01:23.175+00	f
-d956fdab-0d1c-463c-9cfc-63f42d3645a5	marina_nocera@yahoo.com.br	Marina	2026-06-03 20:05:36.816+00	1727	t	f		t	\N	0	0	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	0	\N	\N	\N	\N	12416.3	\N	f
-1d621888-613a-4a15-b796-3c4120f51af2	mh.escritoriocarmella@gmail.com	Talita	2026-05-29 17:52:59.078+00	2836	f	t	6,0	t	2025-11-13	2	0	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	3281.1	\N	f
-3e43c2e5-3604-48ad-807a-bfa38ebdbfff	sthefani.alves.def@gmail.com	Sthefani	2026-12-04 19:50:54.261+00	2982	f	t		t	2025-05-05	1	1	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	0	\N	\N	\N	\N	4748.61	\N	t
-16ddd940-9f73-4313-ba08-9ee96735181c	amandacorte053@gmail.com	Amanda	2026-07-08 20:25:24.645+00	6943	f	f	2	f	2026-04-01	2	0	2026-06-29	\N	\N	\N	\N	\N	\N	\N	\N	\N	0	\N	\N	\N	\N	546.8	\N	f
-c24dd627-7a1e-407e-9fe0-eefe4d5320c7	endrywgabrielx@gmail.com	Endryw	2026-07-23 19:03:18.99+00	9845	f	f	1	f	2026-01-16	1	1	2026-07-17	\N	\N	\N	\N	\N	\N	\N	\N	\N	0	\N	\N	\N	\N	885.2	\N	f
-054e1fc1-7d77-4ae0-addb-13e440f53d6b	cassiafernanda344@gmail.com	Cassia	2026-12-04 19:51:44.245+00	6736	f	t		t	2026-02-12	2	0	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	0	\N	\N	\N	\N	4206.8	\N	t
+COPY "public"."profiles" ("id", "email", "name", "updated_at", "short_id", "is_admin", "controlar_frequencia", "folgas_fixas", "ativo", "data_registro", "passagens_urbs", "passagens_metrocard", "data_demissao", "cpf", "rg", "cargo", "telefone", "endereco", "sexo", "data_nascimento", "cidade_nascimento", "estado_civil", "dependentes", "ctps", "unidade_registrada", "chaves", "uniformes", "total_vales", "rules_confirmed_at", "is_lider", "nome_completo", "cnpj_registrado") FROM stdin;
+3e256b24-5324-4a89-b920-2ea6ca355527	demeloaguiar2009@gmail.com	Manuela	2026-12-04 19:51:36.156+00	9542	f	t		t	2026-10-15	2	0	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	0	\N	\N	\N	\N	1208.4	\N	f	\N	\N
+419e79f6-0728-4827-9f41-53df07d3d941	sararaniely733@gmail.com	Sara	2026-12-30 14:57:27.35+00	6945	f	f		f	2026-12-11	0	0	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	0	\N	\N	\N	\N	-110	\N	f	\N	\N
+b5668aed-dbb4-4d19-918e-c4e62e308487	mh.loja.ahu@gmail.com	Loja Ahu	2026-11-25 21:11:14.818+00		f	f		t	\N	0	0	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	0	\N	\N	\N	\N	0	\N	f	\N	\N
+472e0c54-d84e-4d05-aeff-b45723346f9b	jhenifergabrieli347@gmail.com	Jhenifer Gabrieli Almeida da Silva	2026-09-23 21:10:49.529+00	7295	f	f	4	f	2026-08-07	1	1	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	0	\N	\N	\N	\N	1158.9	\N	f	Jhenifer Gabrieli Almeida da Silva	\N
+094ba8bc-5b4a-41d6-8859-32c390f723ce	tayna.andreatta@gmail.com	Tayna	2026-12-06 17:53:11.297+00	1968	f	f		f	2026-11-25	2	2	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	0	\N	\N	\N	\N	-185.3	\N	f	\N	\N
+d68a59d3-2331-4ada-a377-60659501c047	mh.loja.altoxv@gmail.com	Loja Alto XV	2026-06-01 00:52:00.005+00		f	f		t	\N	0	0	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	0	\N	f	\N	\N
+8ff1141c-c3aa-44a9-9e73-8891578b7ba2	rafaellacambraia861@gmail.com	Anna Rafaella	2026-10-20 17:07:17.258+00	3298	f	f	2	f	2026-07-28	2	0	2026-09-30	\N	\N	\N	\N	\N	\N	\N	\N	\N	0	\N	\N	\N	\N	1149.9	\N	f	Anna Rafaella	\N
+88cd6f6d-780c-4069-aada-88391c3c61fd	danielle.clvaz@gmail.com	Danielle	2026-11-25 21:12:05.889+00	1539	f	f	2	f	2026-10-26	0	0	2026-11-10	\N	\N	\N	\N	\N	\N	\N	\N	\N	0	\N	\N	\N	\N	552.5	\N	f	\N	\N
+35cae5eb-f980-4be0-9998-ac8173ed2afc	henocera@gmail.com	Henrique	2026-06-08 03:37:23.54+00	2703	t	f		t	\N	0	0	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	0	\N	\N	\N	\N	4253.0	2026-07-03 17:01:23.175+00	f	\N	\N
+d956fdab-0d1c-463c-9cfc-63f42d3645a5	marina_nocera@yahoo.com.br	Marina	2026-06-03 20:05:36.816+00	1727	t	f		t	\N	0	0	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	0	\N	\N	\N	\N	12416.3	\N	f	\N	\N
+1d621888-613a-4a15-b796-3c4120f51af2	mh.escritoriocarmella@gmail.com	Talita	2026-05-29 17:52:59.078+00	2836	f	t	6,0	t	2025-11-13	2	0	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	3281.1	\N	f	\N	\N
+3e43c2e5-3604-48ad-807a-bfa38ebdbfff	sthefani.alves.def@gmail.com	Sthefani	2026-12-04 19:50:54.261+00	2982	f	t		t	2025-05-05	1	1	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	0	\N	\N	\N	\N	4748.61	\N	t	\N	\N
+16ddd940-9f73-4313-ba08-9ee96735181c	amandacorte053@gmail.com	Amanda	2026-07-08 20:25:24.645+00	6943	f	f	2	f	2026-04-01	2	0	2026-06-29	\N	\N	\N	\N	\N	\N	\N	\N	\N	0	\N	\N	\N	\N	546.8	\N	f	\N	\N
+c24dd627-7a1e-407e-9fe0-eefe4d5320c7	endrywgabrielx@gmail.com	Endryw	2026-07-23 19:03:18.99+00	9845	f	f	1	f	2026-01-16	1	1	2026-07-17	\N	\N	\N	\N	\N	\N	\N	\N	\N	0	\N	\N	\N	\N	885.2	\N	f	\N	\N
+054e1fc1-7d77-4ae0-addb-13e440f53d6b	cassiafernanda344@gmail.com	Cassia	2026-12-04 19:51:44.245+00	6736	f	t		t	2026-02-12	2	0	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	0	\N	\N	\N	\N	4206.8	\N	t	\N	\N
 \.
 
 
@@ -46270,6 +46291,7 @@ a1d58b0b-12e9-48ee-a7ca-964a692462fe	profiles	UPDATE	{"id": "3e256b24-5324-4a89-
 59a58d76-046c-48e0-b5a6-5323472b7ff8	Checklist	INSERT	\N	{"id": 2847, "panos": null, "store": "ahu", "massas": null, "person": "Manuela", "brownies": null, "reviewer": null, "checklist": "Checklist de Abertura", "inventory": null, "created_at": "2026-12-22T15:16:41.718+00:00", "money_data": {"notas": {"2": "4", "5": "8", "10": "9", "20": "10", "50": "5", "100": "1"}, "total": "698.60", "moedas": {"1": "9", "001": "", "005": "", "010": "1", "025": "2", "050": "2"}}, "updated_at": null, "executor_id": "9542", "items_count": 12, "reviewer_id": null, "total_items": 12}	b5668aed-dbb4-4d19-918e-c4e62e308487	2026-12-22 15:16:00.989719+00
 afc7f564-622d-4ef2-9207-f03538bc6e3d	Checklist	UPDATE	{"id": 2847, "panos": null, "store": "ahu", "massas": null, "person": "Manuela", "brownies": null, "reviewer": null, "checklist": "Checklist de Abertura", "inventory": null, "created_at": "2026-12-22T15:16:41.718+00:00", "money_data": {"notas": {"2": "4", "5": "8", "10": "9", "20": "10", "50": "5", "100": "1"}, "total": "698.60", "moedas": {"1": "9", "001": "", "005": "", "010": "1", "025": "2", "050": "2"}}, "updated_at": null, "executor_id": "9542", "items_count": 12, "reviewer_id": null, "total_items": 12}	{"id": 2847, "panos": null, "store": "ahu", "massas": null, "person": "Manuela", "brownies": null, "reviewer": "Sthefani", "checklist": "Checklist de Abertura", "inventory": null, "created_at": "2026-12-22T15:16:41.718+00:00", "money_data": {"notas": {"2": "4", "5": "8", "10": "9", "20": "10", "50": "5", "100": "1"}, "total": "698.60", "moedas": {"1": "9", "001": "", "005": "", "010": "1", "025": "2", "050": "2"}}, "updated_at": "2026-12-22T15:41:51.243+00:00", "executor_id": "9542", "items_count": 12, "reviewer_id": "2982", "total_items": 12}	b5668aed-dbb4-4d19-918e-c4e62e308487	2026-12-22 15:41:10.512925+00
 336a20b5-a7fa-47a1-b967-ba5698aa1be6	Vales	INSERT	\N	{"id": 7551, "Item": "Refri, Chá ou Suco", "Nome": "Cassia", "valor": -6, "Unidade": "Alto da XV", "created_at": "2026-12-22T15:59:47.34522+00:00"}	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-12-22 15:59:47.34522+00
+81730c38-1589-47de-a934-ece06c68167d	frequencia	INSERT	\N	{"id": 1670, "date": "2027-01-03", "status": "Atraso", "hora_saida": null, "observacao": null, "updated_at": "2027-01-01T15:39:21.947+00:00", "employee_id": "054e1fc1-7d77-4ae0-addb-13e440f53d6b", "hora_entrada": null, "observacao_at": null, "observacao_by": null, "hora_saida_intervalo": null, "hora_retorno_intervalo": null}	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 15:39:21.610614+00
 980da0f9-60d3-498e-9096-b68a580a366c	profiles	UPDATE	{"id": "054e1fc1-7d77-4ae0-addb-13e440f53d6b", "rg": null, "cpf": null, "ctps": null, "name": "Cassia", "sexo": null, "ativo": true, "cargo": null, "email": "cassiafernanda344@gmail.com", "chaves": null, "endereco": null, "is_admin": false, "is_lider": true, "short_id": "6736", "telefone": null, "uniformes": null, "updated_at": "2026-12-04T19:51:44.245+00:00", "dependentes": 0, "total_vales": 4111.0, "estado_civil": null, "folgas_fixas": "", "data_demissao": null, "data_registro": "2026-02-12", "passagens_urbs": 2, "data_nascimento": null, "cidade_nascimento": null, "rules_confirmed_at": null, "unidade_registrada": null, "passagens_metrocard": 0, "controlar_frequencia": true}	{"id": "054e1fc1-7d77-4ae0-addb-13e440f53d6b", "rg": null, "cpf": null, "ctps": null, "name": "Cassia", "sexo": null, "ativo": true, "cargo": null, "email": "cassiafernanda344@gmail.com", "chaves": null, "endereco": null, "is_admin": false, "is_lider": true, "short_id": "6736", "telefone": null, "uniformes": null, "updated_at": "2026-12-04T19:51:44.245+00:00", "dependentes": 0, "total_vales": 4117.0, "estado_civil": null, "folgas_fixas": "", "data_demissao": null, "data_registro": "2026-02-12", "passagens_urbs": 2, "data_nascimento": null, "cidade_nascimento": null, "rules_confirmed_at": null, "unidade_registrada": null, "passagens_metrocard": 0, "controlar_frequencia": true}	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-12-22 15:59:47.34522+00
 8cceb3ef-d8fb-453e-9ee8-1b6ab20af1f5	Vales	INSERT	\N	{"id": 7552, "Item": "Pote 480ml", "Nome": "Cassia", "valor": -44.9, "Unidade": "Alto da XV", "created_at": "2026-12-22T20:00:58.479339+00:00"}	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-12-22 20:00:58.479339+00
 ac09ac16-a692-4c45-b8ed-264083b9d04f	profiles	UPDATE	{"id": "054e1fc1-7d77-4ae0-addb-13e440f53d6b", "rg": null, "cpf": null, "ctps": null, "name": "Cassia", "sexo": null, "ativo": true, "cargo": null, "email": "cassiafernanda344@gmail.com", "chaves": null, "endereco": null, "is_admin": false, "is_lider": true, "short_id": "6736", "telefone": null, "uniformes": null, "updated_at": "2026-12-04T19:51:44.245+00:00", "dependentes": 0, "total_vales": 4117.0, "estado_civil": null, "folgas_fixas": "", "data_demissao": null, "data_registro": "2026-02-12", "passagens_urbs": 2, "data_nascimento": null, "cidade_nascimento": null, "rules_confirmed_at": null, "unidade_registrada": null, "passagens_metrocard": 0, "controlar_frequencia": true}	{"id": "054e1fc1-7d77-4ae0-addb-13e440f53d6b", "rg": null, "cpf": null, "ctps": null, "name": "Cassia", "sexo": null, "ativo": true, "cargo": null, "email": "cassiafernanda344@gmail.com", "chaves": null, "endereco": null, "is_admin": false, "is_lider": true, "short_id": "6736", "telefone": null, "uniformes": null, "updated_at": "2026-12-04T19:51:44.245+00:00", "dependentes": 0, "total_vales": 4206.8, "estado_civil": null, "folgas_fixas": "", "data_demissao": null, "data_registro": "2026-02-12", "passagens_urbs": 2, "data_nascimento": null, "cidade_nascimento": null, "rules_confirmed_at": null, "unidade_registrada": null, "passagens_metrocard": 0, "controlar_frequencia": true}	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-12-22 20:00:58.479339+00
@@ -46278,6 +46300,26 @@ a9ad5f60-ce6f-459f-a815-f9982f8a7e31	profiles	UPDATE	{"id": "054e1fc1-7d77-4ae0-
 c78a72be-b7aa-4918-824e-461981f90142	Checklist	INSERT	\N	{"id": 2848, "panos": null, "store": "altoxv", "massas": null, "person": "Cassia", "brownies": null, "reviewer": null, "checklist": "Checklist de Fechamento", "inventory": {"panos": "Panos: 13 total", "waffles": "Waffles: 0 total ", "brownies": "Brownies: 7 total [7 un (venc. 17/01/2027)]"}, "created_at": "2026-12-22T22:21:29.006+00:00", "money_data": null, "updated_at": null, "executor_id": "6736", "items_count": 16, "reviewer_id": null, "total_items": 16}	d68a59d3-2331-4ada-a377-60659501c047	2026-12-22 22:21:30.34022+00
 3763cf48-530d-4087-ad0d-fc3b5622200d	Checklist	INSERT	\N	{"id": 2849, "panos": null, "store": "ahu", "massas": null, "person": "Sthefani", "brownies": null, "reviewer": null, "checklist": "Checklist de Fechamento", "inventory": {"panos": "Panos: 4 total", "waffles": "Waffles: 0 total ", "brownies": "Brownies: 0 total "}, "created_at": "2026-12-22T22:39:44.069+00:00", "money_data": null, "updated_at": null, "executor_id": "2982", "items_count": 18, "reviewer_id": null, "total_items": 18}	b5668aed-dbb4-4d19-918e-c4e62e308487	2026-12-22 22:39:03.253513+00
 1bf0b7e8-276a-43fd-aac6-a5ebcb158890	profiles	UPDATE	{"id": "419e79f6-0728-4827-9f41-53df07d3d941", "rg": null, "cpf": null, "ctps": null, "name": "Sara", "sexo": null, "ativo": true, "cargo": null, "email": "sararaniely733@gmail.com", "chaves": null, "endereco": null, "is_admin": false, "is_lider": false, "short_id": "6945", "telefone": null, "uniformes": null, "updated_at": "2026-12-14T11:27:07.709+00:00", "dependentes": 0, "total_vales": -110, "estado_civil": null, "folgas_fixas": "", "data_demissao": null, "data_registro": "2026-12-11", "passagens_urbs": 0, "data_nascimento": null, "cidade_nascimento": null, "rules_confirmed_at": null, "unidade_registrada": null, "passagens_metrocard": 0, "controlar_frequencia": true}	{"id": "419e79f6-0728-4827-9f41-53df07d3d941", "rg": null, "cpf": null, "ctps": null, "name": "Sara", "sexo": null, "ativo": false, "cargo": null, "email": "sararaniely733@gmail.com", "chaves": null, "endereco": null, "is_admin": false, "is_lider": false, "short_id": "6945", "telefone": null, "uniformes": null, "updated_at": "2026-12-30T14:57:27.35+00:00", "dependentes": 0, "total_vales": -110, "estado_civil": null, "folgas_fixas": "", "data_demissao": null, "data_registro": "2026-12-11", "passagens_urbs": 0, "data_nascimento": null, "cidade_nascimento": null, "rules_confirmed_at": null, "unidade_registrada": null, "passagens_metrocard": 0, "controlar_frequencia": false}	35cae5eb-f980-4be0-9998-ac8173ed2afc	2026-12-30 14:57:26.699097+00
+9f72d18d-dcfd-403d-8ada-9889bf27a629	frequencia	INSERT	\N	{"id": 1669, "date": "2027-01-02", "status": "Trabalhado", "hora_saida": "19:40:00", "observacao": null, "updated_at": "2027-01-01T15:39:11.552+00:00", "employee_id": "054e1fc1-7d77-4ae0-addb-13e440f53d6b", "hora_entrada": "11:20:00", "observacao_at": null, "observacao_by": null, "hora_saida_intervalo": "14:30:00", "hora_retorno_intervalo": "15:30:00"}	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 15:39:11.140385+00
+d98bb791-ce73-4860-9b23-63c7896d37b7	frequencia	UPDATE	{"id": 1669, "date": "2027-01-02", "status": "Trabalhado", "hora_saida": "19:40:00", "observacao": null, "updated_at": "2027-01-01T15:39:11.552+00:00", "employee_id": "054e1fc1-7d77-4ae0-addb-13e440f53d6b", "hora_entrada": "11:20:00", "observacao_at": null, "observacao_by": null, "hora_saida_intervalo": "14:30:00", "hora_retorno_intervalo": "15:30:00"}	{"id": 1669, "date": "2027-01-02", "status": "Trabalhado", "hora_saida": null, "observacao": null, "updated_at": "2027-01-01T15:39:30.898+00:00", "employee_id": "054e1fc1-7d77-4ae0-addb-13e440f53d6b", "hora_entrada": null, "observacao_at": null, "observacao_by": null, "hora_saida_intervalo": null, "hora_retorno_intervalo": null}	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 15:39:30.492957+00
+dc99d79d-8609-45a9-9dba-ede2f8e2dfea	frequencia	UPDATE	{"id": 1670, "date": "2027-01-03", "status": "Atraso", "hora_saida": null, "observacao": null, "updated_at": "2027-01-01T15:39:21.947+00:00", "employee_id": "054e1fc1-7d77-4ae0-addb-13e440f53d6b", "hora_entrada": null, "observacao_at": null, "observacao_by": null, "hora_saida_intervalo": null, "hora_retorno_intervalo": null}	{"id": 1670, "date": "2027-01-03", "status": "Trabalhado", "hora_saida": null, "observacao": null, "updated_at": "2027-01-01T15:39:32.221+00:00", "employee_id": "054e1fc1-7d77-4ae0-addb-13e440f53d6b", "hora_entrada": null, "observacao_at": null, "observacao_by": null, "hora_saida_intervalo": null, "hora_retorno_intervalo": null}	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 15:39:31.849097+00
+4caadebd-bcc4-442e-bada-2fc59c2fa8a1	frequencia	UPDATE	{"id": 1669, "date": "2027-01-02", "status": "Trabalhado", "hora_saida": null, "observacao": null, "updated_at": "2027-01-01T15:39:30.898+00:00", "employee_id": "054e1fc1-7d77-4ae0-addb-13e440f53d6b", "hora_entrada": null, "observacao_at": null, "observacao_by": null, "hora_saida_intervalo": null, "hora_retorno_intervalo": null}	{"id": 1669, "date": "2027-01-02", "status": "Trabalhado", "hora_saida": null, "observacao": null, "updated_at": "2027-01-01T15:42:46.587+00:00", "employee_id": "054e1fc1-7d77-4ae0-addb-13e440f53d6b", "hora_entrada": "11:20:00", "observacao_at": null, "observacao_by": null, "hora_saida_intervalo": null, "hora_retorno_intervalo": null}	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 15:42:46.146029+00
+5020b4c0-356a-4db0-80ff-e68c3afc7e7f	frequencia	UPDATE	{"id": 1669, "date": "2027-01-02", "status": "Trabalhado", "hora_saida": null, "observacao": null, "updated_at": "2027-01-01T15:42:46.587+00:00", "employee_id": "054e1fc1-7d77-4ae0-addb-13e440f53d6b", "hora_entrada": "11:20:00", "observacao_at": null, "observacao_by": null, "hora_saida_intervalo": null, "hora_retorno_intervalo": null}	{"id": 1669, "date": "2027-01-02", "status": "Trabalhado", "hora_saida": null, "observacao": null, "updated_at": "2027-01-01T15:42:48.386+00:00", "employee_id": "054e1fc1-7d77-4ae0-addb-13e440f53d6b", "hora_entrada": "11:20:00", "observacao_at": null, "observacao_by": null, "hora_saida_intervalo": "14:30:00", "hora_retorno_intervalo": null}	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 15:42:47.95703+00
+73a4b262-e573-4f38-b97a-4199b8299867	frequencia	UPDATE	{"id": 1669, "date": "2027-01-02", "status": "Trabalhado", "hora_saida": null, "observacao": null, "updated_at": "2027-01-01T15:42:48.386+00:00", "employee_id": "054e1fc1-7d77-4ae0-addb-13e440f53d6b", "hora_entrada": "11:20:00", "observacao_at": null, "observacao_by": null, "hora_saida_intervalo": "14:30:00", "hora_retorno_intervalo": null}	{"id": 1669, "date": "2027-01-02", "status": "Trabalhado", "hora_saida": null, "observacao": null, "updated_at": "2027-01-01T15:42:49.169+00:00", "employee_id": "054e1fc1-7d77-4ae0-addb-13e440f53d6b", "hora_entrada": "11:20:00", "observacao_at": null, "observacao_by": null, "hora_saida_intervalo": "14:30:00", "hora_retorno_intervalo": "15:30:00"}	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 15:42:48.719219+00
+40c94958-ae30-4467-a2f1-45170563036b	frequencia	UPDATE	{"id": 1669, "date": "2027-01-02", "status": "Trabalhado", "hora_saida": null, "observacao": null, "updated_at": "2027-01-01T15:42:49.169+00:00", "employee_id": "054e1fc1-7d77-4ae0-addb-13e440f53d6b", "hora_entrada": "11:20:00", "observacao_at": null, "observacao_by": null, "hora_saida_intervalo": "14:30:00", "hora_retorno_intervalo": "15:30:00"}	{"id": 1669, "date": "2027-01-02", "status": "Trabalhado", "hora_saida": "19:40:00", "observacao": null, "updated_at": "2027-01-01T15:42:50.081+00:00", "employee_id": "054e1fc1-7d77-4ae0-addb-13e440f53d6b", "hora_entrada": "11:20:00", "observacao_at": null, "observacao_by": null, "hora_saida_intervalo": "14:30:00", "hora_retorno_intervalo": "15:30:00"}	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 15:42:49.635523+00
+171e5cc7-b8e7-40b5-bfd7-e05ce691a416	frequencia	UPDATE	{"id": 1669, "date": "2027-01-02", "status": "Trabalhado", "hora_saida": "19:40:00", "observacao": null, "updated_at": "2027-01-01T15:42:50.081+00:00", "employee_id": "054e1fc1-7d77-4ae0-addb-13e440f53d6b", "hora_entrada": "11:20:00", "observacao_at": null, "observacao_by": null, "hora_saida_intervalo": "14:30:00", "hora_retorno_intervalo": "15:30:00"}	{"id": 1669, "date": "2027-01-02", "status": "Trabalhado", "hora_saida": "19:40:00", "observacao": null, "updated_at": "2027-01-01T15:42:53.535+00:00", "employee_id": "054e1fc1-7d77-4ae0-addb-13e440f53d6b", "hora_entrada": null, "observacao_at": null, "observacao_by": null, "hora_saida_intervalo": "14:30:00", "hora_retorno_intervalo": "15:30:00"}	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 15:42:53.0858+00
+a77e1855-2a80-4bed-a8c2-6a2893e8e99c	frequencia	UPDATE	{"id": 1669, "date": "2027-01-02", "status": "Trabalhado", "hora_saida": "19:40:00", "observacao": null, "updated_at": "2027-01-01T15:42:53.535+00:00", "employee_id": "054e1fc1-7d77-4ae0-addb-13e440f53d6b", "hora_entrada": null, "observacao_at": null, "observacao_by": null, "hora_saida_intervalo": "14:30:00", "hora_retorno_intervalo": "15:30:00"}	{"id": 1669, "date": "2027-01-02", "status": "Trabalhado", "hora_saida": "19:40:00", "observacao": null, "updated_at": "2027-01-01T15:42:53.896+00:00", "employee_id": "054e1fc1-7d77-4ae0-addb-13e440f53d6b", "hora_entrada": null, "observacao_at": null, "observacao_by": null, "hora_saida_intervalo": null, "hora_retorno_intervalo": "15:30:00"}	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 15:42:53.440631+00
+4dc05edf-127b-48ef-bf33-ea07a2e523fc	frequencia	UPDATE	{"id": 1669, "date": "2027-01-02", "status": "Trabalhado", "hora_saida": "19:40:00", "observacao": null, "updated_at": "2027-01-01T15:42:53.896+00:00", "employee_id": "054e1fc1-7d77-4ae0-addb-13e440f53d6b", "hora_entrada": null, "observacao_at": null, "observacao_by": null, "hora_saida_intervalo": null, "hora_retorno_intervalo": "15:30:00"}	{"id": 1669, "date": "2027-01-02", "status": "Trabalhado", "hora_saida": "19:40:00", "observacao": null, "updated_at": "2027-01-01T15:42:54.274+00:00", "employee_id": "054e1fc1-7d77-4ae0-addb-13e440f53d6b", "hora_entrada": null, "observacao_at": null, "observacao_by": null, "hora_saida_intervalo": null, "hora_retorno_intervalo": null}	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 15:42:53.825311+00
+dff97ca0-2c5c-4cb5-97cb-b346c4e57b93	frequencia	UPDATE	{"id": 1669, "date": "2027-01-02", "status": "Trabalhado", "hora_saida": "19:40:00", "observacao": null, "updated_at": "2027-01-01T15:42:54.274+00:00", "employee_id": "054e1fc1-7d77-4ae0-addb-13e440f53d6b", "hora_entrada": null, "observacao_at": null, "observacao_by": null, "hora_saida_intervalo": null, "hora_retorno_intervalo": null}	{"id": 1669, "date": "2027-01-02", "status": "Trabalhado", "hora_saida": null, "observacao": null, "updated_at": "2027-01-01T15:42:54.612+00:00", "employee_id": "054e1fc1-7d77-4ae0-addb-13e440f53d6b", "hora_entrada": null, "observacao_at": null, "observacao_by": null, "hora_saida_intervalo": null, "hora_retorno_intervalo": null}	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 15:42:54.16716+00
+a29ae692-c319-4bf1-b156-3dcb570c2536	frequencia	UPDATE	{"id": 1669, "date": "2027-01-02", "status": "Trabalhado", "hora_saida": null, "observacao": null, "updated_at": "2027-01-01T15:42:54.612+00:00", "employee_id": "054e1fc1-7d77-4ae0-addb-13e440f53d6b", "hora_entrada": null, "observacao_at": null, "observacao_by": null, "hora_saida_intervalo": null, "hora_retorno_intervalo": null}	{"id": 1669, "date": "2027-01-02", "status": "Trabalhado", "hora_saida": "19:40:00", "observacao": null, "updated_at": "2027-01-01T15:46:12.364+00:00", "employee_id": "054e1fc1-7d77-4ae0-addb-13e440f53d6b", "hora_entrada": "11:20:00", "observacao_at": null, "observacao_by": null, "hora_saida_intervalo": "14:30:00", "hora_retorno_intervalo": "15:30:00"}	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 15:46:11.929821+00
+0b1c4fb7-1385-45a8-a3c0-34d1b6470f99	frequencia	UPDATE	{"id": 1669, "date": "2027-01-02", "status": "Trabalhado", "hora_saida": "19:40:00", "observacao": null, "updated_at": "2027-01-01T15:46:12.364+00:00", "employee_id": "054e1fc1-7d77-4ae0-addb-13e440f53d6b", "hora_entrada": "11:20:00", "observacao_at": null, "observacao_by": null, "hora_saida_intervalo": "14:30:00", "hora_retorno_intervalo": "15:30:00"}	{"id": 1669, "date": "2027-01-02", "status": "Trabalhado", "hora_saida": "19:40:00", "observacao": null, "updated_at": "2027-01-01T15:46:19.393+00:00", "employee_id": "054e1fc1-7d77-4ae0-addb-13e440f53d6b", "hora_entrada": "11:20:00", "observacao_at": null, "observacao_by": null, "hora_saida_intervalo": "13:30:00", "hora_retorno_intervalo": "15:30:00"}	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 15:46:18.973147+00
+20189684-be46-41ee-90a6-a55e8836a716	frequencia	UPDATE	{"id": 1669, "date": "2027-01-02", "status": "Trabalhado", "hora_saida": "19:40:00", "observacao": null, "updated_at": "2027-01-01T15:46:19.393+00:00", "employee_id": "054e1fc1-7d77-4ae0-addb-13e440f53d6b", "hora_entrada": "11:20:00", "observacao_at": null, "observacao_by": null, "hora_saida_intervalo": "13:30:00", "hora_retorno_intervalo": "15:30:00"}	{"id": 1669, "date": "2027-01-02", "status": "Trabalhado", "hora_saida": null, "observacao": null, "updated_at": "2027-01-01T15:49:34.332+00:00", "employee_id": "054e1fc1-7d77-4ae0-addb-13e440f53d6b", "hora_entrada": null, "observacao_at": null, "observacao_by": null, "hora_saida_intervalo": null, "hora_retorno_intervalo": null}	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 15:49:33.894625+00
+87d6d012-170a-45f9-9e6e-1c0f29ae6866	frequencia	UPDATE	{"id": 1669, "date": "2027-01-02", "status": "Trabalhado", "hora_saida": null, "observacao": null, "updated_at": "2027-01-01T15:49:34.332+00:00", "employee_id": "054e1fc1-7d77-4ae0-addb-13e440f53d6b", "hora_entrada": null, "observacao_at": null, "observacao_by": null, "hora_saida_intervalo": null, "hora_retorno_intervalo": null}	{"id": 1669, "date": "2027-01-02", "status": "Trabalhado", "hora_saida": "19:40:00", "observacao": null, "updated_at": "2027-01-01T15:49:35.744+00:00", "employee_id": "054e1fc1-7d77-4ae0-addb-13e440f53d6b", "hora_entrada": "11:20:00", "observacao_at": null, "observacao_by": null, "hora_saida_intervalo": "14:30:00", "hora_retorno_intervalo": "15:30:00"}	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 15:49:35.287819+00
+776cb8b3-76f0-4aee-bcc1-773ed48a77b6	frequencia	UPDATE	{"id": 1669, "date": "2027-01-02", "status": "Trabalhado", "hora_saida": "19:40:00", "observacao": null, "updated_at": "2027-01-01T15:49:35.744+00:00", "employee_id": "054e1fc1-7d77-4ae0-addb-13e440f53d6b", "hora_entrada": "11:20:00", "observacao_at": null, "observacao_by": null, "hora_saida_intervalo": "14:30:00", "hora_retorno_intervalo": "15:30:00"}	{"id": 1669, "date": "2027-01-02", "status": "Trabalhado", "hora_saida": null, "observacao": null, "updated_at": "2027-01-01T15:50:48.245+00:00", "employee_id": "054e1fc1-7d77-4ae0-addb-13e440f53d6b", "hora_entrada": null, "observacao_at": null, "observacao_by": null, "hora_saida_intervalo": null, "hora_retorno_intervalo": null}	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 15:50:47.788196+00
+693a5a2e-f3a1-42a6-a9fa-f9c33fc37251	frequencia	UPDATE	{"id": 1670, "date": "2027-01-03", "status": "Trabalhado", "hora_saida": null, "observacao": null, "updated_at": "2027-01-01T15:39:32.221+00:00", "employee_id": "054e1fc1-7d77-4ae0-addb-13e440f53d6b", "hora_entrada": null, "observacao_at": null, "observacao_by": null, "hora_saida_intervalo": null, "hora_retorno_intervalo": null}	{"id": 1670, "date": "2027-01-03", "status": "Trabalhado", "hora_saida": "19:40:00", "observacao": null, "updated_at": "2027-01-01T15:50:49.337+00:00", "employee_id": "054e1fc1-7d77-4ae0-addb-13e440f53d6b", "hora_entrada": "11:20:00", "observacao_at": null, "observacao_by": null, "hora_saida_intervalo": "14:30:00", "hora_retorno_intervalo": "15:30:00"}	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 15:50:48.876555+00
+81b0b910-8db9-46d6-957c-5e3dbd90229d	frequencia	UPDATE	{"id": 1670, "date": "2027-01-03", "status": "Trabalhado", "hora_saida": "19:40:00", "observacao": null, "updated_at": "2027-01-01T15:50:49.337+00:00", "employee_id": "054e1fc1-7d77-4ae0-addb-13e440f53d6b", "hora_entrada": "11:20:00", "observacao_at": null, "observacao_by": null, "hora_saida_intervalo": "14:30:00", "hora_retorno_intervalo": "15:30:00"}	{"id": 1670, "date": "2027-01-03", "status": "Trabalhado", "hora_saida": null, "observacao": null, "updated_at": "2027-01-01T15:50:50.263+00:00", "employee_id": "054e1fc1-7d77-4ae0-addb-13e440f53d6b", "hora_entrada": null, "observacao_at": null, "observacao_by": null, "hora_saida_intervalo": null, "hora_retorno_intervalo": null}	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 15:50:49.832888+00
+fe945e59-6316-4e4b-bfba-a6cf593f6c43	profiles	UPDATE	{"id": "472e0c54-d84e-4d05-aeff-b45723346f9b", "rg": null, "cpf": null, "ctps": null, "name": "Jhenifer Gabrieli Almeida da Silva", "sexo": null, "ativo": false, "cargo": null, "email": "jhenifergabrieli347@gmail.com", "chaves": null, "endereco": null, "is_admin": false, "is_lider": false, "short_id": "7295", "telefone": null, "uniformes": null, "updated_at": "2026-09-23T21:10:49.529+00:00", "dependentes": 0, "total_vales": 1158.9, "estado_civil": null, "folgas_fixas": "4", "data_demissao": null, "data_registro": "2026-08-07", "nome_completo": null, "passagens_urbs": 1, "cnpj_registrado": null, "data_nascimento": null, "cidade_nascimento": null, "rules_confirmed_at": null, "unidade_registrada": null, "passagens_metrocard": 1, "controlar_frequencia": false}	{"id": "472e0c54-d84e-4d05-aeff-b45723346f9b", "rg": null, "cpf": null, "ctps": null, "name": "Jhenifer Gabrieli Almeida da Silva", "sexo": null, "ativo": false, "cargo": null, "email": "jhenifergabrieli347@gmail.com", "chaves": null, "endereco": null, "is_admin": false, "is_lider": false, "short_id": "7295", "telefone": null, "uniformes": null, "updated_at": "2026-09-23T21:10:49.529+00:00", "dependentes": 0, "total_vales": 1158.9, "estado_civil": null, "folgas_fixas": "4", "data_demissao": null, "data_registro": "2026-08-07", "nome_completo": "Jhenifer Gabrieli Almeida da Silva", "passagens_urbs": 1, "cnpj_registrado": null, "data_nascimento": null, "cidade_nascimento": null, "rules_confirmed_at": null, "unidade_registrada": null, "passagens_metrocard": 1, "controlar_frequencia": false}	\N	2027-01-01 16:44:32.710792+00
+ce6ced05-dd23-439f-a712-63050987674c	profiles	UPDATE	{"id": "8ff1141c-c3aa-44a9-9e73-8891578b7ba2", "rg": null, "cpf": null, "ctps": null, "name": "Anna Rafaella", "sexo": null, "ativo": false, "cargo": null, "email": "rafaellacambraia861@gmail.com", "chaves": null, "endereco": null, "is_admin": false, "is_lider": false, "short_id": "3298", "telefone": null, "uniformes": null, "updated_at": "2026-10-20T17:07:17.258+00:00", "dependentes": 0, "total_vales": 1149.9, "estado_civil": null, "folgas_fixas": "2", "data_demissao": "2026-09-30", "data_registro": "2026-07-28", "nome_completo": null, "passagens_urbs": 2, "cnpj_registrado": null, "data_nascimento": null, "cidade_nascimento": null, "rules_confirmed_at": null, "unidade_registrada": null, "passagens_metrocard": 0, "controlar_frequencia": false}	{"id": "8ff1141c-c3aa-44a9-9e73-8891578b7ba2", "rg": null, "cpf": null, "ctps": null, "name": "Anna Rafaella", "sexo": null, "ativo": false, "cargo": null, "email": "rafaellacambraia861@gmail.com", "chaves": null, "endereco": null, "is_admin": false, "is_lider": false, "short_id": "3298", "telefone": null, "uniformes": null, "updated_at": "2026-10-20T17:07:17.258+00:00", "dependentes": 0, "total_vales": 1149.9, "estado_civil": null, "folgas_fixas": "2", "data_demissao": "2026-09-30", "data_registro": "2026-07-28", "nome_completo": "Anna Rafaella", "passagens_urbs": 2, "cnpj_registrado": null, "data_nascimento": null, "cidade_nascimento": null, "rules_confirmed_at": null, "unidade_registrada": null, "passagens_metrocard": 0, "controlar_frequencia": false}	\N	2027-01-01 16:44:32.710792+00
 \.
 
 
@@ -47033,7 +47075,9 @@ COPY "public"."producao_realizada" ("id", "produto_id", "data_producao", "user_i
 792	af62f461-3264-46dc-83c4-ec414c9917da	2026-12-30	d956fdab-0d1c-463c-9cfc-63f42d3645a5	2026-12-30 18:19:37.537021+00	DMC301226-1	3.492	0.44	3.05	\N	\N	2027-03-30	none	\N	f	\N	\N	\N	Gelato	\N	\N	\N	\N
 745	49263e84-0342-447c-928b-e11958c11318	2026-12-19	d956fdab-0d1c-463c-9cfc-63f42d3645a5	2026-12-20 12:17:17.402007+00	LIM191226-2	3.298	0.44	2.858	2026-12-22	Loja Ahu	2027-03-19	none	\N	f	\N	\N	68	Gelato	\N	\N	\N	\N
 793	af62f461-3264-46dc-83c4-ec414c9917da	2026-12-30	d956fdab-0d1c-463c-9cfc-63f42d3645a5	2026-12-30 18:19:50.584499+00	DMC301226-2	3.714	0.472	3.24	\N	\N	2027-03-30	none	\N	f	\N	\N	\N	Gelato	\N	\N	\N	\N
+794	72ac28da-e68e-4d23-b8a0-482289ac834e	2026-12-22	d956fdab-0d1c-463c-9cfc-63f42d3645a5	2027-01-01 15:28:27.608242+00	CHO221226-1	3.3	0.508	2.79	\N	\N	2027-03-22	none	\N	f	\N	\N	\N	Gelato	\N	\N	\N	\N
 748	0ea8dcb6-c29f-4062-9ca2-577d73b943d0	2026-12-19	d956fdab-0d1c-463c-9cfc-63f42d3645a5	2026-12-20 12:17:50.886404+00	MAR191226-1	3.564	0.466	3.098	2026-12-22	Loja Ahu	2027-03-19	none	\N	f	\N	\N	68	Gelato	\N	\N	\N	\N
+795	72ac28da-e68e-4d23-b8a0-482289ac834e	2026-12-22	d956fdab-0d1c-463c-9cfc-63f42d3645a5	2027-01-01 15:28:43.521908+00	CHO221226-2	3.89	0.501	3.39	\N	\N	2027-03-22	none	\N	f	\N	\N	\N	Gelato	\N	\N	\N	\N
 751	43546358-e684-4611-82b9-9cecbe1447f6	2026-12-19	d956fdab-0d1c-463c-9cfc-63f42d3645a5	2026-12-20 12:18:17.769748+00	MOR191226-2	3.758	0.48	3.278	2026-12-22	Loja Ahu	2027-03-19	none	\N	f	\N	\N	68	Gelato	\N	\N	\N	\N
 752	a8234a8b-d153-482d-82d8-7a00fb2f2f08	2026-12-19	d956fdab-0d1c-463c-9cfc-63f42d3645a5	2026-12-20 12:18:28.989672+00	FV191226-1	3.85	0.506	3.344	2026-12-22	Loja Ahu	2027-03-19	none	\N	f	\N	\N	68	Gelato	\N	\N	\N	\N
 763	9ea53d4b-9ce8-44d0-a2fc-24b936151d56	2026-12-21	d956fdab-0d1c-463c-9cfc-63f42d3645a5	2026-12-22 12:36:54.369297+00	CAS211226-1	3.962	0.486	3.48	2026-12-22	Loja Ahu	2027-03-21	none	\N	f	\N	\N	68	Gelato	\N	\N	\N	\N
@@ -47047,6 +47091,8 @@ COPY "public"."producao_realizada" ("id", "produto_id", "data_producao", "user_i
 780	d31106eb-bcb0-4c28-8410-1fcbd999cb99	2026-12-30	d956fdab-0d1c-463c-9cfc-63f42d3645a5	2026-12-30 18:17:05.905049+00	BAU301226-2	3.652	0.494	3.16	\N	\N	2027-03-30	none	\N	f	\N	\N	\N	Gelato	\N	\N	\N	\N
 781	d31106eb-bcb0-4c28-8410-1fcbd999cb99	2026-12-30	d956fdab-0d1c-463c-9cfc-63f42d3645a5	2026-12-30 18:17:18.351643+00	BAU301226-3	3.772	0.49	3.28	\N	\N	2027-03-30	none	\N	f	\N	\N	\N	Gelato	\N	\N	\N	\N
 782	d31106eb-bcb0-4c28-8410-1fcbd999cb99	2026-12-30	d956fdab-0d1c-463c-9cfc-63f42d3645a5	2026-12-30 18:17:31.997189+00	BAU301226-4	3.61	0.479	3.13	\N	\N	2027-03-30	none	\N	f	\N	\N	\N	Gelato	\N	\N	\N	\N
+796	72ac28da-e68e-4d23-b8a0-482289ac834e	2026-12-22	d956fdab-0d1c-463c-9cfc-63f42d3645a5	2027-01-01 15:28:53.62052+00	CHO221226-3	3.572	0.475	3.1	\N	\N	2027-03-22	none	\N	f	\N	\N	\N	Gelato	\N	\N	\N	\N
+797	72ac28da-e68e-4d23-b8a0-482289ac834e	2026-12-22	d956fdab-0d1c-463c-9cfc-63f42d3645a5	2027-01-01 15:29:06.28322+00	CHO221226-4	3.692	0.363	3.33	\N	\N	2027-03-22	none	\N	f	\N	\N	\N	Gelato	\N	\N	\N	\N
 \.
 
 
@@ -56163,1293 +56209,1295 @@ b206e399-80bc-43da-ae8b-424ee3ca7f2a	2026-11-10 15:31:41.495338+00	t	Tintas Verg
 -- Data for Name: frequencia; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY "public"."frequencia" ("id", "employee_id", "date", "status", "updated_at", "observacao", "observacao_by", "observacao_at") FROM stdin;
-236	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-06-02	Atraso	2026-06-03 12:51:17.874+00	\N	\N	\N
-193	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-05-27	Atraso	2026-05-28 12:54:58.857+00	\N	\N	\N
-118	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-05-15	Folga Fixa Semanal	2026-05-28 20:40:42.902+00	\N	\N	\N
-203	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-04-28	Folga Compensatória	2026-05-28 17:13:45.835+00	\N	\N	\N
-205	16ddd940-9f73-4313-ba08-9ee96735181c	2026-05-31	Domingo de Folga	2026-05-28 17:16:58.457+00	\N	\N	\N
-120	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-05-21	Trabalhado	2026-05-26 17:32:40.437+00	\N	\N	\N
-128	16ddd940-9f73-4313-ba08-9ee96735181c	2026-04-01	Registro Formal	2026-05-26 17:34:55.448+00	\N	\N	\N
-129	1d621888-613a-4a15-b796-3c4120f51af2	2026-04-03	Folga Compensatória	2026-05-26 17:35:24.847+00	\N	\N	\N
-131	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-04-12	Domingo de Folga	2026-05-26 17:36:52.527+00	\N	\N	\N
-206	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-05-03	Domingo de Folga	2026-05-28 17:19:18.986+00	\N	\N	\N
-204	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-05-03	Trabalhado	2026-05-28 17:19:39.511+00	\N	\N	\N
-196	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-05-27	Atraso	2026-05-28 17:21:19.417+00	Disse que tinha uma prova para fazer e ia se atrasar	35cae5eb-f980-4be0-9998-ac8173ed2afc	2026-05-28 17:21:19.417+00
-80	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-06-07	Domingo de Folga	2026-05-26 12:40:05.685+00	\N	\N	\N
-132	16ddd940-9f73-4313-ba08-9ee96735181c	2026-04-12	Atraso	2026-05-26 17:37:57.083+00	\N	\N	\N
-139	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-04-19	Domingo de Folga	2026-05-26 17:38:40.666+00	\N	\N	\N
-140	1d621888-613a-4a15-b796-3c4120f51af2	2026-04-20	Folga Compensatória	2026-05-26 17:39:10.358+00	\N	\N	\N
-142	16ddd940-9f73-4313-ba08-9ee96735181c	2026-04-26	Domingo de Folga	2026-05-26 17:43:28.908+00	\N	\N	\N
-143	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-04-25	Domingo de Folga	2026-05-26 17:44:24.617+00	\N	\N	\N
-146	1d621888-613a-4a15-b796-3c4120f51af2	2026-04-28	Atestado	2026-05-26 17:44:52.704+00	\N	\N	\N
-147	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-04-30	Folga Compensatória	2026-05-26 17:45:23.887+00	\N	\N	\N
-208	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-05-17	Domingo de Folga	2026-05-28 17:27:36.287+00	\N	\N	\N
-148	1d621888-613a-4a15-b796-3c4120f51af2	2026-05-01	Folga Compensatória	2026-05-26 17:46:38.179+00	\N	\N	\N
-151	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-05-06	Atraso	2026-05-26 17:48:37.286+00	\N	\N	\N
-125	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-05-22	Atraso	2026-05-26 17:51:29.225+00	\N	\N	\N
-155	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-03-08	Domingo de Folga	2026-05-26 17:53:20.292+00	\N	\N	\N
-156	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-03-15	Domingo de Folga	2026-05-26 17:53:41.896+00	\N	\N	\N
-157	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-03-22	Domingo de Folga	2026-05-26 17:54:11.211+00	\N	\N	\N
-158	16ddd940-9f73-4313-ba08-9ee96735181c	2026-03-27	Período de Teste	2026-05-26 17:55:01.232+00	\N	\N	\N
-159	16ddd940-9f73-4313-ba08-9ee96735181c	2026-03-30	Período de Teste	2026-05-26 17:55:16.411+00	\N	\N	\N
-160	16ddd940-9f73-4313-ba08-9ee96735181c	2026-03-31	Período de Teste	2026-05-26 17:55:22.616+00	\N	\N	\N
-161	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-02-14	Atestado	2026-05-26 17:56:01.447+00	\N	\N	\N
-162	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-02-11	Trabalhado	2026-05-26 17:56:18.923+00	\N	\N	\N
-163	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-02-15	Domingo de Folga	2026-05-26 17:56:34.838+00	\N	\N	\N
-164	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-02-16	Atestado	2026-05-26 17:56:46.174+00	\N	\N	\N
-165	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-02-17	Atestado	2026-05-26 17:56:48.25+00	\N	\N	\N
-166	1d621888-613a-4a15-b796-3c4120f51af2	2026-02-16	Folga Compensatória	2026-05-26 17:57:03.427+00	\N	\N	\N
-167	1d621888-613a-4a15-b796-3c4120f51af2	2026-02-17	Folga Compensatória	2026-05-26 17:57:10.026+00	\N	\N	\N
-168	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-02-12	Registro Formal	2026-05-26 17:57:37.934+00	\N	\N	\N
-169	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-02-09	Período de Teste	2026-05-26 17:58:00.722+00	\N	\N	\N
-170	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-02-10	Período de Teste	2026-05-26 17:58:04.05+00	\N	\N	\N
-171	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-02-11	Período de Teste	2026-05-26 17:58:08.526+00	\N	\N	\N
-172	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-01-13	Período de Teste	2026-05-26 17:58:59.333+00	\N	\N	\N
-173	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-01-15	Período de Teste	2026-05-26 17:59:21.245+00	\N	\N	\N
-174	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-01-16	Período de Teste	2026-05-26 17:59:27.749+00	\N	\N	\N
-175	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-01-17	Período de Teste	2026-05-26 17:59:29.901+00	\N	\N	\N
-176	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-01-18	Folga Fixa Semanal	2026-05-26 18:00:08.789+00	\N	\N	\N
-116	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-05-21	Falta Não Justificada	2026-05-26 13:05:20.691+00	Disse que a mãe estava doente, e ficou cuidando dela\n	35cae5eb-f980-4be0-9998-ac8173ed2afc	2026-05-26 13:05:20.691+00
-177	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-01-19	Registro Formal	2026-05-26 18:00:12.605+00	\N	\N	\N
-178	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-01-25	Folga Fixa Semanal	2026-05-26 18:00:35.237+00	\N	\N	\N
-179	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-01-26	Trabalhado	2026-05-26 18:00:38.305+00	\N	\N	\N
-180	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-02-01	Folga Fixa Semanal	2026-05-26 18:01:30.54+00	\N	\N	\N
-182	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-02-02	Trabalhado	2026-05-26 18:01:32.28+00	\N	\N	\N
-183	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-02-15	Folga Fixa Semanal	2026-05-26 18:01:53.48+00	\N	\N	\N
-184	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-02-16	Trabalhado	2026-05-26 18:01:56.972+00	\N	\N	\N
-185	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-02-22	Folga Fixa Semanal	2026-05-26 18:02:24.164+00	\N	\N	\N
-186	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-02-23	Trabalhado	2026-05-26 18:02:27.48+00	\N	\N	\N
-187	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-01-01	Férias	2026-05-26 18:05:05.015+00	\N	\N	\N
-188	1d621888-613a-4a15-b796-3c4120f51af2	2026-01-01	Férias	2026-05-26 18:05:07.864+00	\N	\N	\N
-154	16ddd940-9f73-4313-ba08-9ee96735181c	2026-03-07	Trabalhado	2026-05-26 21:53:54.027+00	\N	\N	\N
-190	16ddd940-9f73-4313-ba08-9ee96735181c	2026-03-01	Falta Não Justificada	2026-05-26 21:57:32.954+00	\N	\N	\N
-191	16ddd940-9f73-4313-ba08-9ee96735181c	2026-05-01	Trabalhado	2026-05-26 22:07:50.442+00	\N	\N	\N
-210	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-05-10	Domingo de Folga	2026-05-28 17:28:20.002+00	\N	\N	\N
-213	16ddd940-9f73-4313-ba08-9ee96735181c	2026-04-29	Folga Compensatória	2026-05-28 17:40:01.272+00	\N	\N	\N
-152	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-05-19	Folga Compensatória	2026-05-28 20:42:35.039+00	\N	\N	\N
-197	16ddd940-9f73-4313-ba08-9ee96735181c	2026-05-27	Trabalhado	2026-05-27 14:41:05.621+00	\N	\N	\N
-214	16ddd940-9f73-4313-ba08-9ee96735181c	2026-05-28	Trabalhado	2026-05-28 17:43:13.171+00	\N	\N	\N
-225	16ddd940-9f73-4313-ba08-9ee96735181c	2026-05-02	Atraso	2026-05-29 13:55:40.923+00	\N	\N	\N
-217	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-04-22	Trabalhado	2026-05-28 17:51:24.832+00	\N	\N	\N
-226	16ddd940-9f73-4313-ba08-9ee96735181c	2026-05-03	Atraso	2026-05-29 13:55:43.411+00	\N	\N	\N
-141	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-04-24	Folga Fixa Semanal	2026-05-28 17:51:49.095+00	Trocou Quarta pela Sexta como folga fixa semanal\nDias 22 e 24	35cae5eb-f980-4be0-9998-ac8173ed2afc	2026-05-28 17:51:49.095+00
-130	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-04-11	Folga Compensatória	2026-05-28 20:18:10.118+00	\N	\N	\N
-145	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-04-26	Folga Compensatória	2026-05-28 20:18:13.078+00	\N	\N	\N
-227	16ddd940-9f73-4313-ba08-9ee96735181c	2026-05-11	Atraso	2026-05-29 13:56:12.918+00	\N	\N	\N
-228	16ddd940-9f73-4313-ba08-9ee96735181c	2026-05-13	Atraso	2026-05-29 13:56:17.326+00	\N	\N	\N
-229	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-05-05	Atraso	2026-05-29 13:57:46.061+00	\N	\N	\N
-230	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-05-12	Atraso	2026-05-29 13:58:02.061+00	\N	\N	\N
-231	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-05-14	Atraso	2026-05-29 13:58:15.221+00	\N	\N	\N
-232	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-05-18	Atraso	2026-05-29 14:00:55.72+00	\N	\N	\N
-233	1d621888-613a-4a15-b796-3c4120f51af2	2026-05-12	Atraso	2026-05-29 14:06:57.113+00	\N	\N	\N
-234	1d621888-613a-4a15-b796-3c4120f51af2	2026-05-15	Atraso	2026-05-29 14:07:01.037+00	\N	\N	\N
-235	1d621888-613a-4a15-b796-3c4120f51af2	2026-05-18	Atraso	2026-05-29 14:07:17.153+00	\N	\N	\N
-238	1d621888-613a-4a15-b796-3c4120f51af2	2026-06-05	Folga Compensatória	2026-06-04 12:48:55.812+00	\N	\N	\N
-239	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-06-08	Folga Compensatória	2026-06-06 18:27:57.106+00	\N	\N	\N
-240	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-06-09	Folga Compensatória	2026-06-06 18:28:03.087+00	\N	\N	\N
-241	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-06-11	Férias	2026-06-07 19:39:55.178+00	\N	\N	\N
-242	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-06-12	Férias	2026-06-07 19:39:56.773+00	\N	\N	\N
-243	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-06-13	Férias	2026-06-08 11:40:34.093+00	\N	\N	\N
-81	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-06-14	Férias	2026-06-08 11:40:37.19+00	\N	\N	\N
-245	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-06-15	Férias	2026-06-08 11:40:38.76+00	\N	\N	\N
-246	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-06-16	Férias	2026-06-08 11:40:40.328+00	\N	\N	\N
-247	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-06-17	Férias	2026-06-08 11:40:41.788+00	\N	\N	\N
-82	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-06-21	Trabalhado	2026-06-12 03:31:09.63+00	\N	\N	\N
-83	16ddd940-9f73-4313-ba08-9ee96735181c	2026-06-28	Trabalhado	2026-06-12 03:31:15.347+00	\N	\N	\N
-1575	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-12-09	Folga Fixa Semanal	2026-12-04 19:51:18.391+00	\N	\N	\N
-237	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-06-02	Atestado	2026-06-30 19:41:58.485+00	\N	\N	\N
-248	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-06-18	Férias	2026-06-08 11:40:43.201+00	\N	\N	\N
-251	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-06-21	Férias	2026-06-08 11:40:48.723+00	\N	\N	\N
-254	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-06-24	Férias	2026-06-08 11:40:55.607+00	\N	\N	\N
-1576	3e256b24-5324-4a89-b920-2ea6ca355527	2026-12-08	Trabalhado	2026-12-05 19:12:45.829+00	\N	\N	\N
-1653	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-12-05	Atraso	2026-12-07 14:53:45.879+00	\N	\N	\N
-1659	419e79f6-0728-4827-9f41-53df07d3d941	2026-12-15	Folga Fixa Semanal	2026-12-14 11:28:07.292+00	\N	\N	\N
-1665	3e256b24-5324-4a89-b920-2ea6ca355527	2026-12-15	Atestado	2026-12-16 16:04:56.256+00	\N	\N	\N
-249	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-06-19	Férias	2026-06-08 11:40:45.512+00	\N	\N	\N
-252	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-06-22	Férias	2026-06-08 11:40:50.222+00	\N	\N	\N
-1577	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-12-11	Folga Fixa Semanal	2026-12-04 19:51:56.982+00	\N	\N	\N
-1278	3e256b24-5324-4a89-b920-2ea6ca355527	2026-12-04	Atraso	2026-12-07 14:54:32.301+00	\N	\N	\N
-1660	419e79f6-0728-4827-9f41-53df07d3d941	2026-12-17	Folga Fixa Semanal	2026-12-14 11:28:16.432+00	\N	\N	\N
-1666	3e256b24-5324-4a89-b920-2ea6ca355527	2026-12-19	Atraso	2026-12-21 14:21:50.751+00	\N	\N	\N
-250	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-06-20	Férias	2026-06-08 11:40:47.192+00	\N	\N	\N
-253	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-06-23	Férias	2026-06-08 11:40:51.511+00	\N	\N	\N
-255	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-06-05	Atraso	2026-06-08 15:11:37.451+00	\N	\N	\N
-256	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-06-05	Atraso	2026-06-08 15:12:59.274+00	\N	\N	\N
-258	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-06-06	Atraso	2026-06-08 15:14:25.342+00	\N	\N	\N
-259	16ddd940-9f73-4313-ba08-9ee96735181c	2026-06-08	Atraso	2026-06-09 13:20:24.826+00	\N	\N	\N
-260	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-06-08	Atraso	2026-06-09 13:20:36.53+00	\N	\N	\N
-261	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-06-09	Falta Não Justificada	2026-06-10 21:42:38.217+00	\N	\N	\N
-262	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-06-10	Atestado	2026-06-10 21:42:42.191+00	\N	\N	\N
-264	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-06-12	Atestado	2026-06-10 21:42:47.689+00	\N	\N	\N
-266	16ddd940-9f73-4313-ba08-9ee96735181c	2026-06-10	Trabalhado	2026-06-11 13:15:59.039+00	\N	\N	\N
-263	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-06-11	Atestado	2026-06-11 16:29:35.517+00	\N	\N	\N
-270	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-06-16	Trabalhado	2026-06-12 03:23:25.315+00	\N	\N	\N
-350	8ff1141c-c3aa-44a9-9e73-8891578b7ba2	2026-08-26	Trabalhado	2026-08-27 15:04:09.19+00	\N	\N	\N
-274	16ddd940-9f73-4313-ba08-9ee96735181c	2026-06-21	Domingo de Folga	2026-06-12 03:31:07.976+00	\N	\N	\N
-276	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-06-28	Domingo de Folga	2026-06-12 03:31:13.845+00	\N	\N	\N
-352	8ff1141c-c3aa-44a9-9e73-8891578b7ba2	2026-09-20	Domingo de Folga	2026-08-27 16:26:50.489+00	\N	\N	\N
-265	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-06-13	Atestado	2026-06-12 03:34:53.055+00	\N	\N	\N
-257	16ddd940-9f73-4313-ba08-9ee96735181c	2026-06-06	Trabalhado	2026-06-12 04:10:43.604+00	\N	\N	\N
-281	16ddd940-9f73-4313-ba08-9ee96735181c	2026-07-05	Domingo de Folga	2026-06-12 04:11:43.303+00	\N	\N	\N
-285	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-06-14	Atraso	2026-06-15 13:45:56.427+00	\N	\N	\N
-286	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-06-14	Atraso	2026-06-15 13:46:06.281+00	\N	\N	\N
-287	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-06-18	Atraso	2026-06-19 12:42:49.708+00	\N	\N	\N
-288	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-06-20	Atraso	2026-06-22 15:50:00.307+00	\N	\N	\N
-289	16ddd940-9f73-4313-ba08-9ee96735181c	2026-06-24	Folga Compensatória	2026-06-23 14:27:28.201+00	\N	\N	\N
-291	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-06-23	Atraso	2026-06-24 12:55:47.205+00	\N	\N	\N
-292	1d621888-613a-4a15-b796-3c4120f51af2	2026-06-24	Atraso	2026-06-25 13:19:15.795+00	\N	\N	\N
-293	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-06-24	Atraso	2026-06-25 13:19:24.41+00	\N	\N	\N
-294	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-06-25	Atraso	2026-06-26 13:17:24.306+00	\N	\N	\N
-295	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-06-25	Atraso	2026-06-26 13:17:31.777+00	\N	\N	\N
-290	16ddd940-9f73-4313-ba08-9ee96735181c	2026-06-25	Trabalhado	2026-06-26 17:02:31.712+00	\N	\N	\N
-297	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-06-26	Atraso	2026-06-29 13:39:11.626+00	\N	\N	\N
-298	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-06-28	Atraso	2026-06-29 13:39:28+00	\N	\N	\N
-353	472e0c54-d84e-4d05-aeff-b45723346f9b	2026-09-06	Domingo de Folga	2026-08-27 16:26:59.978+00	\N	\N	\N
-354	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-09-13	Domingo de Folga	2026-08-27 16:27:06.195+00	\N	\N	\N
-355	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-09-27	Domingo de Folga	2026-08-27 16:27:16.626+00	\N	\N	\N
-301	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-06-17	Trabalhado	2026-07-01 02:52:08.18+00	\N	\N	\N
-306	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-07-04	Domingo de Folga	2026-07-01 03:38:38.568+00	\N	\N	\N
-284	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-07-05	Trabalhado	2026-07-01 03:38:39.772+00	\N	\N	\N
-356	1d621888-613a-4a15-b796-3c4120f51af2	2026-09-07	Folga Compensatória	2026-08-27 16:28:08.706+00	\N	\N	\N
-282	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-07-05	Trabalhado	2026-07-01 03:38:43.161+00	\N	\N	\N
-310	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-07-12	Domingo de Folga	2026-07-01 03:38:52.194+00	\N	\N	\N
-312	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-06-30	Atraso	2026-07-01 13:49:19.906+00	\N	\N	\N
-283	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-07-05	Atraso	2026-07-06 14:26:57.082+00	\N	\N	\N
-315	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-07-04	Atraso	2026-07-06 14:27:12.67+00	\N	\N	\N
-316	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-07-07	Atraso	2026-07-08 13:11:56.619+00	\N	\N	\N
-272	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-07-01	Atraso	2026-07-09 17:13:52.405+00	\N	\N	\N
-318	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-07-08	Falta Não Justificada	2026-07-09 17:15:03.215+00	\N	\N	\N
-319	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-07-19	Domingo de Folga	2026-07-09 17:39:53.354+00	\N	\N	\N
-313	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-07-26	Trabalhado	2026-07-09 17:40:00.078+00	\N	\N	\N
-321	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-07-14	Atraso	2026-07-15 12:52:24.395+00	\N	\N	\N
-322	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-07-15	Trabalhado	2026-07-16 13:17:23.347+00	\N	\N	\N
-324	1d621888-613a-4a15-b796-3c4120f51af2	2026-07-16	Atraso	2026-07-17 13:19:11.475+00	\N	\N	\N
-325	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-07-17	Rescisão de Contrato	2026-07-18 21:09:37.181+00	\N	\N	\N
-326	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-07-11	Falta Não Justificada	2026-07-23 18:19:46.833+00	\N	\N	\N
-327	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-07-10	Falta Não Justificada	2026-07-23 18:20:09.732+00	\N	\N	\N
-328	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-07-23	Atestado	2026-07-24 15:20:58.953+00	\N	\N	\N
-329	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-07-24	Atestado	2026-07-24 15:21:02.119+00	\N	\N	\N
-330	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-08-02	Domingo de Folga	2026-07-29 18:48:44.18+00	\N	\N	\N
-332	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-07-29	Atraso	2026-07-30 12:53:20.928+00	\N	\N	\N
-333	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-07-30	Atraso	2026-08-03 14:13:31.752+00	\N	\N	\N
-334	1d621888-613a-4a15-b796-3c4120f51af2	2026-08-03	Atraso	2026-08-04 13:30:25.822+00	\N	\N	\N
-335	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-07-30	Atraso	2026-08-04 16:12:44.995+00	\N	\N	\N
-336	8ff1141c-c3aa-44a9-9e73-8891578b7ba2	2026-08-16	Domingo de Folga	2026-08-04 16:23:58.435+00	\N	\N	\N
-337	1d621888-613a-4a15-b796-3c4120f51af2	2026-08-04	Atraso	2026-08-05 13:23:54.241+00	\N	\N	\N
-338	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-08-05	Atraso	2026-08-06 13:49:22.963+00	\N	\N	\N
-331	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-08-09	Atraso	2026-08-10 14:47:18.319+00	\N	\N	\N
-340	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-08-10	Atestado	2026-08-11 14:09:29.961+00	\N	\N	\N
-341	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-08-14	Atraso	2026-08-17 14:04:54.004+00	\N	\N	\N
-343	472e0c54-d84e-4d05-aeff-b45723346f9b	2026-08-18	Atestado	2026-08-19 16:55:54.995+00	\N	\N	\N
-344	472e0c54-d84e-4d05-aeff-b45723346f9b	2026-08-19	Atestado	2026-08-19 16:55:57.283+00	\N	\N	\N
-342	8ff1141c-c3aa-44a9-9e73-8891578b7ba2	2026-08-17	Trabalhado	2026-08-21 17:08:43.79+00	\N	\N	\N
-346	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-08-23	Domingo de Folga	2026-08-25 13:42:31.883+00	\N	\N	\N
-347	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-08-22	Falta Não Justificada	2026-08-25 16:17:30.129+00	\N	\N	\N
-348	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-08-25	Atraso	2026-08-26 13:20:28.067+00	\N	\N	\N
-349	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-08-25	Atraso	2026-08-26 13:24:07.981+00	\N	\N	\N
-357	1d621888-613a-4a15-b796-3c4120f51af2	2026-09-08	Folga Compensatória	2026-08-27 16:28:10.241+00	\N	\N	\N
-358	8ff1141c-c3aa-44a9-9e73-8891578b7ba2	2026-08-30	Atraso	2026-08-31 14:01:11.737+00	\N	\N	\N
-359	472e0c54-d84e-4d05-aeff-b45723346f9b	2026-08-30	Domingo de Folga	2026-09-01 13:57:20.514+00	\N	\N	\N
-360	472e0c54-d84e-4d05-aeff-b45723346f9b	2026-09-01	Trabalhado	2026-09-02 13:30:11.27+00	\N	\N	\N
-362	1d621888-613a-4a15-b796-3c4120f51af2	2026-09-02	Atraso	2026-09-03 12:50:18.25+00	\N	\N	\N
-363	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-08-24	Atraso	2026-09-03 13:05:18.121+00	\N	\N	\N
-364	8ff1141c-c3aa-44a9-9e73-8891578b7ba2	2026-07-28	Registro Formal	2026-09-03 19:53:59.298+00	\N	\N	\N
-365	472e0c54-d84e-4d05-aeff-b45723346f9b	2026-08-07	Registro Formal	2026-09-03 19:54:05.138+00	\N	\N	\N
-366	472e0c54-d84e-4d05-aeff-b45723346f9b	2026-09-08	Atestado	2026-09-09 15:56:39.657+00	\N	\N	\N
-367	472e0c54-d84e-4d05-aeff-b45723346f9b	2026-09-09	Atestado	2026-09-09 15:56:43.599+00	\N	\N	\N
-368	1d621888-613a-4a15-b796-3c4120f51af2	2026-09-09	Atraso	2026-09-10 12:53:53.739+00	\N	\N	\N
-369	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-09-05	Atraso	2026-09-10 13:04:06.417+00	\N	\N	\N
-370	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-09-10	Atestado	2026-09-11 13:15:51.631+00	\N	\N	\N
-371	472e0c54-d84e-4d05-aeff-b45723346f9b	2026-09-12	Falta Não Justificada	2026-09-14 13:49:57.039+00	\N	\N	\N
-373	8ff1141c-c3aa-44a9-9e73-8891578b7ba2	2026-09-13	Atraso	2026-09-14 14:30:48.337+00	\N	\N	\N
-374	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-09-12	Atraso	2026-09-14 14:52:24.009+00	\N	\N	\N
-375	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-09-15	Atraso	2026-09-16 13:21:34.163+00	\N	\N	\N
-376	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-09-16	Atraso	2026-09-17 13:15:11.98+00	\N	\N	\N
-377	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-09-15	Folga Compensatória	2026-09-17 13:21:50.182+00	\N	\N	\N
-378	8ff1141c-c3aa-44a9-9e73-8891578b7ba2	2026-09-16	Folga Compensatória	2026-09-17 13:22:15.048+00	\N	\N	\N
-379	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-09-17	Folga Compensatória	2026-09-17 13:22:32.916+00	\N	\N	\N
-372	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-09-11	Folga Compensatória	2026-09-24 12:55:43.005+00	\N	\N	\N
-381	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-09-24	Folga Compensatória	2026-09-28 14:12:58.153+00	\N	\N	\N
-382	1d621888-613a-4a15-b796-3c4120f51af2	2026-09-25	Folga Fixa Semanal	2026-09-28 15:28:15.687+00	\N	\N	\N
-1578	3e256b24-5324-4a89-b920-2ea6ca355527	2027-01-02	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N
-383	8ff1141c-c3aa-44a9-9e73-8891578b7ba2	2026-10-11	Domingo de Folga	2026-09-28 19:12:40.962+00	\N	\N	\N
-385	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-10-18	Domingo de Folga	2026-10-16 13:20:47.249+00	\N	\N	\N
-1579	3e256b24-5324-4a89-b920-2ea6ca355527	2027-01-03	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N
-1580	3e256b24-5324-4a89-b920-2ea6ca355527	2027-01-04	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N
-1583	3e256b24-5324-4a89-b920-2ea6ca355527	2027-01-07	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N
-1584	3e256b24-5324-4a89-b920-2ea6ca355527	2027-01-08	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N
-1585	3e256b24-5324-4a89-b920-2ea6ca355527	2027-01-09	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N
-1586	3e256b24-5324-4a89-b920-2ea6ca355527	2027-01-10	Domingo de Folga	2026-12-04 21:00:08.473+00	\N	\N	\N
-1587	3e256b24-5324-4a89-b920-2ea6ca355527	2027-01-11	Folga Fixa Semanal	2026-12-04 21:00:08.473+00	\N	\N	\N
-1588	3e256b24-5324-4a89-b920-2ea6ca355527	2027-01-12	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N
-1589	3e256b24-5324-4a89-b920-2ea6ca355527	2027-01-13	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N
-1590	3e256b24-5324-4a89-b920-2ea6ca355527	2027-01-14	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N
-1591	3e256b24-5324-4a89-b920-2ea6ca355527	2027-01-15	Folga Fixa Semanal	2026-12-04 21:00:08.473+00	\N	\N	\N
-1592	3e256b24-5324-4a89-b920-2ea6ca355527	2027-01-16	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N
-1593	3e256b24-5324-4a89-b920-2ea6ca355527	2027-01-17	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N
-1594	3e256b24-5324-4a89-b920-2ea6ca355527	2027-01-18	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N
-1595	3e256b24-5324-4a89-b920-2ea6ca355527	2027-01-19	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N
-1596	3e256b24-5324-4a89-b920-2ea6ca355527	2027-01-20	Folga Fixa Semanal	2026-12-04 21:00:08.473+00	\N	\N	\N
-1597	3e256b24-5324-4a89-b920-2ea6ca355527	2027-01-21	Folga Fixa Semanal	2026-12-04 21:00:08.473+00	\N	\N	\N
-1598	3e256b24-5324-4a89-b920-2ea6ca355527	2027-01-22	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N
-1599	3e256b24-5324-4a89-b920-2ea6ca355527	2027-01-23	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N
-1600	3e256b24-5324-4a89-b920-2ea6ca355527	2027-01-24	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N
-1601	3e256b24-5324-4a89-b920-2ea6ca355527	2027-01-25	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N
-1602	3e256b24-5324-4a89-b920-2ea6ca355527	2027-01-26	Folga Fixa Semanal	2026-12-04 21:00:08.473+00	\N	\N	\N
-1603	3e256b24-5324-4a89-b920-2ea6ca355527	2027-01-27	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N
-1604	3e256b24-5324-4a89-b920-2ea6ca355527	2027-01-28	Folga Fixa Semanal	2026-12-04 21:00:08.473+00	\N	\N	\N
-1605	3e256b24-5324-4a89-b920-2ea6ca355527	2027-01-29	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N
-1606	3e256b24-5324-4a89-b920-2ea6ca355527	2027-01-30	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N
-1607	3e256b24-5324-4a89-b920-2ea6ca355527	2027-01-31	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N
-1608	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2027-01-02	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N
-1609	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2027-01-03	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N
-1614	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2027-01-08	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N
-1615	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2027-01-09	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N
-1616	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2027-01-10	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N
-1617	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2027-01-11	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N
-1619	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2027-01-13	Folga Fixa Semanal	2026-12-04 21:00:08.473+00	\N	\N	\N
-1621	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2027-01-15	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N
-1622	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2027-01-16	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N
-1623	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2027-01-17	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N
-1624	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2027-01-18	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N
-1625	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2027-01-19	Folga Fixa Semanal	2026-12-04 21:00:08.473+00	\N	\N	\N
-1626	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2027-01-20	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N
-1627	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2027-01-21	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N
-1628	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2027-01-22	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N
-1629	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2027-01-23	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N
-1630	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2027-01-24	Domingo de Folga	2026-12-04 21:00:08.473+00	\N	\N	\N
-1631	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2027-01-25	Folga Fixa Semanal	2026-12-04 21:00:08.473+00	\N	\N	\N
-1632	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2027-01-26	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N
-1633	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2027-01-27	Folga Fixa Semanal	2026-12-04 21:00:08.473+00	\N	\N	\N
-1634	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2027-01-28	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N
-1635	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2027-01-29	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N
-1636	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2027-01-30	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N
-1637	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2027-01-31	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N
-1610	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2027-01-04	Folga Fixa Semanal	2026-12-07 13:39:13.452+00	\N	\N	\N
-1611	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2027-01-05	Trabalhado	2026-12-07 13:39:14.77+00	\N	\N	\N
-1612	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2027-01-06	Folga Fixa Semanal	2026-12-07 13:39:17.306+00	\N	\N	\N
-1613	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2027-01-07	Trabalhado	2026-12-07 13:39:18.621+00	\N	\N	\N
-1620	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2027-01-14	Folga Fixa Semanal	2026-12-07 13:39:35.354+00	\N	\N	\N
-1618	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2027-01-12	Trabalhado	2026-12-07 13:39:37.65+00	\N	\N	\N
-1581	3e256b24-5324-4a89-b920-2ea6ca355527	2027-01-05	Folga Fixa Semanal	2026-12-07 13:41:20.094+00	\N	\N	\N
-1582	3e256b24-5324-4a89-b920-2ea6ca355527	2027-01-06	Trabalhado	2026-12-07 13:41:24.422+00	\N	\N	\N
-1655	3e256b24-5324-4a89-b920-2ea6ca355527	2026-12-05	Atraso	2026-12-07 14:54:34.599+00	\N	\N	\N
-1661	3e256b24-5324-4a89-b920-2ea6ca355527	2026-12-11	Atraso	2026-12-14 14:02:54.725+00	\N	\N	\N
-1667	3e256b24-5324-4a89-b920-2ea6ca355527	2026-12-20	Atraso	2026-12-21 14:21:56.143+00	\N	\N	\N
-388	1d621888-613a-4a15-b796-3c4120f51af2	2026-09-29	Atraso	2026-09-30 13:39:01.974+00	\N	\N	\N
-389	1d621888-613a-4a15-b796-3c4120f51af2	2026-10-03	Trabalhado	2026-10-03 14:47:53.052+00	\N	\N	\N
-390	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-10-05	Atraso	2026-10-06 13:53:03.76+00	\N	\N	\N
-391	1d621888-613a-4a15-b796-3c4120f51af2	2026-10-06	Atraso	2026-10-07 13:14:25.62+00	\N	\N	\N
-392	1d621888-613a-4a15-b796-3c4120f51af2	2026-10-12	Folga Compensatória	2026-10-13 14:16:28.192+00	\N	\N	\N
-393	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-10-10	Atraso	2026-10-13 14:16:51.28+00	\N	\N	\N
-387	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-10-11	Trabalhado	2026-10-13 14:17:28.048+00	\N	\N	\N
-395	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-10-15	Folga Compensatória	2026-10-15 14:44:21.136+00	\N	\N	\N
-386	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-10-16	Folga Fixa Semanal	2026-10-16 13:20:42.509+00	\N	\N	\N
-398	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-10-17	Atestado	2026-10-19 14:41:45.968+00	\N	\N	\N
-399	1d621888-613a-4a15-b796-3c4120f51af2	2026-10-16	Atraso	2026-10-19 14:42:38.343+00	\N	\N	\N
-400	3e256b24-5324-4a89-b920-2ea6ca355527	2026-10-17	Atraso	2026-10-19 14:43:38.419+00	\N	\N	\N
-401	3e256b24-5324-4a89-b920-2ea6ca355527	2026-10-20	Atraso	2026-10-21 13:01:59.105+00	\N	\N	\N
-402	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-10-25	Domingo de Folga	2026-10-26 14:34:28.916+00	\N	\N	\N
-403	3e256b24-5324-4a89-b920-2ea6ca355527	2026-10-24	Atraso	2026-10-26 14:34:43.464+00	\N	\N	\N
-1638	3e256b24-5324-4a89-b920-2ea6ca355527	2026-12-10	Folga Fixa Semanal	2026-12-05 19:12:44.109+00	\N	\N	\N
-488	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-12-30	Férias	2026-11-29 22:18:10.556+00	\N	\N	\N
-407	3e256b24-5324-4a89-b920-2ea6ca355527	2026-10-26	Atraso	2026-10-27 13:34:55.517+00	\N	\N	\N
-408	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-11-08	Domingo de Folga	2026-10-27 23:19:28.368+00	\N	\N	\N
-409	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-11-15	Domingo de Folga	2026-10-27 23:19:36.825+00	\N	\N	\N
-411	3e256b24-5324-4a89-b920-2ea6ca355527	2026-10-27	Atraso	2026-10-28 12:54:59.462+00	\N	\N	\N
-412	3e256b24-5324-4a89-b920-2ea6ca355527	2026-10-28	Trabalhado	2026-10-29 13:36:50.029+00	\N	\N	\N
-414	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-10-29	Atraso	2026-10-30 13:18:57.103+00	\N	\N	\N
-415	88cd6f6d-780c-4069-aada-88391c3c61fd	2026-10-29	Atraso	2026-10-30 13:18:59.976+00	\N	\N	\N
-416	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-10-29	Atraso	2026-10-30 13:19:04.304+00	\N	\N	\N
-417	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-10-04	Atraso	2026-10-30 16:20:27.892+00	\N	\N	\N
-418	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-10-01	Atraso	2026-10-30 16:20:32.491+00	\N	\N	\N
-420	3e256b24-5324-4a89-b920-2ea6ca355527	2026-11-22	Domingo de Folga	2026-11-03 12:37:52.47+00	\N	\N	\N
-490	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-12-31	Férias	2026-11-29 22:18:11.65+00	\N	\N	\N
-419	88cd6f6d-780c-4069-aada-88391c3c61fd	2026-11-01	Trabalhado	2026-11-03 12:37:55.56+00	\N	\N	\N
-423	88cd6f6d-780c-4069-aada-88391c3c61fd	2026-11-29	Domingo de Folga	2026-11-03 12:38:01.493+00	\N	\N	\N
-424	1d621888-613a-4a15-b796-3c4120f51af2	2026-11-02	Folga Compensatória	2026-11-03 12:45:23.661+00	\N	\N	\N
-425	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-10-31	Atraso	2026-11-03 14:03:30.503+00	\N	\N	\N
-426	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-11-01	Atraso	2026-11-03 14:03:42.503+00	\N	\N	\N
-427	88cd6f6d-780c-4069-aada-88391c3c61fd	2026-11-02	Atraso	2026-11-03 14:04:04.308+00	\N	\N	\N
-410	3e256b24-5324-4a89-b920-2ea6ca355527	2026-11-01	Atraso	2026-11-03 14:04:41.307+00	\N	\N	\N
-429	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-11-03	Atestado	2026-11-04 14:13:38.625+00	\N	\N	\N
-430	1d621888-613a-4a15-b796-3c4120f51af2	2026-11-03	Atraso	2026-11-04 14:21:58.804+00	\N	\N	\N
-431	88cd6f6d-780c-4069-aada-88391c3c61fd	2026-11-04	Atraso	2026-11-05 13:48:49.375+00	\N	\N	\N
-432	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-11-05	Atestado	2026-11-06 20:59:23.29+00	\N	\N	\N
-434	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-11-06	Atestado	2026-11-06 20:59:25.617+00	\N	\N	\N
-435	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-11-07	Atraso	2026-11-09 14:32:36.37+00	\N	\N	\N
-436	88cd6f6d-780c-4069-aada-88391c3c61fd	2026-11-06	Atraso	2026-11-09 14:32:59.262+00	\N	\N	\N
-437	3e256b24-5324-4a89-b920-2ea6ca355527	2026-11-07	Atraso	2026-11-09 14:33:32.47+00	\N	\N	\N
-438	3e256b24-5324-4a89-b920-2ea6ca355527	2026-11-08	Atraso	2026-11-09 14:33:40.554+00	\N	\N	\N
-439	1d621888-613a-4a15-b796-3c4120f51af2	2026-11-10	Atraso	2026-11-11 13:21:02.992+00	\N	\N	\N
-440	3e256b24-5324-4a89-b920-2ea6ca355527	2026-11-10	Atraso	2026-11-11 13:22:19.218+00	\N	\N	\N
-441	3e256b24-5324-4a89-b920-2ea6ca355527	2026-11-14	Atraso	2026-11-16 14:27:58.996+00	\N	\N	\N
-442	3e256b24-5324-4a89-b920-2ea6ca355527	2026-11-15	Atraso	2026-11-16 14:28:06.398+00	\N	\N	\N
-443	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-11-14	Atraso	2026-11-16 14:28:20.938+00	\N	\N	\N
-446	88cd6f6d-780c-4069-aada-88391c3c61fd	2026-11-08	Atestado	2026-11-16 20:33:52.506+00	\N	\N	\N
-491	1d621888-613a-4a15-b796-3c4120f51af2	2026-12-23	Férias	2026-11-29 22:18:13.12+00	\N	\N	\N
-445	88cd6f6d-780c-4069-aada-88391c3c61fd	2026-11-09	Falta Não Justificada	2026-11-16 20:37:22.242+00	\N	\N	\N
-492	1d621888-613a-4a15-b796-3c4120f51af2	2026-12-24	Férias	2026-11-29 22:18:14.18+00	\N	\N	\N
-444	88cd6f6d-780c-4069-aada-88391c3c61fd	2026-11-10	Rescisão de Contrato	2026-11-16 20:37:32.33+00	\N	\N	\N
-451	3e256b24-5324-4a89-b920-2ea6ca355527	2026-11-16	Atraso	2026-11-17 14:49:09.65+00	\N	\N	\N
-452	3e256b24-5324-4a89-b920-2ea6ca355527	2026-11-17	Atraso	2026-11-18 13:17:53.411+00	\N	\N	\N
-453	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-11-17	Folga Compensatória	2026-11-18 13:20:52.997+00	\N	\N	\N
-454	3e256b24-5324-4a89-b920-2ea6ca355527	2026-11-21	Atraso	2026-11-23 15:42:03.96+00	\N	\N	\N
-455	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-11-21	Atraso	2026-11-23 15:42:24.669+00	\N	\N	\N
-456	1d621888-613a-4a15-b796-3c4120f51af2	2026-11-19	Atraso	2026-11-23 15:43:36.23+00	\N	\N	\N
-457	1d621888-613a-4a15-b796-3c4120f51af2	2026-11-20	Folga Compensatória	2026-11-23 15:43:46.561+00	\N	\N	\N
-458	3e256b24-5324-4a89-b920-2ea6ca355527	2026-11-23	Atraso	2026-11-24 16:22:13.48+00	\N	\N	\N
-459	1d621888-613a-4a15-b796-3c4120f51af2	2026-11-26	Atraso	2026-11-27 13:12:33.143+00	\N	\N	\N
-460	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-11-28	Atestado	2026-11-29 22:17:08.192+00	\N	\N	\N
-461	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-12-31	Férias	2026-11-29 22:17:29.238+00	\N	\N	\N
-462	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-12-30	Férias	2026-11-29 22:17:31.319+00	\N	\N	\N
-463	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-12-29	Férias	2026-11-29 22:17:32.758+00	\N	\N	\N
-464	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-12-27	Férias	2026-11-29 22:17:34.169+00	\N	\N	\N
-465	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-12-28	Férias	2026-11-29 22:17:35.499+00	\N	\N	\N
-466	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-12-26	Férias	2026-11-29 22:17:37.127+00	\N	\N	\N
-467	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-12-25	Férias	2026-11-29 22:17:38.651+00	\N	\N	\N
-468	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-12-24	Férias	2026-11-29 22:17:40.272+00	\N	\N	\N
-469	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-12-23	Férias	2026-11-29 22:17:43.363+00	\N	\N	\N
-471	3e256b24-5324-4a89-b920-2ea6ca355527	2026-12-23	Férias	2026-11-29 22:17:47.816+00	\N	\N	\N
-473	3e256b24-5324-4a89-b920-2ea6ca355527	2026-12-25	Férias	2026-11-29 22:17:49.772+00	\N	\N	\N
-474	3e256b24-5324-4a89-b920-2ea6ca355527	2026-12-24	Férias	2026-11-29 22:17:51.536+00	\N	\N	\N
-475	3e256b24-5324-4a89-b920-2ea6ca355527	2026-12-26	Férias	2026-11-29 22:17:52.733+00	\N	\N	\N
-476	3e256b24-5324-4a89-b920-2ea6ca355527	2026-12-27	Férias	2026-11-29 22:17:54.455+00	\N	\N	\N
-477	3e256b24-5324-4a89-b920-2ea6ca355527	2026-12-28	Férias	2026-11-29 22:17:55.99+00	\N	\N	\N
-478	3e256b24-5324-4a89-b920-2ea6ca355527	2026-12-29	Férias	2026-11-29 22:17:57.239+00	\N	\N	\N
-479	3e256b24-5324-4a89-b920-2ea6ca355527	2026-12-30	Férias	2026-11-29 22:17:58.466+00	\N	\N	\N
-480	3e256b24-5324-4a89-b920-2ea6ca355527	2026-12-31	Férias	2026-11-29 22:17:59.642+00	\N	\N	\N
-481	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-12-23	Férias	2026-11-29 22:18:01.18+00	\N	\N	\N
-482	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-12-24	Férias	2026-11-29 22:18:02.435+00	\N	\N	\N
-483	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-12-25	Férias	2026-11-29 22:18:03.461+00	\N	\N	\N
-484	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-12-26	Férias	2026-11-29 22:18:04.481+00	\N	\N	\N
-485	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-12-27	Férias	2026-11-29 22:18:05.482+00	\N	\N	\N
-486	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-12-28	Férias	2026-11-29 22:18:06.443+00	\N	\N	\N
-487	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-12-29	Férias	2026-11-29 22:18:07.815+00	\N	\N	\N
-493	1d621888-613a-4a15-b796-3c4120f51af2	2026-12-26	Férias	2026-11-29 22:18:15.611+00	\N	\N	\N
-494	1d621888-613a-4a15-b796-3c4120f51af2	2026-12-25	Férias	2026-11-29 22:18:16.833+00	\N	\N	\N
-495	1d621888-613a-4a15-b796-3c4120f51af2	2026-12-27	Férias	2026-11-29 22:18:17.866+00	\N	\N	\N
-496	1d621888-613a-4a15-b796-3c4120f51af2	2026-12-28	Férias	2026-11-29 22:18:19.078+00	\N	\N	\N
-497	1d621888-613a-4a15-b796-3c4120f51af2	2026-12-29	Férias	2026-11-29 22:18:20.705+00	\N	\N	\N
-498	1d621888-613a-4a15-b796-3c4120f51af2	2026-12-30	Férias	2026-11-29 22:18:22.071+00	\N	\N	\N
-499	1d621888-613a-4a15-b796-3c4120f51af2	2026-12-31	Férias	2026-11-29 22:18:23.109+00	\N	\N	\N
-500	094ba8bc-5b4a-41d6-8859-32c390f723ce	2026-12-23	Férias	2026-11-29 22:18:26.918+00	\N	\N	\N
-501	094ba8bc-5b4a-41d6-8859-32c390f723ce	2026-12-24	Férias	2026-11-29 22:18:27.995+00	\N	\N	\N
-502	094ba8bc-5b4a-41d6-8859-32c390f723ce	2026-12-25	Férias	2026-11-29 22:18:29.2+00	\N	\N	\N
-503	094ba8bc-5b4a-41d6-8859-32c390f723ce	2026-12-26	Férias	2026-11-29 22:18:30.333+00	\N	\N	\N
-504	094ba8bc-5b4a-41d6-8859-32c390f723ce	2026-12-27	Férias	2026-11-29 22:18:31.295+00	\N	\N	\N
-505	094ba8bc-5b4a-41d6-8859-32c390f723ce	2026-12-28	Férias	2026-11-29 22:18:32.889+00	\N	\N	\N
-506	094ba8bc-5b4a-41d6-8859-32c390f723ce	2026-12-29	Férias	2026-11-29 22:18:33.936+00	\N	\N	\N
-507	094ba8bc-5b4a-41d6-8859-32c390f723ce	2026-12-30	Férias	2026-11-29 22:18:35.453+00	\N	\N	\N
-1640	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-12-08	Folga Compensatória	2026-12-05 19:28:25.472+00	\N	\N	\N
-1656	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-12-07	Atraso	2026-12-08 14:30:25.328+00	\N	\N	\N
-1662	3e256b24-5324-4a89-b920-2ea6ca355527	2026-12-13	Atraso	2026-12-14 14:03:03.845+00	\N	\N	\N
-1668	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-12-19	Atraso	2026-12-21 14:22:10.87+00	\N	\N	\N
-508	094ba8bc-5b4a-41d6-8859-32c390f723ce	2026-12-31	Férias	2026-11-29 22:18:36.485+00	\N	\N	\N
-509	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-12-12	Falta Não Justificada	2026-11-29 22:18:59.08+00	\N	\N	\N
-510	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-12-13	Falta Não Justificada	2026-11-29 22:19:00.499+00	\N	\N	\N
-512	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2027-01-01	Férias	2026-11-29 22:19:14.502+00	\N	\N	\N
-513	3e256b24-5324-4a89-b920-2ea6ca355527	2027-01-01	Férias	2026-11-29 22:19:16.428+00	\N	\N	\N
-514	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2027-01-01	Férias	2026-11-29 22:19:17.822+00	\N	\N	\N
-515	1d621888-613a-4a15-b796-3c4120f51af2	2027-01-01	Férias	2026-11-29 22:19:19.131+00	\N	\N	\N
-516	094ba8bc-5b4a-41d6-8859-32c390f723ce	2027-01-01	Férias	2026-11-29 22:19:20.784+00	\N	\N	\N
-517	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-11-26	Trabalhado	2026-11-30 15:42:21.112+00	\N	\N	\N
-519	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-11-27	Atraso	2026-11-30 15:42:26.032+00	\N	\N	\N
-520	3e256b24-5324-4a89-b920-2ea6ca355527	2026-11-27	Atraso	2026-11-30 15:42:45.371+00	\N	\N	\N
-521	3e256b24-5324-4a89-b920-2ea6ca355527	2026-11-28	Atraso	2026-11-30 15:42:52.151+00	\N	\N	\N
-522	3e256b24-5324-4a89-b920-2ea6ca355527	2026-11-29	Atraso	2026-11-30 15:42:54.399+00	\N	\N	\N
-523	094ba8bc-5b4a-41d6-8859-32c390f723ce	2026-11-28	Atraso	2026-11-30 15:43:27.243+00	\N	\N	\N
-511	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-12-14	Folga Fixa Semanal	2026-12-01 20:36:53.878+00	\N	\N	\N
-525	3e256b24-5324-4a89-b920-2ea6ca355527	2026-12-01	Atraso	2026-12-02 13:02:28.355+00	\N	\N	\N
-526	094ba8bc-5b4a-41d6-8859-32c390f723ce	2026-12-05	Trabalhado	2026-12-03 12:43:01.468+00	\N	\N	\N
-528	3e256b24-5324-4a89-b920-2ea6ca355527	2026-12-02	Atraso	2026-12-03 13:36:48.328+00	\N	\N	\N
-529	094ba8bc-5b4a-41d6-8859-32c390f723ce	2026-12-02	Atraso	2026-12-03 13:36:56.825+00	\N	\N	\N
-530	094ba8bc-5b4a-41d6-8859-32c390f723ce	2026-11-30	Atestado	2026-12-04 12:16:52.541+00	\N	\N	\N
-531	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-12-03	Atraso	2026-12-04 13:18:06.719+00	\N	\N	\N
-532	1d621888-613a-4a15-b796-3c4120f51af2	2026-12-03	Atraso	2026-12-04 13:18:18.289+00	\N	\N	\N
-533	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-12-16	Trabalhado	2026-12-04 19:16:51.055+00	\N	\N	\N
-534	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-12-15	Folga Fixa Semanal	2026-12-04 19:16:56.702+00	\N	\N	\N
-535	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-12-17	Folga Fixa Semanal	2026-12-04 19:16:59.917+00	\N	\N	\N
-536	3e256b24-5324-4a89-b920-2ea6ca355527	2026-12-14	Folga Fixa Semanal	2026-12-04 19:18:09.041+00	\N	\N	\N
-537	3e256b24-5324-4a89-b920-2ea6ca355527	2026-12-16	Folga Fixa Semanal	2026-12-04 19:18:16.733+00	\N	\N	\N
-538	3e256b24-5324-4a89-b920-2ea6ca355527	2026-12-17	Trabalhado	2026-12-04 19:18:18.501+00	\N	\N	\N
-539	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-12-16	Folga Fixa Semanal	2026-12-04 19:19:06.957+00	\N	\N	\N
-540	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-12-18	Trabalhado	2026-12-04 19:19:09.229+00	\N	\N	\N
-541	094ba8bc-5b4a-41d6-8859-32c390f723ce	2026-12-01	Folga Fixa Semanal	2026-12-04 19:40:48.863+00	\N	\N	\N
-542	094ba8bc-5b4a-41d6-8859-32c390f723ce	2026-11-25	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-543	094ba8bc-5b4a-41d6-8859-32c390f723ce	2026-11-26	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-544	094ba8bc-5b4a-41d6-8859-32c390f723ce	2026-11-27	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-546	094ba8bc-5b4a-41d6-8859-32c390f723ce	2026-11-29	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-550	094ba8bc-5b4a-41d6-8859-32c390f723ce	2026-12-03	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-551	094ba8bc-5b4a-41d6-8859-32c390f723ce	2026-12-04	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-553	1d621888-613a-4a15-b796-3c4120f51af2	2026-01-02	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-554	1d621888-613a-4a15-b796-3c4120f51af2	2026-01-03	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-555	1d621888-613a-4a15-b796-3c4120f51af2	2026-01-04	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-556	1d621888-613a-4a15-b796-3c4120f51af2	2026-01-05	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-557	1d621888-613a-4a15-b796-3c4120f51af2	2026-01-06	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-558	1d621888-613a-4a15-b796-3c4120f51af2	2026-01-07	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-559	1d621888-613a-4a15-b796-3c4120f51af2	2026-01-08	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-560	1d621888-613a-4a15-b796-3c4120f51af2	2026-01-09	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-561	1d621888-613a-4a15-b796-3c4120f51af2	2026-01-10	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-562	1d621888-613a-4a15-b796-3c4120f51af2	2026-01-11	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-563	1d621888-613a-4a15-b796-3c4120f51af2	2026-01-12	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-564	1d621888-613a-4a15-b796-3c4120f51af2	2026-01-13	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-565	1d621888-613a-4a15-b796-3c4120f51af2	2026-01-14	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-566	1d621888-613a-4a15-b796-3c4120f51af2	2026-01-15	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-567	1d621888-613a-4a15-b796-3c4120f51af2	2026-01-16	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-568	1d621888-613a-4a15-b796-3c4120f51af2	2026-01-17	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-569	1d621888-613a-4a15-b796-3c4120f51af2	2026-01-18	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-570	1d621888-613a-4a15-b796-3c4120f51af2	2026-01-19	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-571	1d621888-613a-4a15-b796-3c4120f51af2	2026-01-20	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-572	1d621888-613a-4a15-b796-3c4120f51af2	2026-01-21	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-573	1d621888-613a-4a15-b796-3c4120f51af2	2026-01-22	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-574	1d621888-613a-4a15-b796-3c4120f51af2	2026-01-23	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-575	1d621888-613a-4a15-b796-3c4120f51af2	2026-01-24	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-576	1d621888-613a-4a15-b796-3c4120f51af2	2026-01-25	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-577	1d621888-613a-4a15-b796-3c4120f51af2	2026-01-26	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-578	1d621888-613a-4a15-b796-3c4120f51af2	2026-01-27	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-579	1d621888-613a-4a15-b796-3c4120f51af2	2026-01-28	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-580	1d621888-613a-4a15-b796-3c4120f51af2	2026-01-29	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-581	1d621888-613a-4a15-b796-3c4120f51af2	2026-01-30	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-582	1d621888-613a-4a15-b796-3c4120f51af2	2026-01-31	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-583	1d621888-613a-4a15-b796-3c4120f51af2	2026-02-01	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-584	1d621888-613a-4a15-b796-3c4120f51af2	2026-02-02	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-585	1d621888-613a-4a15-b796-3c4120f51af2	2026-02-03	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-586	1d621888-613a-4a15-b796-3c4120f51af2	2026-02-04	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-587	1d621888-613a-4a15-b796-3c4120f51af2	2026-02-05	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-588	1d621888-613a-4a15-b796-3c4120f51af2	2026-02-06	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-589	1d621888-613a-4a15-b796-3c4120f51af2	2026-02-07	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-590	1d621888-613a-4a15-b796-3c4120f51af2	2026-02-08	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-591	1d621888-613a-4a15-b796-3c4120f51af2	2026-02-09	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-592	1d621888-613a-4a15-b796-3c4120f51af2	2026-02-10	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-593	1d621888-613a-4a15-b796-3c4120f51af2	2026-02-11	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-594	1d621888-613a-4a15-b796-3c4120f51af2	2026-02-12	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-595	1d621888-613a-4a15-b796-3c4120f51af2	2026-02-13	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-596	1d621888-613a-4a15-b796-3c4120f51af2	2026-02-14	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-597	1d621888-613a-4a15-b796-3c4120f51af2	2026-02-15	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-600	1d621888-613a-4a15-b796-3c4120f51af2	2026-02-18	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-601	1d621888-613a-4a15-b796-3c4120f51af2	2026-02-19	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-602	1d621888-613a-4a15-b796-3c4120f51af2	2026-02-20	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-603	1d621888-613a-4a15-b796-3c4120f51af2	2026-02-21	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-604	1d621888-613a-4a15-b796-3c4120f51af2	2026-02-22	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-605	1d621888-613a-4a15-b796-3c4120f51af2	2026-02-23	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-606	1d621888-613a-4a15-b796-3c4120f51af2	2026-02-24	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-607	1d621888-613a-4a15-b796-3c4120f51af2	2026-02-25	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-608	1d621888-613a-4a15-b796-3c4120f51af2	2026-02-26	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-609	1d621888-613a-4a15-b796-3c4120f51af2	2026-02-27	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-610	1d621888-613a-4a15-b796-3c4120f51af2	2026-02-28	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-611	1d621888-613a-4a15-b796-3c4120f51af2	2026-03-01	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-612	1d621888-613a-4a15-b796-3c4120f51af2	2026-03-02	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-613	1d621888-613a-4a15-b796-3c4120f51af2	2026-03-03	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-614	1d621888-613a-4a15-b796-3c4120f51af2	2026-03-04	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-615	1d621888-613a-4a15-b796-3c4120f51af2	2026-03-05	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-616	1d621888-613a-4a15-b796-3c4120f51af2	2026-03-06	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-617	1d621888-613a-4a15-b796-3c4120f51af2	2026-03-07	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1650	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-12-05	Atraso	2026-12-07 14:53:18.67+00	\N	\N	\N
-1657	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-12-08	Atraso	2026-12-09 13:03:09.653+00	\N	\N	\N
-1663	1d621888-613a-4a15-b796-3c4120f51af2	2026-12-11	Atraso	2026-12-14 14:03:26.222+00	\N	\N	\N
-618	1d621888-613a-4a15-b796-3c4120f51af2	2026-03-08	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-619	1d621888-613a-4a15-b796-3c4120f51af2	2026-03-09	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-620	1d621888-613a-4a15-b796-3c4120f51af2	2026-03-10	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-621	1d621888-613a-4a15-b796-3c4120f51af2	2026-03-11	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-622	1d621888-613a-4a15-b796-3c4120f51af2	2026-03-12	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-623	1d621888-613a-4a15-b796-3c4120f51af2	2026-03-13	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-624	1d621888-613a-4a15-b796-3c4120f51af2	2026-03-14	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-625	1d621888-613a-4a15-b796-3c4120f51af2	2026-03-15	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-626	1d621888-613a-4a15-b796-3c4120f51af2	2026-03-16	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-627	1d621888-613a-4a15-b796-3c4120f51af2	2026-03-17	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-628	1d621888-613a-4a15-b796-3c4120f51af2	2026-03-18	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-629	1d621888-613a-4a15-b796-3c4120f51af2	2026-03-19	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-630	1d621888-613a-4a15-b796-3c4120f51af2	2026-03-20	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-631	1d621888-613a-4a15-b796-3c4120f51af2	2026-03-21	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-632	1d621888-613a-4a15-b796-3c4120f51af2	2026-03-22	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-633	1d621888-613a-4a15-b796-3c4120f51af2	2026-03-23	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-634	1d621888-613a-4a15-b796-3c4120f51af2	2026-03-24	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-635	1d621888-613a-4a15-b796-3c4120f51af2	2026-03-25	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-636	1d621888-613a-4a15-b796-3c4120f51af2	2026-03-26	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-637	1d621888-613a-4a15-b796-3c4120f51af2	2026-03-27	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-638	1d621888-613a-4a15-b796-3c4120f51af2	2026-03-28	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-639	1d621888-613a-4a15-b796-3c4120f51af2	2026-03-29	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-640	1d621888-613a-4a15-b796-3c4120f51af2	2026-03-30	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-641	1d621888-613a-4a15-b796-3c4120f51af2	2026-03-31	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-642	1d621888-613a-4a15-b796-3c4120f51af2	2026-04-01	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-643	1d621888-613a-4a15-b796-3c4120f51af2	2026-04-02	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-645	1d621888-613a-4a15-b796-3c4120f51af2	2026-04-04	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-646	1d621888-613a-4a15-b796-3c4120f51af2	2026-04-05	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-647	1d621888-613a-4a15-b796-3c4120f51af2	2026-04-06	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-648	1d621888-613a-4a15-b796-3c4120f51af2	2026-04-07	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-649	1d621888-613a-4a15-b796-3c4120f51af2	2026-04-08	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-650	1d621888-613a-4a15-b796-3c4120f51af2	2026-04-09	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-651	1d621888-613a-4a15-b796-3c4120f51af2	2026-04-10	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-652	1d621888-613a-4a15-b796-3c4120f51af2	2026-04-11	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-653	1d621888-613a-4a15-b796-3c4120f51af2	2026-04-12	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-654	1d621888-613a-4a15-b796-3c4120f51af2	2026-04-13	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-655	1d621888-613a-4a15-b796-3c4120f51af2	2026-04-14	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-656	1d621888-613a-4a15-b796-3c4120f51af2	2026-04-15	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-657	1d621888-613a-4a15-b796-3c4120f51af2	2026-04-16	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-658	1d621888-613a-4a15-b796-3c4120f51af2	2026-04-17	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-659	1d621888-613a-4a15-b796-3c4120f51af2	2026-04-18	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-660	1d621888-613a-4a15-b796-3c4120f51af2	2026-04-19	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-662	1d621888-613a-4a15-b796-3c4120f51af2	2026-04-21	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-663	1d621888-613a-4a15-b796-3c4120f51af2	2026-04-22	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-664	1d621888-613a-4a15-b796-3c4120f51af2	2026-04-23	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-665	1d621888-613a-4a15-b796-3c4120f51af2	2026-04-24	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-666	1d621888-613a-4a15-b796-3c4120f51af2	2026-04-25	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-667	1d621888-613a-4a15-b796-3c4120f51af2	2026-04-26	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-668	1d621888-613a-4a15-b796-3c4120f51af2	2026-04-27	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-670	1d621888-613a-4a15-b796-3c4120f51af2	2026-04-29	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-671	1d621888-613a-4a15-b796-3c4120f51af2	2026-04-30	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-673	1d621888-613a-4a15-b796-3c4120f51af2	2026-05-02	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-674	1d621888-613a-4a15-b796-3c4120f51af2	2026-05-03	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-675	1d621888-613a-4a15-b796-3c4120f51af2	2026-05-04	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-676	1d621888-613a-4a15-b796-3c4120f51af2	2026-05-05	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-677	1d621888-613a-4a15-b796-3c4120f51af2	2026-05-06	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-678	1d621888-613a-4a15-b796-3c4120f51af2	2026-05-07	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-679	1d621888-613a-4a15-b796-3c4120f51af2	2026-05-08	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-680	1d621888-613a-4a15-b796-3c4120f51af2	2026-05-09	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-681	1d621888-613a-4a15-b796-3c4120f51af2	2026-05-10	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-682	1d621888-613a-4a15-b796-3c4120f51af2	2026-05-11	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-684	1d621888-613a-4a15-b796-3c4120f51af2	2026-05-13	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-685	1d621888-613a-4a15-b796-3c4120f51af2	2026-05-14	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-687	1d621888-613a-4a15-b796-3c4120f51af2	2026-05-16	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-688	1d621888-613a-4a15-b796-3c4120f51af2	2026-05-17	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-690	1d621888-613a-4a15-b796-3c4120f51af2	2026-05-19	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-691	1d621888-613a-4a15-b796-3c4120f51af2	2026-05-20	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-692	1d621888-613a-4a15-b796-3c4120f51af2	2026-05-21	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-693	1d621888-613a-4a15-b796-3c4120f51af2	2026-05-22	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-694	1d621888-613a-4a15-b796-3c4120f51af2	2026-05-23	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-695	1d621888-613a-4a15-b796-3c4120f51af2	2026-05-24	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-696	1d621888-613a-4a15-b796-3c4120f51af2	2026-05-25	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-697	1d621888-613a-4a15-b796-3c4120f51af2	2026-05-26	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-698	1d621888-613a-4a15-b796-3c4120f51af2	2026-05-27	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-699	1d621888-613a-4a15-b796-3c4120f51af2	2026-05-28	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-700	1d621888-613a-4a15-b796-3c4120f51af2	2026-05-29	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-701	1d621888-613a-4a15-b796-3c4120f51af2	2026-05-30	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-702	1d621888-613a-4a15-b796-3c4120f51af2	2026-05-31	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-703	1d621888-613a-4a15-b796-3c4120f51af2	2026-06-01	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-704	1d621888-613a-4a15-b796-3c4120f51af2	2026-06-02	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-705	1d621888-613a-4a15-b796-3c4120f51af2	2026-06-03	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-706	1d621888-613a-4a15-b796-3c4120f51af2	2026-06-04	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-708	1d621888-613a-4a15-b796-3c4120f51af2	2026-06-06	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-709	1d621888-613a-4a15-b796-3c4120f51af2	2026-06-07	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-710	1d621888-613a-4a15-b796-3c4120f51af2	2026-06-08	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-711	1d621888-613a-4a15-b796-3c4120f51af2	2026-06-09	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-712	1d621888-613a-4a15-b796-3c4120f51af2	2026-06-10	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-713	1d621888-613a-4a15-b796-3c4120f51af2	2026-06-11	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-714	1d621888-613a-4a15-b796-3c4120f51af2	2026-06-12	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-715	1d621888-613a-4a15-b796-3c4120f51af2	2026-06-13	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-716	1d621888-613a-4a15-b796-3c4120f51af2	2026-06-14	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-717	1d621888-613a-4a15-b796-3c4120f51af2	2026-06-15	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-718	1d621888-613a-4a15-b796-3c4120f51af2	2026-06-16	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-719	1d621888-613a-4a15-b796-3c4120f51af2	2026-06-17	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-720	1d621888-613a-4a15-b796-3c4120f51af2	2026-06-18	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-721	1d621888-613a-4a15-b796-3c4120f51af2	2026-06-19	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-722	1d621888-613a-4a15-b796-3c4120f51af2	2026-06-20	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-723	1d621888-613a-4a15-b796-3c4120f51af2	2026-06-21	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-724	1d621888-613a-4a15-b796-3c4120f51af2	2026-06-22	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-725	1d621888-613a-4a15-b796-3c4120f51af2	2026-06-23	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-727	1d621888-613a-4a15-b796-3c4120f51af2	2026-06-25	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-728	1d621888-613a-4a15-b796-3c4120f51af2	2026-06-26	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-729	1d621888-613a-4a15-b796-3c4120f51af2	2026-06-27	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-730	1d621888-613a-4a15-b796-3c4120f51af2	2026-06-28	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-731	1d621888-613a-4a15-b796-3c4120f51af2	2026-06-29	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-732	1d621888-613a-4a15-b796-3c4120f51af2	2026-06-30	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-733	1d621888-613a-4a15-b796-3c4120f51af2	2026-07-01	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-734	1d621888-613a-4a15-b796-3c4120f51af2	2026-07-02	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-735	1d621888-613a-4a15-b796-3c4120f51af2	2026-07-03	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-736	1d621888-613a-4a15-b796-3c4120f51af2	2026-07-04	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-737	1d621888-613a-4a15-b796-3c4120f51af2	2026-07-05	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-738	1d621888-613a-4a15-b796-3c4120f51af2	2026-07-06	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-739	1d621888-613a-4a15-b796-3c4120f51af2	2026-07-07	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-740	1d621888-613a-4a15-b796-3c4120f51af2	2026-07-08	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-741	1d621888-613a-4a15-b796-3c4120f51af2	2026-07-09	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-742	1d621888-613a-4a15-b796-3c4120f51af2	2026-07-10	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-743	1d621888-613a-4a15-b796-3c4120f51af2	2026-07-11	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-744	1d621888-613a-4a15-b796-3c4120f51af2	2026-07-12	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-745	1d621888-613a-4a15-b796-3c4120f51af2	2026-07-13	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-746	1d621888-613a-4a15-b796-3c4120f51af2	2026-07-14	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-747	1d621888-613a-4a15-b796-3c4120f51af2	2026-07-15	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-749	1d621888-613a-4a15-b796-3c4120f51af2	2026-07-17	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-750	1d621888-613a-4a15-b796-3c4120f51af2	2026-07-18	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-751	1d621888-613a-4a15-b796-3c4120f51af2	2026-07-19	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-752	1d621888-613a-4a15-b796-3c4120f51af2	2026-07-20	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-753	1d621888-613a-4a15-b796-3c4120f51af2	2026-07-21	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-754	1d621888-613a-4a15-b796-3c4120f51af2	2026-07-22	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-755	1d621888-613a-4a15-b796-3c4120f51af2	2026-07-23	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-756	1d621888-613a-4a15-b796-3c4120f51af2	2026-07-24	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-757	1d621888-613a-4a15-b796-3c4120f51af2	2026-07-25	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-758	1d621888-613a-4a15-b796-3c4120f51af2	2026-07-26	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-759	1d621888-613a-4a15-b796-3c4120f51af2	2026-07-27	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-760	1d621888-613a-4a15-b796-3c4120f51af2	2026-07-28	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-761	1d621888-613a-4a15-b796-3c4120f51af2	2026-07-29	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-762	1d621888-613a-4a15-b796-3c4120f51af2	2026-07-30	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-763	1d621888-613a-4a15-b796-3c4120f51af2	2026-07-31	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-764	1d621888-613a-4a15-b796-3c4120f51af2	2026-08-01	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-765	1d621888-613a-4a15-b796-3c4120f51af2	2026-08-02	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-768	1d621888-613a-4a15-b796-3c4120f51af2	2026-08-05	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-769	1d621888-613a-4a15-b796-3c4120f51af2	2026-08-06	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-770	1d621888-613a-4a15-b796-3c4120f51af2	2026-08-07	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-771	1d621888-613a-4a15-b796-3c4120f51af2	2026-08-08	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-772	1d621888-613a-4a15-b796-3c4120f51af2	2026-08-09	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-773	1d621888-613a-4a15-b796-3c4120f51af2	2026-08-10	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-774	1d621888-613a-4a15-b796-3c4120f51af2	2026-08-11	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-775	1d621888-613a-4a15-b796-3c4120f51af2	2026-08-12	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-776	1d621888-613a-4a15-b796-3c4120f51af2	2026-08-13	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-777	1d621888-613a-4a15-b796-3c4120f51af2	2026-08-14	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-778	1d621888-613a-4a15-b796-3c4120f51af2	2026-08-15	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-779	1d621888-613a-4a15-b796-3c4120f51af2	2026-08-16	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-780	1d621888-613a-4a15-b796-3c4120f51af2	2026-08-17	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-781	1d621888-613a-4a15-b796-3c4120f51af2	2026-08-18	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-782	1d621888-613a-4a15-b796-3c4120f51af2	2026-08-19	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-783	1d621888-613a-4a15-b796-3c4120f51af2	2026-08-20	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-784	1d621888-613a-4a15-b796-3c4120f51af2	2026-08-21	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-785	1d621888-613a-4a15-b796-3c4120f51af2	2026-08-22	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-786	1d621888-613a-4a15-b796-3c4120f51af2	2026-08-23	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-787	1d621888-613a-4a15-b796-3c4120f51af2	2026-08-24	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-788	1d621888-613a-4a15-b796-3c4120f51af2	2026-08-25	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-789	1d621888-613a-4a15-b796-3c4120f51af2	2026-08-26	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-790	1d621888-613a-4a15-b796-3c4120f51af2	2026-08-27	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-791	1d621888-613a-4a15-b796-3c4120f51af2	2026-08-28	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-792	1d621888-613a-4a15-b796-3c4120f51af2	2026-08-29	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-793	1d621888-613a-4a15-b796-3c4120f51af2	2026-08-30	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-794	1d621888-613a-4a15-b796-3c4120f51af2	2026-08-31	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-795	1d621888-613a-4a15-b796-3c4120f51af2	2026-09-01	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-797	1d621888-613a-4a15-b796-3c4120f51af2	2026-09-03	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-798	1d621888-613a-4a15-b796-3c4120f51af2	2026-09-04	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-799	1d621888-613a-4a15-b796-3c4120f51af2	2026-09-05	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-800	1d621888-613a-4a15-b796-3c4120f51af2	2026-09-06	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-804	1d621888-613a-4a15-b796-3c4120f51af2	2026-09-10	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-805	1d621888-613a-4a15-b796-3c4120f51af2	2026-09-11	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-806	1d621888-613a-4a15-b796-3c4120f51af2	2026-09-12	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-807	1d621888-613a-4a15-b796-3c4120f51af2	2026-09-13	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-808	1d621888-613a-4a15-b796-3c4120f51af2	2026-09-14	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-809	1d621888-613a-4a15-b796-3c4120f51af2	2026-09-15	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-810	1d621888-613a-4a15-b796-3c4120f51af2	2026-09-16	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-811	1d621888-613a-4a15-b796-3c4120f51af2	2026-09-17	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-812	1d621888-613a-4a15-b796-3c4120f51af2	2026-09-18	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-813	1d621888-613a-4a15-b796-3c4120f51af2	2026-09-19	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-814	1d621888-613a-4a15-b796-3c4120f51af2	2026-09-20	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-815	1d621888-613a-4a15-b796-3c4120f51af2	2026-09-21	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-816	1d621888-613a-4a15-b796-3c4120f51af2	2026-09-22	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-817	1d621888-613a-4a15-b796-3c4120f51af2	2026-09-23	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-818	1d621888-613a-4a15-b796-3c4120f51af2	2026-09-24	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-820	1d621888-613a-4a15-b796-3c4120f51af2	2026-09-26	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-821	1d621888-613a-4a15-b796-3c4120f51af2	2026-09-27	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-822	1d621888-613a-4a15-b796-3c4120f51af2	2026-09-28	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-824	1d621888-613a-4a15-b796-3c4120f51af2	2026-09-30	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-825	1d621888-613a-4a15-b796-3c4120f51af2	2026-10-01	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-826	1d621888-613a-4a15-b796-3c4120f51af2	2026-10-02	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-828	1d621888-613a-4a15-b796-3c4120f51af2	2026-10-04	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-829	1d621888-613a-4a15-b796-3c4120f51af2	2026-10-05	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-831	1d621888-613a-4a15-b796-3c4120f51af2	2026-10-07	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-832	1d621888-613a-4a15-b796-3c4120f51af2	2026-10-08	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-833	1d621888-613a-4a15-b796-3c4120f51af2	2026-10-09	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-834	1d621888-613a-4a15-b796-3c4120f51af2	2026-10-10	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-835	1d621888-613a-4a15-b796-3c4120f51af2	2026-10-11	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-837	1d621888-613a-4a15-b796-3c4120f51af2	2026-10-13	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-838	1d621888-613a-4a15-b796-3c4120f51af2	2026-10-14	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-839	1d621888-613a-4a15-b796-3c4120f51af2	2026-10-15	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-841	1d621888-613a-4a15-b796-3c4120f51af2	2026-10-17	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-842	1d621888-613a-4a15-b796-3c4120f51af2	2026-10-18	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-843	1d621888-613a-4a15-b796-3c4120f51af2	2026-10-19	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-844	1d621888-613a-4a15-b796-3c4120f51af2	2026-10-20	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-845	1d621888-613a-4a15-b796-3c4120f51af2	2026-10-21	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-846	1d621888-613a-4a15-b796-3c4120f51af2	2026-10-22	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-847	1d621888-613a-4a15-b796-3c4120f51af2	2026-10-23	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-848	1d621888-613a-4a15-b796-3c4120f51af2	2026-10-24	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-849	1d621888-613a-4a15-b796-3c4120f51af2	2026-10-25	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-850	1d621888-613a-4a15-b796-3c4120f51af2	2026-10-26	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-851	1d621888-613a-4a15-b796-3c4120f51af2	2026-10-27	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-852	1d621888-613a-4a15-b796-3c4120f51af2	2026-10-28	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-853	1d621888-613a-4a15-b796-3c4120f51af2	2026-10-29	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-854	1d621888-613a-4a15-b796-3c4120f51af2	2026-10-30	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-855	1d621888-613a-4a15-b796-3c4120f51af2	2026-10-31	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-856	1d621888-613a-4a15-b796-3c4120f51af2	2026-11-01	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-859	1d621888-613a-4a15-b796-3c4120f51af2	2026-11-04	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-860	1d621888-613a-4a15-b796-3c4120f51af2	2026-11-05	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-861	1d621888-613a-4a15-b796-3c4120f51af2	2026-11-06	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-862	1d621888-613a-4a15-b796-3c4120f51af2	2026-11-07	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-863	1d621888-613a-4a15-b796-3c4120f51af2	2026-11-08	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-864	1d621888-613a-4a15-b796-3c4120f51af2	2026-11-09	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-866	1d621888-613a-4a15-b796-3c4120f51af2	2026-11-11	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-867	1d621888-613a-4a15-b796-3c4120f51af2	2026-11-12	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-868	1d621888-613a-4a15-b796-3c4120f51af2	2026-11-13	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-869	1d621888-613a-4a15-b796-3c4120f51af2	2026-11-14	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-870	1d621888-613a-4a15-b796-3c4120f51af2	2026-11-15	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-871	1d621888-613a-4a15-b796-3c4120f51af2	2026-11-16	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-872	1d621888-613a-4a15-b796-3c4120f51af2	2026-11-17	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-873	1d621888-613a-4a15-b796-3c4120f51af2	2026-11-18	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-876	1d621888-613a-4a15-b796-3c4120f51af2	2026-11-21	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-877	1d621888-613a-4a15-b796-3c4120f51af2	2026-11-22	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-878	1d621888-613a-4a15-b796-3c4120f51af2	2026-11-23	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-879	1d621888-613a-4a15-b796-3c4120f51af2	2026-11-24	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-880	1d621888-613a-4a15-b796-3c4120f51af2	2026-11-25	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-882	1d621888-613a-4a15-b796-3c4120f51af2	2026-11-27	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-883	1d621888-613a-4a15-b796-3c4120f51af2	2026-11-28	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-884	1d621888-613a-4a15-b796-3c4120f51af2	2026-11-29	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-885	1d621888-613a-4a15-b796-3c4120f51af2	2026-11-30	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-886	1d621888-613a-4a15-b796-3c4120f51af2	2026-12-01	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-887	1d621888-613a-4a15-b796-3c4120f51af2	2026-12-02	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-889	1d621888-613a-4a15-b796-3c4120f51af2	2026-12-04	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-891	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-01-02	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-892	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-01-03	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-893	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-01-04	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-894	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-01-05	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-895	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-01-06	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-896	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-01-07	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-897	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-01-08	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-898	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-01-09	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-899	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-01-10	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-900	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-01-11	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-901	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-01-12	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-902	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-01-13	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-903	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-01-14	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-904	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-01-15	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-905	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-01-16	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-906	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-01-17	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-907	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-01-18	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-908	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-01-19	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-909	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-01-20	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-910	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-01-21	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-911	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-01-22	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-912	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-01-23	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-913	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-01-24	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-914	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-01-25	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-915	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-01-26	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-916	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-01-27	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-917	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-01-28	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-918	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-01-29	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-919	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-01-30	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-920	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-01-31	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-921	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-02-01	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-922	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-02-02	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-923	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-02-03	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-924	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-02-04	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-925	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-02-05	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-926	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-02-06	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-927	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-02-07	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-928	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-02-08	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-929	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-02-09	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-930	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-02-10	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-932	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-02-12	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-933	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-02-13	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-938	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-02-18	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-939	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-02-19	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-940	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-02-20	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-941	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-02-21	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-942	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-02-22	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-943	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-02-23	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-944	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-02-24	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-945	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-02-25	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-946	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-02-26	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-947	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-02-27	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-948	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-02-28	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-949	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-03-01	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-950	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-03-02	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-951	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-03-03	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-952	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-03-04	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-953	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-03-05	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-954	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-03-06	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-955	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-03-07	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-956	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-03-08	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-957	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-03-09	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-958	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-03-10	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-959	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-03-11	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-960	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-03-12	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-961	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-03-13	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-962	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-03-14	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-964	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-03-16	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-965	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-03-17	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-966	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-03-18	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-967	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-03-19	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-968	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-03-20	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-969	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-03-21	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-970	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-03-22	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-971	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-03-23	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-972	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-03-24	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-973	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-03-25	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-974	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-03-26	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-975	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-03-27	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-976	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-03-28	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-977	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-03-29	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-978	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-03-30	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-979	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-03-31	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-980	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-04-01	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-981	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-04-02	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-982	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-04-03	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-983	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-04-04	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-984	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-04-05	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-985	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-04-06	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-986	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-04-07	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-987	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-04-08	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-988	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-04-09	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-989	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-04-10	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-991	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-04-12	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-992	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-04-13	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-993	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-04-14	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-994	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-04-15	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-995	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-04-16	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-996	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-04-17	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-997	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-04-18	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-998	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-04-19	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-999	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-04-20	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1000	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-04-21	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1002	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-04-23	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1006	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-04-27	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1007	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-04-28	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1008	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-04-29	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1009	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-04-30	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1010	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-05-01	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1011	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-05-02	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1012	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-05-03	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1013	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-05-04	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1014	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-05-05	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1015	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-05-06	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1016	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-05-07	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1017	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-05-08	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1018	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-05-09	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1020	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-05-11	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1021	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-05-12	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1022	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-05-13	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1023	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-05-14	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1024	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-05-15	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1025	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-05-16	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1026	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-05-17	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1028	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-05-19	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1029	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-05-20	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1031	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-05-22	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1032	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-05-23	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1033	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-05-24	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1034	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-05-25	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1035	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-05-26	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1036	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-05-27	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1037	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-05-28	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1038	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-05-29	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1039	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-05-30	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1040	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-05-31	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1041	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-06-01	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1043	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-06-03	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1044	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-06-04	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1047	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-06-07	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1050	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-06-10	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1066	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-06-26	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1067	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-06-27	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1068	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-06-28	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1069	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-06-29	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1071	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-07-01	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1072	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-07-02	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1073	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-07-03	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1076	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-07-06	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1077	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-07-07	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1078	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-07-08	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1079	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-07-09	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1080	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-07-10	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1081	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-07-11	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1082	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-07-12	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1083	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-07-13	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1084	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-07-14	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1085	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-07-15	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1086	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-07-16	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1087	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-07-17	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1088	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-07-18	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1089	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-07-19	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1090	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-07-20	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1091	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-07-21	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1092	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-07-22	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1095	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-07-25	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1096	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-07-26	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1097	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-07-27	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1098	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-07-28	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1099	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-07-29	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1101	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-07-31	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1102	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-08-01	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1103	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-08-02	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1104	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-08-03	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1105	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-08-04	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1106	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-08-05	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1107	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-08-06	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1108	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-08-07	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1109	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-08-08	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1112	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-08-11	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1113	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-08-12	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1114	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-08-13	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1116	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-08-15	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1117	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-08-16	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1118	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-08-17	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1119	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-08-18	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1120	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-08-19	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1121	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-08-20	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1122	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-08-21	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1125	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-08-24	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1127	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-08-26	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1128	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-08-27	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1129	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-08-28	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1130	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-08-29	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1131	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-08-30	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1132	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-08-31	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1133	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-09-01	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1134	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-09-02	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1135	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-09-03	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1136	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-09-04	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1138	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-09-06	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1139	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-09-07	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1140	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-09-08	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1141	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-09-09	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1146	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-09-14	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1148	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-09-16	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1149	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-09-17	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1150	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-09-18	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1151	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-09-19	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1152	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-09-20	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1153	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-09-21	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1154	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-09-22	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1155	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-09-23	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1156	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-09-24	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1157	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-09-25	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1158	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-09-26	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1159	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-09-27	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1160	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-09-28	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1161	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-09-29	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1162	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-09-30	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1164	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-10-02	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1165	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-10-03	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1168	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-10-06	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1169	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-10-07	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1170	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-10-08	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1171	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-10-09	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1174	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-10-12	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1175	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-10-13	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1176	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-10-14	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1177	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-10-15	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1178	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-10-16	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1179	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-10-17	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1180	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-10-18	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1181	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-10-19	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1182	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-10-20	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1183	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-10-21	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1184	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-10-22	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1185	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-10-23	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1186	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-10-24	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1188	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-10-26	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1189	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-10-27	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1190	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-10-28	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1192	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-10-30	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1195	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-11-02	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1197	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-11-04	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1202	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-11-09	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1203	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-11-10	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1204	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-11-11	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1205	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-11-12	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1206	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-11-13	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1208	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-11-15	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1209	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-11-16	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1211	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-11-18	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1212	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-11-19	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1213	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-11-20	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1215	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-11-22	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1216	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-11-23	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1217	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-11-24	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1218	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-11-25	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1222	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-11-29	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1223	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-11-30	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1224	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-12-01	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1225	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-12-02	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1228	3e256b24-5324-4a89-b920-2ea6ca355527	2026-10-15	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1229	3e256b24-5324-4a89-b920-2ea6ca355527	2026-10-16	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1231	3e256b24-5324-4a89-b920-2ea6ca355527	2026-10-18	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1232	3e256b24-5324-4a89-b920-2ea6ca355527	2026-10-19	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1234	3e256b24-5324-4a89-b920-2ea6ca355527	2026-10-21	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1235	3e256b24-5324-4a89-b920-2ea6ca355527	2026-10-22	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1236	3e256b24-5324-4a89-b920-2ea6ca355527	2026-10-23	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1238	3e256b24-5324-4a89-b920-2ea6ca355527	2026-10-25	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1242	3e256b24-5324-4a89-b920-2ea6ca355527	2026-10-29	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1243	3e256b24-5324-4a89-b920-2ea6ca355527	2026-10-30	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1244	3e256b24-5324-4a89-b920-2ea6ca355527	2026-10-31	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1246	3e256b24-5324-4a89-b920-2ea6ca355527	2026-11-02	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1247	3e256b24-5324-4a89-b920-2ea6ca355527	2026-11-03	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1248	3e256b24-5324-4a89-b920-2ea6ca355527	2026-11-04	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1249	3e256b24-5324-4a89-b920-2ea6ca355527	2026-11-05	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1250	3e256b24-5324-4a89-b920-2ea6ca355527	2026-11-06	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1253	3e256b24-5324-4a89-b920-2ea6ca355527	2026-11-09	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1255	3e256b24-5324-4a89-b920-2ea6ca355527	2026-11-11	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1256	3e256b24-5324-4a89-b920-2ea6ca355527	2026-11-12	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1257	3e256b24-5324-4a89-b920-2ea6ca355527	2026-11-13	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1262	3e256b24-5324-4a89-b920-2ea6ca355527	2026-11-18	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1263	3e256b24-5324-4a89-b920-2ea6ca355527	2026-11-19	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1264	3e256b24-5324-4a89-b920-2ea6ca355527	2026-11-20	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1268	3e256b24-5324-4a89-b920-2ea6ca355527	2026-11-24	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1269	3e256b24-5324-4a89-b920-2ea6ca355527	2026-11-25	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1270	3e256b24-5324-4a89-b920-2ea6ca355527	2026-11-26	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1274	3e256b24-5324-4a89-b920-2ea6ca355527	2026-11-30	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1277	3e256b24-5324-4a89-b920-2ea6ca355527	2026-12-03	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1280	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-02-13	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1281	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-02-14	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1282	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-02-15	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1283	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-02-16	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1284	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-02-17	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1285	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-02-18	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1286	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-02-19	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1287	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-02-20	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1288	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-02-21	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1289	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-02-22	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1290	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-02-23	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1291	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-02-24	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1292	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-02-25	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1293	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-02-26	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1294	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-02-27	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1295	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-02-28	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1296	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-03-01	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1297	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-03-02	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1298	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-03-03	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1299	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-03-04	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1300	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-03-05	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1301	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-03-06	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1302	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-03-07	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1304	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-03-09	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1305	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-03-10	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1306	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-03-11	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1307	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-03-12	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1308	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-03-13	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1309	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-03-14	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1310	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-03-15	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1311	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-03-16	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1312	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-03-17	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1313	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-03-18	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1314	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-03-19	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1315	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-03-20	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1316	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-03-21	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1317	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-03-22	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1318	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-03-23	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1319	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-03-24	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1320	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-03-25	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1321	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-03-26	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1322	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-03-27	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1323	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-03-28	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1324	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-03-29	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1325	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-03-30	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1326	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-03-31	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1327	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-04-01	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1328	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-04-02	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1329	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-04-03	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1330	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-04-04	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1331	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-04-05	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1332	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-04-06	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1333	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-04-07	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1334	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-04-08	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1335	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-04-09	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1336	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-04-10	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1337	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-04-11	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1339	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-04-13	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1340	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-04-14	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1341	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-04-15	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1342	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-04-16	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1343	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-04-17	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1344	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-04-18	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1345	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-04-19	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1346	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-04-20	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1347	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-04-21	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1348	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-04-22	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1349	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-04-23	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1350	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-04-24	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1351	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-04-25	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1352	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-04-26	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1353	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-04-27	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1354	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-04-28	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1355	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-04-29	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1357	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-05-01	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1358	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-05-02	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1360	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-05-04	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1361	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-05-05	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1362	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-05-06	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1363	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-05-07	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1364	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-05-08	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1365	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-05-09	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1366	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-05-10	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1367	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-05-11	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1368	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-05-12	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1369	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-05-13	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1370	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-05-14	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1372	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-05-16	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1373	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-05-17	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1374	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-05-18	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1375	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-05-19	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1376	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-05-20	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1377	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-05-21	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1378	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-05-22	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1379	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-05-23	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1380	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-05-24	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1381	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-05-25	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1382	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-05-26	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1384	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-05-28	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1385	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-05-29	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1386	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-05-30	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1387	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-05-31	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1388	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-06-01	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1390	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-06-03	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1391	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-06-04	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1392	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-06-05	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1393	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-06-06	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1394	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-06-07	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1396	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-06-09	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1397	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-06-10	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1398	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-06-11	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1399	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-06-12	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1400	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-06-13	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1402	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-06-15	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1403	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-06-16	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1404	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-06-17	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1405	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-06-18	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1406	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-06-19	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1407	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-06-20	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1409	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-06-22	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1410	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-06-23	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1411	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-06-24	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1412	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-06-25	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1413	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-06-26	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1414	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-06-27	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1416	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-06-29	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1417	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-06-30	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1418	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-07-01	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1419	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-07-02	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1420	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-07-03	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1421	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-07-04	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1423	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-07-06	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1424	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-07-07	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1425	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-07-08	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1426	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-07-09	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1427	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-07-10	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1428	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-07-11	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1429	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-07-12	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1430	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-07-13	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1431	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-07-14	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1432	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-07-15	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1433	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-07-16	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1434	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-07-17	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1435	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-07-18	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1437	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-07-20	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1438	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-07-21	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1439	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-07-22	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1440	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-07-23	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1441	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-07-24	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1442	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-07-25	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1444	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-07-27	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1445	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-07-28	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1448	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-07-31	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1449	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-08-01	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1451	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-08-03	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1452	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-08-04	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1454	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-08-06	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1455	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-08-07	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1456	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-08-08	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1457	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-08-09	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1458	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-08-10	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1459	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-08-11	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1460	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-08-12	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1461	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-08-13	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1462	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-08-14	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1463	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-08-15	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1464	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-08-16	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1465	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-08-17	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1466	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-08-18	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1467	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-08-19	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1468	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-08-20	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1469	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-08-21	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1470	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-08-22	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1471	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-08-23	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1474	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-08-26	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1475	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-08-27	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1476	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-08-28	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1477	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-08-29	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1478	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-08-30	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1479	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-08-31	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1480	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-09-01	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1481	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-09-02	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1482	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-09-03	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1483	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-09-04	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1484	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-09-05	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1485	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-09-06	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1486	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-09-07	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1487	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-09-08	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1488	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-09-09	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1489	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-09-10	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1490	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-09-11	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1491	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-09-12	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1492	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-09-13	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1493	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-09-14	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1497	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-09-18	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1498	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-09-19	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1499	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-09-20	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1500	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-09-21	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1501	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-09-22	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1502	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-09-23	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1504	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-09-25	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1505	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-09-26	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1507	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-09-28	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1508	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-09-29	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1509	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-09-30	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1510	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-10-01	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1511	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-10-02	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1512	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-10-03	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1513	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-10-04	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1514	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-10-05	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1515	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-10-06	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1516	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-10-07	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1517	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-10-08	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1518	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-10-09	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1519	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-10-10	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1520	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-10-11	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1521	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-10-12	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1522	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-10-13	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1523	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-10-14	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1528	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-10-19	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1529	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-10-20	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1530	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-10-21	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1531	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-10-22	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1532	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-10-23	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1533	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-10-24	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1534	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-10-25	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1535	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-10-26	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1536	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-10-27	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1537	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-10-28	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1539	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-10-30	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1540	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-10-31	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1541	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-11-01	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1542	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-11-02	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1543	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-11-03	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1544	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-11-04	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1545	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-11-05	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1546	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-11-06	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1547	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-11-07	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1548	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-11-08	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1549	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-11-09	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1550	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-11-10	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1551	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-11-11	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1552	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-11-12	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1553	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-11-13	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1554	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-11-14	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1556	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-11-16	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1557	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-11-17	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1558	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-11-18	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1559	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-11-19	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1560	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-11-20	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1561	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-11-21	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1562	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-11-22	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1563	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-11-23	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1564	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-11-24	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1565	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-11-25	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1566	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-11-26	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1567	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-11-27	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1568	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-11-28	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1569	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-11-29	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1570	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-11-30	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1571	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-12-01	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1572	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-12-02	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1573	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-12-03	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1574	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-12-04	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N
-1227	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-12-04	Trabalhado	2026-12-07 14:53:42.67+00	\N	\N	\N
-1658	3e256b24-5324-4a89-b920-2ea6ca355527	2026-12-09	Atraso	2026-12-10 13:05:47.729+00	\N	\N	\N
-1664	419e79f6-0728-4827-9f41-53df07d3d941	2026-12-12	Falta Não Justificada	2026-12-15 20:43:29.605+00	\N	\N	\N
+COPY "public"."frequencia" ("id", "employee_id", "date", "status", "updated_at", "observacao", "observacao_by", "observacao_at", "hora_entrada", "hora_saida_intervalo", "hora_retorno_intervalo", "hora_saida") FROM stdin;
+236	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-06-02	Atraso	2026-06-03 12:51:17.874+00	\N	\N	\N	\N	\N	\N	\N
+193	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-05-27	Atraso	2026-05-28 12:54:58.857+00	\N	\N	\N	\N	\N	\N	\N
+118	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-05-15	Folga Fixa Semanal	2026-05-28 20:40:42.902+00	\N	\N	\N	\N	\N	\N	\N
+203	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-04-28	Folga Compensatória	2026-05-28 17:13:45.835+00	\N	\N	\N	\N	\N	\N	\N
+205	16ddd940-9f73-4313-ba08-9ee96735181c	2026-05-31	Domingo de Folga	2026-05-28 17:16:58.457+00	\N	\N	\N	\N	\N	\N	\N
+120	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-05-21	Trabalhado	2026-05-26 17:32:40.437+00	\N	\N	\N	\N	\N	\N	\N
+128	16ddd940-9f73-4313-ba08-9ee96735181c	2026-04-01	Registro Formal	2026-05-26 17:34:55.448+00	\N	\N	\N	\N	\N	\N	\N
+129	1d621888-613a-4a15-b796-3c4120f51af2	2026-04-03	Folga Compensatória	2026-05-26 17:35:24.847+00	\N	\N	\N	\N	\N	\N	\N
+131	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-04-12	Domingo de Folga	2026-05-26 17:36:52.527+00	\N	\N	\N	\N	\N	\N	\N
+206	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-05-03	Domingo de Folga	2026-05-28 17:19:18.986+00	\N	\N	\N	\N	\N	\N	\N
+204	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-05-03	Trabalhado	2026-05-28 17:19:39.511+00	\N	\N	\N	\N	\N	\N	\N
+196	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-05-27	Atraso	2026-05-28 17:21:19.417+00	Disse que tinha uma prova para fazer e ia se atrasar	35cae5eb-f980-4be0-9998-ac8173ed2afc	2026-05-28 17:21:19.417+00	\N	\N	\N	\N
+80	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-06-07	Domingo de Folga	2026-05-26 12:40:05.685+00	\N	\N	\N	\N	\N	\N	\N
+132	16ddd940-9f73-4313-ba08-9ee96735181c	2026-04-12	Atraso	2026-05-26 17:37:57.083+00	\N	\N	\N	\N	\N	\N	\N
+139	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-04-19	Domingo de Folga	2026-05-26 17:38:40.666+00	\N	\N	\N	\N	\N	\N	\N
+140	1d621888-613a-4a15-b796-3c4120f51af2	2026-04-20	Folga Compensatória	2026-05-26 17:39:10.358+00	\N	\N	\N	\N	\N	\N	\N
+142	16ddd940-9f73-4313-ba08-9ee96735181c	2026-04-26	Domingo de Folga	2026-05-26 17:43:28.908+00	\N	\N	\N	\N	\N	\N	\N
+143	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-04-25	Domingo de Folga	2026-05-26 17:44:24.617+00	\N	\N	\N	\N	\N	\N	\N
+146	1d621888-613a-4a15-b796-3c4120f51af2	2026-04-28	Atestado	2026-05-26 17:44:52.704+00	\N	\N	\N	\N	\N	\N	\N
+147	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-04-30	Folga Compensatória	2026-05-26 17:45:23.887+00	\N	\N	\N	\N	\N	\N	\N
+208	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-05-17	Domingo de Folga	2026-05-28 17:27:36.287+00	\N	\N	\N	\N	\N	\N	\N
+148	1d621888-613a-4a15-b796-3c4120f51af2	2026-05-01	Folga Compensatória	2026-05-26 17:46:38.179+00	\N	\N	\N	\N	\N	\N	\N
+151	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-05-06	Atraso	2026-05-26 17:48:37.286+00	\N	\N	\N	\N	\N	\N	\N
+125	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-05-22	Atraso	2026-05-26 17:51:29.225+00	\N	\N	\N	\N	\N	\N	\N
+155	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-03-08	Domingo de Folga	2026-05-26 17:53:20.292+00	\N	\N	\N	\N	\N	\N	\N
+156	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-03-15	Domingo de Folga	2026-05-26 17:53:41.896+00	\N	\N	\N	\N	\N	\N	\N
+157	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-03-22	Domingo de Folga	2026-05-26 17:54:11.211+00	\N	\N	\N	\N	\N	\N	\N
+158	16ddd940-9f73-4313-ba08-9ee96735181c	2026-03-27	Período de Teste	2026-05-26 17:55:01.232+00	\N	\N	\N	\N	\N	\N	\N
+159	16ddd940-9f73-4313-ba08-9ee96735181c	2026-03-30	Período de Teste	2026-05-26 17:55:16.411+00	\N	\N	\N	\N	\N	\N	\N
+160	16ddd940-9f73-4313-ba08-9ee96735181c	2026-03-31	Período de Teste	2026-05-26 17:55:22.616+00	\N	\N	\N	\N	\N	\N	\N
+161	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-02-14	Atestado	2026-05-26 17:56:01.447+00	\N	\N	\N	\N	\N	\N	\N
+162	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-02-11	Trabalhado	2026-05-26 17:56:18.923+00	\N	\N	\N	\N	\N	\N	\N
+163	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-02-15	Domingo de Folga	2026-05-26 17:56:34.838+00	\N	\N	\N	\N	\N	\N	\N
+164	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-02-16	Atestado	2026-05-26 17:56:46.174+00	\N	\N	\N	\N	\N	\N	\N
+165	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-02-17	Atestado	2026-05-26 17:56:48.25+00	\N	\N	\N	\N	\N	\N	\N
+166	1d621888-613a-4a15-b796-3c4120f51af2	2026-02-16	Folga Compensatória	2026-05-26 17:57:03.427+00	\N	\N	\N	\N	\N	\N	\N
+167	1d621888-613a-4a15-b796-3c4120f51af2	2026-02-17	Folga Compensatória	2026-05-26 17:57:10.026+00	\N	\N	\N	\N	\N	\N	\N
+168	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-02-12	Registro Formal	2026-05-26 17:57:37.934+00	\N	\N	\N	\N	\N	\N	\N
+169	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-02-09	Período de Teste	2026-05-26 17:58:00.722+00	\N	\N	\N	\N	\N	\N	\N
+170	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-02-10	Período de Teste	2026-05-26 17:58:04.05+00	\N	\N	\N	\N	\N	\N	\N
+171	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-02-11	Período de Teste	2026-05-26 17:58:08.526+00	\N	\N	\N	\N	\N	\N	\N
+172	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-01-13	Período de Teste	2026-05-26 17:58:59.333+00	\N	\N	\N	\N	\N	\N	\N
+173	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-01-15	Período de Teste	2026-05-26 17:59:21.245+00	\N	\N	\N	\N	\N	\N	\N
+174	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-01-16	Período de Teste	2026-05-26 17:59:27.749+00	\N	\N	\N	\N	\N	\N	\N
+175	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-01-17	Período de Teste	2026-05-26 17:59:29.901+00	\N	\N	\N	\N	\N	\N	\N
+176	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-01-18	Folga Fixa Semanal	2026-05-26 18:00:08.789+00	\N	\N	\N	\N	\N	\N	\N
+116	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-05-21	Falta Não Justificada	2026-05-26 13:05:20.691+00	Disse que a mãe estava doente, e ficou cuidando dela\n	35cae5eb-f980-4be0-9998-ac8173ed2afc	2026-05-26 13:05:20.691+00	\N	\N	\N	\N
+177	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-01-19	Registro Formal	2026-05-26 18:00:12.605+00	\N	\N	\N	\N	\N	\N	\N
+178	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-01-25	Folga Fixa Semanal	2026-05-26 18:00:35.237+00	\N	\N	\N	\N	\N	\N	\N
+179	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-01-26	Trabalhado	2026-05-26 18:00:38.305+00	\N	\N	\N	\N	\N	\N	\N
+180	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-02-01	Folga Fixa Semanal	2026-05-26 18:01:30.54+00	\N	\N	\N	\N	\N	\N	\N
+182	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-02-02	Trabalhado	2026-05-26 18:01:32.28+00	\N	\N	\N	\N	\N	\N	\N
+183	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-02-15	Folga Fixa Semanal	2026-05-26 18:01:53.48+00	\N	\N	\N	\N	\N	\N	\N
+184	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-02-16	Trabalhado	2026-05-26 18:01:56.972+00	\N	\N	\N	\N	\N	\N	\N
+185	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-02-22	Folga Fixa Semanal	2026-05-26 18:02:24.164+00	\N	\N	\N	\N	\N	\N	\N
+186	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-02-23	Trabalhado	2026-05-26 18:02:27.48+00	\N	\N	\N	\N	\N	\N	\N
+187	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-01-01	Férias	2026-05-26 18:05:05.015+00	\N	\N	\N	\N	\N	\N	\N
+188	1d621888-613a-4a15-b796-3c4120f51af2	2026-01-01	Férias	2026-05-26 18:05:07.864+00	\N	\N	\N	\N	\N	\N	\N
+154	16ddd940-9f73-4313-ba08-9ee96735181c	2026-03-07	Trabalhado	2026-05-26 21:53:54.027+00	\N	\N	\N	\N	\N	\N	\N
+190	16ddd940-9f73-4313-ba08-9ee96735181c	2026-03-01	Falta Não Justificada	2026-05-26 21:57:32.954+00	\N	\N	\N	\N	\N	\N	\N
+191	16ddd940-9f73-4313-ba08-9ee96735181c	2026-05-01	Trabalhado	2026-05-26 22:07:50.442+00	\N	\N	\N	\N	\N	\N	\N
+210	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-05-10	Domingo de Folga	2026-05-28 17:28:20.002+00	\N	\N	\N	\N	\N	\N	\N
+213	16ddd940-9f73-4313-ba08-9ee96735181c	2026-04-29	Folga Compensatória	2026-05-28 17:40:01.272+00	\N	\N	\N	\N	\N	\N	\N
+152	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-05-19	Folga Compensatória	2026-05-28 20:42:35.039+00	\N	\N	\N	\N	\N	\N	\N
+197	16ddd940-9f73-4313-ba08-9ee96735181c	2026-05-27	Trabalhado	2026-05-27 14:41:05.621+00	\N	\N	\N	\N	\N	\N	\N
+214	16ddd940-9f73-4313-ba08-9ee96735181c	2026-05-28	Trabalhado	2026-05-28 17:43:13.171+00	\N	\N	\N	\N	\N	\N	\N
+225	16ddd940-9f73-4313-ba08-9ee96735181c	2026-05-02	Atraso	2026-05-29 13:55:40.923+00	\N	\N	\N	\N	\N	\N	\N
+217	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-04-22	Trabalhado	2026-05-28 17:51:24.832+00	\N	\N	\N	\N	\N	\N	\N
+226	16ddd940-9f73-4313-ba08-9ee96735181c	2026-05-03	Atraso	2026-05-29 13:55:43.411+00	\N	\N	\N	\N	\N	\N	\N
+141	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-04-24	Folga Fixa Semanal	2026-05-28 17:51:49.095+00	Trocou Quarta pela Sexta como folga fixa semanal\nDias 22 e 24	35cae5eb-f980-4be0-9998-ac8173ed2afc	2026-05-28 17:51:49.095+00	\N	\N	\N	\N
+130	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-04-11	Folga Compensatória	2026-05-28 20:18:10.118+00	\N	\N	\N	\N	\N	\N	\N
+145	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-04-26	Folga Compensatória	2026-05-28 20:18:13.078+00	\N	\N	\N	\N	\N	\N	\N
+227	16ddd940-9f73-4313-ba08-9ee96735181c	2026-05-11	Atraso	2026-05-29 13:56:12.918+00	\N	\N	\N	\N	\N	\N	\N
+228	16ddd940-9f73-4313-ba08-9ee96735181c	2026-05-13	Atraso	2026-05-29 13:56:17.326+00	\N	\N	\N	\N	\N	\N	\N
+229	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-05-05	Atraso	2026-05-29 13:57:46.061+00	\N	\N	\N	\N	\N	\N	\N
+230	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-05-12	Atraso	2026-05-29 13:58:02.061+00	\N	\N	\N	\N	\N	\N	\N
+231	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-05-14	Atraso	2026-05-29 13:58:15.221+00	\N	\N	\N	\N	\N	\N	\N
+232	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-05-18	Atraso	2026-05-29 14:00:55.72+00	\N	\N	\N	\N	\N	\N	\N
+233	1d621888-613a-4a15-b796-3c4120f51af2	2026-05-12	Atraso	2026-05-29 14:06:57.113+00	\N	\N	\N	\N	\N	\N	\N
+234	1d621888-613a-4a15-b796-3c4120f51af2	2026-05-15	Atraso	2026-05-29 14:07:01.037+00	\N	\N	\N	\N	\N	\N	\N
+235	1d621888-613a-4a15-b796-3c4120f51af2	2026-05-18	Atraso	2026-05-29 14:07:17.153+00	\N	\N	\N	\N	\N	\N	\N
+238	1d621888-613a-4a15-b796-3c4120f51af2	2026-06-05	Folga Compensatória	2026-06-04 12:48:55.812+00	\N	\N	\N	\N	\N	\N	\N
+239	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-06-08	Folga Compensatória	2026-06-06 18:27:57.106+00	\N	\N	\N	\N	\N	\N	\N
+240	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-06-09	Folga Compensatória	2026-06-06 18:28:03.087+00	\N	\N	\N	\N	\N	\N	\N
+241	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-06-11	Férias	2026-06-07 19:39:55.178+00	\N	\N	\N	\N	\N	\N	\N
+242	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-06-12	Férias	2026-06-07 19:39:56.773+00	\N	\N	\N	\N	\N	\N	\N
+243	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-06-13	Férias	2026-06-08 11:40:34.093+00	\N	\N	\N	\N	\N	\N	\N
+81	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-06-14	Férias	2026-06-08 11:40:37.19+00	\N	\N	\N	\N	\N	\N	\N
+245	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-06-15	Férias	2026-06-08 11:40:38.76+00	\N	\N	\N	\N	\N	\N	\N
+246	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-06-16	Férias	2026-06-08 11:40:40.328+00	\N	\N	\N	\N	\N	\N	\N
+247	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-06-17	Férias	2026-06-08 11:40:41.788+00	\N	\N	\N	\N	\N	\N	\N
+82	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-06-21	Trabalhado	2026-06-12 03:31:09.63+00	\N	\N	\N	\N	\N	\N	\N
+83	16ddd940-9f73-4313-ba08-9ee96735181c	2026-06-28	Trabalhado	2026-06-12 03:31:15.347+00	\N	\N	\N	\N	\N	\N	\N
+1575	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-12-09	Folga Fixa Semanal	2026-12-04 19:51:18.391+00	\N	\N	\N	\N	\N	\N	\N
+237	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-06-02	Atestado	2026-06-30 19:41:58.485+00	\N	\N	\N	\N	\N	\N	\N
+248	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-06-18	Férias	2026-06-08 11:40:43.201+00	\N	\N	\N	\N	\N	\N	\N
+251	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-06-21	Férias	2026-06-08 11:40:48.723+00	\N	\N	\N	\N	\N	\N	\N
+254	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-06-24	Férias	2026-06-08 11:40:55.607+00	\N	\N	\N	\N	\N	\N	\N
+1576	3e256b24-5324-4a89-b920-2ea6ca355527	2026-12-08	Trabalhado	2026-12-05 19:12:45.829+00	\N	\N	\N	\N	\N	\N	\N
+1653	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-12-05	Atraso	2026-12-07 14:53:45.879+00	\N	\N	\N	\N	\N	\N	\N
+1659	419e79f6-0728-4827-9f41-53df07d3d941	2026-12-15	Folga Fixa Semanal	2026-12-14 11:28:07.292+00	\N	\N	\N	\N	\N	\N	\N
+1665	3e256b24-5324-4a89-b920-2ea6ca355527	2026-12-15	Atestado	2026-12-16 16:04:56.256+00	\N	\N	\N	\N	\N	\N	\N
+249	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-06-19	Férias	2026-06-08 11:40:45.512+00	\N	\N	\N	\N	\N	\N	\N
+252	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-06-22	Férias	2026-06-08 11:40:50.222+00	\N	\N	\N	\N	\N	\N	\N
+1577	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-12-11	Folga Fixa Semanal	2026-12-04 19:51:56.982+00	\N	\N	\N	\N	\N	\N	\N
+1278	3e256b24-5324-4a89-b920-2ea6ca355527	2026-12-04	Atraso	2026-12-07 14:54:32.301+00	\N	\N	\N	\N	\N	\N	\N
+1660	419e79f6-0728-4827-9f41-53df07d3d941	2026-12-17	Folga Fixa Semanal	2026-12-14 11:28:16.432+00	\N	\N	\N	\N	\N	\N	\N
+1666	3e256b24-5324-4a89-b920-2ea6ca355527	2026-12-19	Atraso	2026-12-21 14:21:50.751+00	\N	\N	\N	\N	\N	\N	\N
+250	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-06-20	Férias	2026-06-08 11:40:47.192+00	\N	\N	\N	\N	\N	\N	\N
+253	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-06-23	Férias	2026-06-08 11:40:51.511+00	\N	\N	\N	\N	\N	\N	\N
+255	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-06-05	Atraso	2026-06-08 15:11:37.451+00	\N	\N	\N	\N	\N	\N	\N
+256	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-06-05	Atraso	2026-06-08 15:12:59.274+00	\N	\N	\N	\N	\N	\N	\N
+258	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-06-06	Atraso	2026-06-08 15:14:25.342+00	\N	\N	\N	\N	\N	\N	\N
+259	16ddd940-9f73-4313-ba08-9ee96735181c	2026-06-08	Atraso	2026-06-09 13:20:24.826+00	\N	\N	\N	\N	\N	\N	\N
+260	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-06-08	Atraso	2026-06-09 13:20:36.53+00	\N	\N	\N	\N	\N	\N	\N
+261	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-06-09	Falta Não Justificada	2026-06-10 21:42:38.217+00	\N	\N	\N	\N	\N	\N	\N
+262	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-06-10	Atestado	2026-06-10 21:42:42.191+00	\N	\N	\N	\N	\N	\N	\N
+264	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-06-12	Atestado	2026-06-10 21:42:47.689+00	\N	\N	\N	\N	\N	\N	\N
+266	16ddd940-9f73-4313-ba08-9ee96735181c	2026-06-10	Trabalhado	2026-06-11 13:15:59.039+00	\N	\N	\N	\N	\N	\N	\N
+263	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-06-11	Atestado	2026-06-11 16:29:35.517+00	\N	\N	\N	\N	\N	\N	\N
+270	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-06-16	Trabalhado	2026-06-12 03:23:25.315+00	\N	\N	\N	\N	\N	\N	\N
+350	8ff1141c-c3aa-44a9-9e73-8891578b7ba2	2026-08-26	Trabalhado	2026-08-27 15:04:09.19+00	\N	\N	\N	\N	\N	\N	\N
+274	16ddd940-9f73-4313-ba08-9ee96735181c	2026-06-21	Domingo de Folga	2026-06-12 03:31:07.976+00	\N	\N	\N	\N	\N	\N	\N
+276	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-06-28	Domingo de Folga	2026-06-12 03:31:13.845+00	\N	\N	\N	\N	\N	\N	\N
+352	8ff1141c-c3aa-44a9-9e73-8891578b7ba2	2026-09-20	Domingo de Folga	2026-08-27 16:26:50.489+00	\N	\N	\N	\N	\N	\N	\N
+265	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-06-13	Atestado	2026-06-12 03:34:53.055+00	\N	\N	\N	\N	\N	\N	\N
+257	16ddd940-9f73-4313-ba08-9ee96735181c	2026-06-06	Trabalhado	2026-06-12 04:10:43.604+00	\N	\N	\N	\N	\N	\N	\N
+281	16ddd940-9f73-4313-ba08-9ee96735181c	2026-07-05	Domingo de Folga	2026-06-12 04:11:43.303+00	\N	\N	\N	\N	\N	\N	\N
+285	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-06-14	Atraso	2026-06-15 13:45:56.427+00	\N	\N	\N	\N	\N	\N	\N
+286	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-06-14	Atraso	2026-06-15 13:46:06.281+00	\N	\N	\N	\N	\N	\N	\N
+287	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-06-18	Atraso	2026-06-19 12:42:49.708+00	\N	\N	\N	\N	\N	\N	\N
+288	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-06-20	Atraso	2026-06-22 15:50:00.307+00	\N	\N	\N	\N	\N	\N	\N
+289	16ddd940-9f73-4313-ba08-9ee96735181c	2026-06-24	Folga Compensatória	2026-06-23 14:27:28.201+00	\N	\N	\N	\N	\N	\N	\N
+291	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-06-23	Atraso	2026-06-24 12:55:47.205+00	\N	\N	\N	\N	\N	\N	\N
+292	1d621888-613a-4a15-b796-3c4120f51af2	2026-06-24	Atraso	2026-06-25 13:19:15.795+00	\N	\N	\N	\N	\N	\N	\N
+293	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-06-24	Atraso	2026-06-25 13:19:24.41+00	\N	\N	\N	\N	\N	\N	\N
+294	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-06-25	Atraso	2026-06-26 13:17:24.306+00	\N	\N	\N	\N	\N	\N	\N
+295	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-06-25	Atraso	2026-06-26 13:17:31.777+00	\N	\N	\N	\N	\N	\N	\N
+290	16ddd940-9f73-4313-ba08-9ee96735181c	2026-06-25	Trabalhado	2026-06-26 17:02:31.712+00	\N	\N	\N	\N	\N	\N	\N
+297	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-06-26	Atraso	2026-06-29 13:39:11.626+00	\N	\N	\N	\N	\N	\N	\N
+298	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-06-28	Atraso	2026-06-29 13:39:28+00	\N	\N	\N	\N	\N	\N	\N
+353	472e0c54-d84e-4d05-aeff-b45723346f9b	2026-09-06	Domingo de Folga	2026-08-27 16:26:59.978+00	\N	\N	\N	\N	\N	\N	\N
+354	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-09-13	Domingo de Folga	2026-08-27 16:27:06.195+00	\N	\N	\N	\N	\N	\N	\N
+355	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-09-27	Domingo de Folga	2026-08-27 16:27:16.626+00	\N	\N	\N	\N	\N	\N	\N
+301	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-06-17	Trabalhado	2026-07-01 02:52:08.18+00	\N	\N	\N	\N	\N	\N	\N
+306	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-07-04	Domingo de Folga	2026-07-01 03:38:38.568+00	\N	\N	\N	\N	\N	\N	\N
+284	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-07-05	Trabalhado	2026-07-01 03:38:39.772+00	\N	\N	\N	\N	\N	\N	\N
+356	1d621888-613a-4a15-b796-3c4120f51af2	2026-09-07	Folga Compensatória	2026-08-27 16:28:08.706+00	\N	\N	\N	\N	\N	\N	\N
+282	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-07-05	Trabalhado	2026-07-01 03:38:43.161+00	\N	\N	\N	\N	\N	\N	\N
+310	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-07-12	Domingo de Folga	2026-07-01 03:38:52.194+00	\N	\N	\N	\N	\N	\N	\N
+312	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-06-30	Atraso	2026-07-01 13:49:19.906+00	\N	\N	\N	\N	\N	\N	\N
+283	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-07-05	Atraso	2026-07-06 14:26:57.082+00	\N	\N	\N	\N	\N	\N	\N
+315	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-07-04	Atraso	2026-07-06 14:27:12.67+00	\N	\N	\N	\N	\N	\N	\N
+316	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-07-07	Atraso	2026-07-08 13:11:56.619+00	\N	\N	\N	\N	\N	\N	\N
+272	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-07-01	Atraso	2026-07-09 17:13:52.405+00	\N	\N	\N	\N	\N	\N	\N
+318	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-07-08	Falta Não Justificada	2026-07-09 17:15:03.215+00	\N	\N	\N	\N	\N	\N	\N
+319	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-07-19	Domingo de Folga	2026-07-09 17:39:53.354+00	\N	\N	\N	\N	\N	\N	\N
+313	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-07-26	Trabalhado	2026-07-09 17:40:00.078+00	\N	\N	\N	\N	\N	\N	\N
+321	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-07-14	Atraso	2026-07-15 12:52:24.395+00	\N	\N	\N	\N	\N	\N	\N
+322	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-07-15	Trabalhado	2026-07-16 13:17:23.347+00	\N	\N	\N	\N	\N	\N	\N
+324	1d621888-613a-4a15-b796-3c4120f51af2	2026-07-16	Atraso	2026-07-17 13:19:11.475+00	\N	\N	\N	\N	\N	\N	\N
+325	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-07-17	Rescisão de Contrato	2026-07-18 21:09:37.181+00	\N	\N	\N	\N	\N	\N	\N
+326	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-07-11	Falta Não Justificada	2026-07-23 18:19:46.833+00	\N	\N	\N	\N	\N	\N	\N
+327	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2026-07-10	Falta Não Justificada	2026-07-23 18:20:09.732+00	\N	\N	\N	\N	\N	\N	\N
+328	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-07-23	Atestado	2026-07-24 15:20:58.953+00	\N	\N	\N	\N	\N	\N	\N
+329	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-07-24	Atestado	2026-07-24 15:21:02.119+00	\N	\N	\N	\N	\N	\N	\N
+330	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-08-02	Domingo de Folga	2026-07-29 18:48:44.18+00	\N	\N	\N	\N	\N	\N	\N
+332	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-07-29	Atraso	2026-07-30 12:53:20.928+00	\N	\N	\N	\N	\N	\N	\N
+333	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-07-30	Atraso	2026-08-03 14:13:31.752+00	\N	\N	\N	\N	\N	\N	\N
+334	1d621888-613a-4a15-b796-3c4120f51af2	2026-08-03	Atraso	2026-08-04 13:30:25.822+00	\N	\N	\N	\N	\N	\N	\N
+335	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-07-30	Atraso	2026-08-04 16:12:44.995+00	\N	\N	\N	\N	\N	\N	\N
+336	8ff1141c-c3aa-44a9-9e73-8891578b7ba2	2026-08-16	Domingo de Folga	2026-08-04 16:23:58.435+00	\N	\N	\N	\N	\N	\N	\N
+337	1d621888-613a-4a15-b796-3c4120f51af2	2026-08-04	Atraso	2026-08-05 13:23:54.241+00	\N	\N	\N	\N	\N	\N	\N
+338	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-08-05	Atraso	2026-08-06 13:49:22.963+00	\N	\N	\N	\N	\N	\N	\N
+331	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-08-09	Atraso	2026-08-10 14:47:18.319+00	\N	\N	\N	\N	\N	\N	\N
+340	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-08-10	Atestado	2026-08-11 14:09:29.961+00	\N	\N	\N	\N	\N	\N	\N
+341	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-08-14	Atraso	2026-08-17 14:04:54.004+00	\N	\N	\N	\N	\N	\N	\N
+343	472e0c54-d84e-4d05-aeff-b45723346f9b	2026-08-18	Atestado	2026-08-19 16:55:54.995+00	\N	\N	\N	\N	\N	\N	\N
+344	472e0c54-d84e-4d05-aeff-b45723346f9b	2026-08-19	Atestado	2026-08-19 16:55:57.283+00	\N	\N	\N	\N	\N	\N	\N
+342	8ff1141c-c3aa-44a9-9e73-8891578b7ba2	2026-08-17	Trabalhado	2026-08-21 17:08:43.79+00	\N	\N	\N	\N	\N	\N	\N
+346	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-08-23	Domingo de Folga	2026-08-25 13:42:31.883+00	\N	\N	\N	\N	\N	\N	\N
+347	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-08-22	Falta Não Justificada	2026-08-25 16:17:30.129+00	\N	\N	\N	\N	\N	\N	\N
+348	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-08-25	Atraso	2026-08-26 13:20:28.067+00	\N	\N	\N	\N	\N	\N	\N
+349	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-08-25	Atraso	2026-08-26 13:24:07.981+00	\N	\N	\N	\N	\N	\N	\N
+357	1d621888-613a-4a15-b796-3c4120f51af2	2026-09-08	Folga Compensatória	2026-08-27 16:28:10.241+00	\N	\N	\N	\N	\N	\N	\N
+358	8ff1141c-c3aa-44a9-9e73-8891578b7ba2	2026-08-30	Atraso	2026-08-31 14:01:11.737+00	\N	\N	\N	\N	\N	\N	\N
+359	472e0c54-d84e-4d05-aeff-b45723346f9b	2026-08-30	Domingo de Folga	2026-09-01 13:57:20.514+00	\N	\N	\N	\N	\N	\N	\N
+360	472e0c54-d84e-4d05-aeff-b45723346f9b	2026-09-01	Trabalhado	2026-09-02 13:30:11.27+00	\N	\N	\N	\N	\N	\N	\N
+362	1d621888-613a-4a15-b796-3c4120f51af2	2026-09-02	Atraso	2026-09-03 12:50:18.25+00	\N	\N	\N	\N	\N	\N	\N
+363	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-08-24	Atraso	2026-09-03 13:05:18.121+00	\N	\N	\N	\N	\N	\N	\N
+364	8ff1141c-c3aa-44a9-9e73-8891578b7ba2	2026-07-28	Registro Formal	2026-09-03 19:53:59.298+00	\N	\N	\N	\N	\N	\N	\N
+365	472e0c54-d84e-4d05-aeff-b45723346f9b	2026-08-07	Registro Formal	2026-09-03 19:54:05.138+00	\N	\N	\N	\N	\N	\N	\N
+366	472e0c54-d84e-4d05-aeff-b45723346f9b	2026-09-08	Atestado	2026-09-09 15:56:39.657+00	\N	\N	\N	\N	\N	\N	\N
+367	472e0c54-d84e-4d05-aeff-b45723346f9b	2026-09-09	Atestado	2026-09-09 15:56:43.599+00	\N	\N	\N	\N	\N	\N	\N
+368	1d621888-613a-4a15-b796-3c4120f51af2	2026-09-09	Atraso	2026-09-10 12:53:53.739+00	\N	\N	\N	\N	\N	\N	\N
+369	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-09-05	Atraso	2026-09-10 13:04:06.417+00	\N	\N	\N	\N	\N	\N	\N
+370	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-09-10	Atestado	2026-09-11 13:15:51.631+00	\N	\N	\N	\N	\N	\N	\N
+371	472e0c54-d84e-4d05-aeff-b45723346f9b	2026-09-12	Falta Não Justificada	2026-09-14 13:49:57.039+00	\N	\N	\N	\N	\N	\N	\N
+373	8ff1141c-c3aa-44a9-9e73-8891578b7ba2	2026-09-13	Atraso	2026-09-14 14:30:48.337+00	\N	\N	\N	\N	\N	\N	\N
+374	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-09-12	Atraso	2026-09-14 14:52:24.009+00	\N	\N	\N	\N	\N	\N	\N
+375	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-09-15	Atraso	2026-09-16 13:21:34.163+00	\N	\N	\N	\N	\N	\N	\N
+376	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-09-16	Atraso	2026-09-17 13:15:11.98+00	\N	\N	\N	\N	\N	\N	\N
+377	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-09-15	Folga Compensatória	2026-09-17 13:21:50.182+00	\N	\N	\N	\N	\N	\N	\N
+378	8ff1141c-c3aa-44a9-9e73-8891578b7ba2	2026-09-16	Folga Compensatória	2026-09-17 13:22:15.048+00	\N	\N	\N	\N	\N	\N	\N
+379	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-09-17	Folga Compensatória	2026-09-17 13:22:32.916+00	\N	\N	\N	\N	\N	\N	\N
+372	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-09-11	Folga Compensatória	2026-09-24 12:55:43.005+00	\N	\N	\N	\N	\N	\N	\N
+381	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-09-24	Folga Compensatória	2026-09-28 14:12:58.153+00	\N	\N	\N	\N	\N	\N	\N
+382	1d621888-613a-4a15-b796-3c4120f51af2	2026-09-25	Folga Fixa Semanal	2026-09-28 15:28:15.687+00	\N	\N	\N	\N	\N	\N	\N
+1578	3e256b24-5324-4a89-b920-2ea6ca355527	2027-01-02	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N	\N	\N	\N	\N
+383	8ff1141c-c3aa-44a9-9e73-8891578b7ba2	2026-10-11	Domingo de Folga	2026-09-28 19:12:40.962+00	\N	\N	\N	\N	\N	\N	\N
+385	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-10-18	Domingo de Folga	2026-10-16 13:20:47.249+00	\N	\N	\N	\N	\N	\N	\N
+1579	3e256b24-5324-4a89-b920-2ea6ca355527	2027-01-03	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N	\N	\N	\N	\N
+1580	3e256b24-5324-4a89-b920-2ea6ca355527	2027-01-04	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N	\N	\N	\N	\N
+1583	3e256b24-5324-4a89-b920-2ea6ca355527	2027-01-07	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N	\N	\N	\N	\N
+1584	3e256b24-5324-4a89-b920-2ea6ca355527	2027-01-08	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N	\N	\N	\N	\N
+1585	3e256b24-5324-4a89-b920-2ea6ca355527	2027-01-09	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N	\N	\N	\N	\N
+1586	3e256b24-5324-4a89-b920-2ea6ca355527	2027-01-10	Domingo de Folga	2026-12-04 21:00:08.473+00	\N	\N	\N	\N	\N	\N	\N
+1587	3e256b24-5324-4a89-b920-2ea6ca355527	2027-01-11	Folga Fixa Semanal	2026-12-04 21:00:08.473+00	\N	\N	\N	\N	\N	\N	\N
+1588	3e256b24-5324-4a89-b920-2ea6ca355527	2027-01-12	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N	\N	\N	\N	\N
+1589	3e256b24-5324-4a89-b920-2ea6ca355527	2027-01-13	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N	\N	\N	\N	\N
+1590	3e256b24-5324-4a89-b920-2ea6ca355527	2027-01-14	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N	\N	\N	\N	\N
+1591	3e256b24-5324-4a89-b920-2ea6ca355527	2027-01-15	Folga Fixa Semanal	2026-12-04 21:00:08.473+00	\N	\N	\N	\N	\N	\N	\N
+1592	3e256b24-5324-4a89-b920-2ea6ca355527	2027-01-16	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N	\N	\N	\N	\N
+1593	3e256b24-5324-4a89-b920-2ea6ca355527	2027-01-17	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N	\N	\N	\N	\N
+1594	3e256b24-5324-4a89-b920-2ea6ca355527	2027-01-18	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N	\N	\N	\N	\N
+1595	3e256b24-5324-4a89-b920-2ea6ca355527	2027-01-19	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N	\N	\N	\N	\N
+1596	3e256b24-5324-4a89-b920-2ea6ca355527	2027-01-20	Folga Fixa Semanal	2026-12-04 21:00:08.473+00	\N	\N	\N	\N	\N	\N	\N
+1597	3e256b24-5324-4a89-b920-2ea6ca355527	2027-01-21	Folga Fixa Semanal	2026-12-04 21:00:08.473+00	\N	\N	\N	\N	\N	\N	\N
+1598	3e256b24-5324-4a89-b920-2ea6ca355527	2027-01-22	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N	\N	\N	\N	\N
+1599	3e256b24-5324-4a89-b920-2ea6ca355527	2027-01-23	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N	\N	\N	\N	\N
+1600	3e256b24-5324-4a89-b920-2ea6ca355527	2027-01-24	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N	\N	\N	\N	\N
+1601	3e256b24-5324-4a89-b920-2ea6ca355527	2027-01-25	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N	\N	\N	\N	\N
+1602	3e256b24-5324-4a89-b920-2ea6ca355527	2027-01-26	Folga Fixa Semanal	2026-12-04 21:00:08.473+00	\N	\N	\N	\N	\N	\N	\N
+1603	3e256b24-5324-4a89-b920-2ea6ca355527	2027-01-27	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N	\N	\N	\N	\N
+1604	3e256b24-5324-4a89-b920-2ea6ca355527	2027-01-28	Folga Fixa Semanal	2026-12-04 21:00:08.473+00	\N	\N	\N	\N	\N	\N	\N
+1605	3e256b24-5324-4a89-b920-2ea6ca355527	2027-01-29	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N	\N	\N	\N	\N
+1606	3e256b24-5324-4a89-b920-2ea6ca355527	2027-01-30	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N	\N	\N	\N	\N
+1607	3e256b24-5324-4a89-b920-2ea6ca355527	2027-01-31	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N	\N	\N	\N	\N
+1608	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2027-01-02	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N	\N	\N	\N	\N
+1609	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2027-01-03	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N	\N	\N	\N	\N
+1614	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2027-01-08	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N	\N	\N	\N	\N
+1615	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2027-01-09	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N	\N	\N	\N	\N
+1616	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2027-01-10	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N	\N	\N	\N	\N
+1617	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2027-01-11	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N	\N	\N	\N	\N
+1619	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2027-01-13	Folga Fixa Semanal	2026-12-04 21:00:08.473+00	\N	\N	\N	\N	\N	\N	\N
+1621	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2027-01-15	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N	\N	\N	\N	\N
+1622	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2027-01-16	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N	\N	\N	\N	\N
+1623	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2027-01-17	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N	\N	\N	\N	\N
+1624	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2027-01-18	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N	\N	\N	\N	\N
+1625	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2027-01-19	Folga Fixa Semanal	2026-12-04 21:00:08.473+00	\N	\N	\N	\N	\N	\N	\N
+1626	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2027-01-20	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N	\N	\N	\N	\N
+1627	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2027-01-21	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N	\N	\N	\N	\N
+1628	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2027-01-22	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N	\N	\N	\N	\N
+1629	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2027-01-23	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N	\N	\N	\N	\N
+1630	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2027-01-24	Domingo de Folga	2026-12-04 21:00:08.473+00	\N	\N	\N	\N	\N	\N	\N
+1631	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2027-01-25	Folga Fixa Semanal	2026-12-04 21:00:08.473+00	\N	\N	\N	\N	\N	\N	\N
+1632	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2027-01-26	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N	\N	\N	\N	\N
+1633	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2027-01-27	Folga Fixa Semanal	2026-12-04 21:00:08.473+00	\N	\N	\N	\N	\N	\N	\N
+1634	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2027-01-28	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N	\N	\N	\N	\N
+1635	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2027-01-29	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N	\N	\N	\N	\N
+1636	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2027-01-30	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N	\N	\N	\N	\N
+1637	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2027-01-31	Trabalhado	2026-12-04 21:00:08.473+00	\N	\N	\N	\N	\N	\N	\N
+1610	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2027-01-04	Folga Fixa Semanal	2026-12-07 13:39:13.452+00	\N	\N	\N	\N	\N	\N	\N
+1611	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2027-01-05	Trabalhado	2026-12-07 13:39:14.77+00	\N	\N	\N	\N	\N	\N	\N
+1612	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2027-01-06	Folga Fixa Semanal	2026-12-07 13:39:17.306+00	\N	\N	\N	\N	\N	\N	\N
+1613	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2027-01-07	Trabalhado	2026-12-07 13:39:18.621+00	\N	\N	\N	\N	\N	\N	\N
+1620	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2027-01-14	Folga Fixa Semanal	2026-12-07 13:39:35.354+00	\N	\N	\N	\N	\N	\N	\N
+1618	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2027-01-12	Trabalhado	2026-12-07 13:39:37.65+00	\N	\N	\N	\N	\N	\N	\N
+1581	3e256b24-5324-4a89-b920-2ea6ca355527	2027-01-05	Folga Fixa Semanal	2026-12-07 13:41:20.094+00	\N	\N	\N	\N	\N	\N	\N
+1582	3e256b24-5324-4a89-b920-2ea6ca355527	2027-01-06	Trabalhado	2026-12-07 13:41:24.422+00	\N	\N	\N	\N	\N	\N	\N
+1655	3e256b24-5324-4a89-b920-2ea6ca355527	2026-12-05	Atraso	2026-12-07 14:54:34.599+00	\N	\N	\N	\N	\N	\N	\N
+1661	3e256b24-5324-4a89-b920-2ea6ca355527	2026-12-11	Atraso	2026-12-14 14:02:54.725+00	\N	\N	\N	\N	\N	\N	\N
+1667	3e256b24-5324-4a89-b920-2ea6ca355527	2026-12-20	Atraso	2026-12-21 14:21:56.143+00	\N	\N	\N	\N	\N	\N	\N
+388	1d621888-613a-4a15-b796-3c4120f51af2	2026-09-29	Atraso	2026-09-30 13:39:01.974+00	\N	\N	\N	\N	\N	\N	\N
+389	1d621888-613a-4a15-b796-3c4120f51af2	2026-10-03	Trabalhado	2026-10-03 14:47:53.052+00	\N	\N	\N	\N	\N	\N	\N
+390	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-10-05	Atraso	2026-10-06 13:53:03.76+00	\N	\N	\N	\N	\N	\N	\N
+391	1d621888-613a-4a15-b796-3c4120f51af2	2026-10-06	Atraso	2026-10-07 13:14:25.62+00	\N	\N	\N	\N	\N	\N	\N
+392	1d621888-613a-4a15-b796-3c4120f51af2	2026-10-12	Folga Compensatória	2026-10-13 14:16:28.192+00	\N	\N	\N	\N	\N	\N	\N
+393	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-10-10	Atraso	2026-10-13 14:16:51.28+00	\N	\N	\N	\N	\N	\N	\N
+387	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-10-11	Trabalhado	2026-10-13 14:17:28.048+00	\N	\N	\N	\N	\N	\N	\N
+395	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-10-15	Folga Compensatória	2026-10-15 14:44:21.136+00	\N	\N	\N	\N	\N	\N	\N
+386	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-10-16	Folga Fixa Semanal	2026-10-16 13:20:42.509+00	\N	\N	\N	\N	\N	\N	\N
+398	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-10-17	Atestado	2026-10-19 14:41:45.968+00	\N	\N	\N	\N	\N	\N	\N
+399	1d621888-613a-4a15-b796-3c4120f51af2	2026-10-16	Atraso	2026-10-19 14:42:38.343+00	\N	\N	\N	\N	\N	\N	\N
+400	3e256b24-5324-4a89-b920-2ea6ca355527	2026-10-17	Atraso	2026-10-19 14:43:38.419+00	\N	\N	\N	\N	\N	\N	\N
+401	3e256b24-5324-4a89-b920-2ea6ca355527	2026-10-20	Atraso	2026-10-21 13:01:59.105+00	\N	\N	\N	\N	\N	\N	\N
+402	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-10-25	Domingo de Folga	2026-10-26 14:34:28.916+00	\N	\N	\N	\N	\N	\N	\N
+403	3e256b24-5324-4a89-b920-2ea6ca355527	2026-10-24	Atraso	2026-10-26 14:34:43.464+00	\N	\N	\N	\N	\N	\N	\N
+1638	3e256b24-5324-4a89-b920-2ea6ca355527	2026-12-10	Folga Fixa Semanal	2026-12-05 19:12:44.109+00	\N	\N	\N	\N	\N	\N	\N
+488	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-12-30	Férias	2026-11-29 22:18:10.556+00	\N	\N	\N	\N	\N	\N	\N
+407	3e256b24-5324-4a89-b920-2ea6ca355527	2026-10-26	Atraso	2026-10-27 13:34:55.517+00	\N	\N	\N	\N	\N	\N	\N
+408	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-11-08	Domingo de Folga	2026-10-27 23:19:28.368+00	\N	\N	\N	\N	\N	\N	\N
+409	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-11-15	Domingo de Folga	2026-10-27 23:19:36.825+00	\N	\N	\N	\N	\N	\N	\N
+411	3e256b24-5324-4a89-b920-2ea6ca355527	2026-10-27	Atraso	2026-10-28 12:54:59.462+00	\N	\N	\N	\N	\N	\N	\N
+412	3e256b24-5324-4a89-b920-2ea6ca355527	2026-10-28	Trabalhado	2026-10-29 13:36:50.029+00	\N	\N	\N	\N	\N	\N	\N
+414	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-10-29	Atraso	2026-10-30 13:18:57.103+00	\N	\N	\N	\N	\N	\N	\N
+415	88cd6f6d-780c-4069-aada-88391c3c61fd	2026-10-29	Atraso	2026-10-30 13:18:59.976+00	\N	\N	\N	\N	\N	\N	\N
+416	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-10-29	Atraso	2026-10-30 13:19:04.304+00	\N	\N	\N	\N	\N	\N	\N
+417	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-10-04	Atraso	2026-10-30 16:20:27.892+00	\N	\N	\N	\N	\N	\N	\N
+418	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-10-01	Atraso	2026-10-30 16:20:32.491+00	\N	\N	\N	\N	\N	\N	\N
+420	3e256b24-5324-4a89-b920-2ea6ca355527	2026-11-22	Domingo de Folga	2026-11-03 12:37:52.47+00	\N	\N	\N	\N	\N	\N	\N
+490	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-12-31	Férias	2026-11-29 22:18:11.65+00	\N	\N	\N	\N	\N	\N	\N
+419	88cd6f6d-780c-4069-aada-88391c3c61fd	2026-11-01	Trabalhado	2026-11-03 12:37:55.56+00	\N	\N	\N	\N	\N	\N	\N
+423	88cd6f6d-780c-4069-aada-88391c3c61fd	2026-11-29	Domingo de Folga	2026-11-03 12:38:01.493+00	\N	\N	\N	\N	\N	\N	\N
+424	1d621888-613a-4a15-b796-3c4120f51af2	2026-11-02	Folga Compensatória	2026-11-03 12:45:23.661+00	\N	\N	\N	\N	\N	\N	\N
+425	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-10-31	Atraso	2026-11-03 14:03:30.503+00	\N	\N	\N	\N	\N	\N	\N
+426	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-11-01	Atraso	2026-11-03 14:03:42.503+00	\N	\N	\N	\N	\N	\N	\N
+427	88cd6f6d-780c-4069-aada-88391c3c61fd	2026-11-02	Atraso	2026-11-03 14:04:04.308+00	\N	\N	\N	\N	\N	\N	\N
+410	3e256b24-5324-4a89-b920-2ea6ca355527	2026-11-01	Atraso	2026-11-03 14:04:41.307+00	\N	\N	\N	\N	\N	\N	\N
+429	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-11-03	Atestado	2026-11-04 14:13:38.625+00	\N	\N	\N	\N	\N	\N	\N
+430	1d621888-613a-4a15-b796-3c4120f51af2	2026-11-03	Atraso	2026-11-04 14:21:58.804+00	\N	\N	\N	\N	\N	\N	\N
+431	88cd6f6d-780c-4069-aada-88391c3c61fd	2026-11-04	Atraso	2026-11-05 13:48:49.375+00	\N	\N	\N	\N	\N	\N	\N
+432	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-11-05	Atestado	2026-11-06 20:59:23.29+00	\N	\N	\N	\N	\N	\N	\N
+434	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-11-06	Atestado	2026-11-06 20:59:25.617+00	\N	\N	\N	\N	\N	\N	\N
+435	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-11-07	Atraso	2026-11-09 14:32:36.37+00	\N	\N	\N	\N	\N	\N	\N
+436	88cd6f6d-780c-4069-aada-88391c3c61fd	2026-11-06	Atraso	2026-11-09 14:32:59.262+00	\N	\N	\N	\N	\N	\N	\N
+437	3e256b24-5324-4a89-b920-2ea6ca355527	2026-11-07	Atraso	2026-11-09 14:33:32.47+00	\N	\N	\N	\N	\N	\N	\N
+438	3e256b24-5324-4a89-b920-2ea6ca355527	2026-11-08	Atraso	2026-11-09 14:33:40.554+00	\N	\N	\N	\N	\N	\N	\N
+439	1d621888-613a-4a15-b796-3c4120f51af2	2026-11-10	Atraso	2026-11-11 13:21:02.992+00	\N	\N	\N	\N	\N	\N	\N
+440	3e256b24-5324-4a89-b920-2ea6ca355527	2026-11-10	Atraso	2026-11-11 13:22:19.218+00	\N	\N	\N	\N	\N	\N	\N
+441	3e256b24-5324-4a89-b920-2ea6ca355527	2026-11-14	Atraso	2026-11-16 14:27:58.996+00	\N	\N	\N	\N	\N	\N	\N
+442	3e256b24-5324-4a89-b920-2ea6ca355527	2026-11-15	Atraso	2026-11-16 14:28:06.398+00	\N	\N	\N	\N	\N	\N	\N
+443	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-11-14	Atraso	2026-11-16 14:28:20.938+00	\N	\N	\N	\N	\N	\N	\N
+446	88cd6f6d-780c-4069-aada-88391c3c61fd	2026-11-08	Atestado	2026-11-16 20:33:52.506+00	\N	\N	\N	\N	\N	\N	\N
+491	1d621888-613a-4a15-b796-3c4120f51af2	2026-12-23	Férias	2026-11-29 22:18:13.12+00	\N	\N	\N	\N	\N	\N	\N
+445	88cd6f6d-780c-4069-aada-88391c3c61fd	2026-11-09	Falta Não Justificada	2026-11-16 20:37:22.242+00	\N	\N	\N	\N	\N	\N	\N
+492	1d621888-613a-4a15-b796-3c4120f51af2	2026-12-24	Férias	2026-11-29 22:18:14.18+00	\N	\N	\N	\N	\N	\N	\N
+444	88cd6f6d-780c-4069-aada-88391c3c61fd	2026-11-10	Rescisão de Contrato	2026-11-16 20:37:32.33+00	\N	\N	\N	\N	\N	\N	\N
+451	3e256b24-5324-4a89-b920-2ea6ca355527	2026-11-16	Atraso	2026-11-17 14:49:09.65+00	\N	\N	\N	\N	\N	\N	\N
+452	3e256b24-5324-4a89-b920-2ea6ca355527	2026-11-17	Atraso	2026-11-18 13:17:53.411+00	\N	\N	\N	\N	\N	\N	\N
+453	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-11-17	Folga Compensatória	2026-11-18 13:20:52.997+00	\N	\N	\N	\N	\N	\N	\N
+454	3e256b24-5324-4a89-b920-2ea6ca355527	2026-11-21	Atraso	2026-11-23 15:42:03.96+00	\N	\N	\N	\N	\N	\N	\N
+455	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-11-21	Atraso	2026-11-23 15:42:24.669+00	\N	\N	\N	\N	\N	\N	\N
+456	1d621888-613a-4a15-b796-3c4120f51af2	2026-11-19	Atraso	2026-11-23 15:43:36.23+00	\N	\N	\N	\N	\N	\N	\N
+457	1d621888-613a-4a15-b796-3c4120f51af2	2026-11-20	Folga Compensatória	2026-11-23 15:43:46.561+00	\N	\N	\N	\N	\N	\N	\N
+458	3e256b24-5324-4a89-b920-2ea6ca355527	2026-11-23	Atraso	2026-11-24 16:22:13.48+00	\N	\N	\N	\N	\N	\N	\N
+459	1d621888-613a-4a15-b796-3c4120f51af2	2026-11-26	Atraso	2026-11-27 13:12:33.143+00	\N	\N	\N	\N	\N	\N	\N
+460	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-11-28	Atestado	2026-11-29 22:17:08.192+00	\N	\N	\N	\N	\N	\N	\N
+461	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-12-31	Férias	2026-11-29 22:17:29.238+00	\N	\N	\N	\N	\N	\N	\N
+462	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-12-30	Férias	2026-11-29 22:17:31.319+00	\N	\N	\N	\N	\N	\N	\N
+463	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-12-29	Férias	2026-11-29 22:17:32.758+00	\N	\N	\N	\N	\N	\N	\N
+464	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-12-27	Férias	2026-11-29 22:17:34.169+00	\N	\N	\N	\N	\N	\N	\N
+465	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-12-28	Férias	2026-11-29 22:17:35.499+00	\N	\N	\N	\N	\N	\N	\N
+466	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-12-26	Férias	2026-11-29 22:17:37.127+00	\N	\N	\N	\N	\N	\N	\N
+467	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-12-25	Férias	2026-11-29 22:17:38.651+00	\N	\N	\N	\N	\N	\N	\N
+468	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-12-24	Férias	2026-11-29 22:17:40.272+00	\N	\N	\N	\N	\N	\N	\N
+469	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-12-23	Férias	2026-11-29 22:17:43.363+00	\N	\N	\N	\N	\N	\N	\N
+471	3e256b24-5324-4a89-b920-2ea6ca355527	2026-12-23	Férias	2026-11-29 22:17:47.816+00	\N	\N	\N	\N	\N	\N	\N
+473	3e256b24-5324-4a89-b920-2ea6ca355527	2026-12-25	Férias	2026-11-29 22:17:49.772+00	\N	\N	\N	\N	\N	\N	\N
+474	3e256b24-5324-4a89-b920-2ea6ca355527	2026-12-24	Férias	2026-11-29 22:17:51.536+00	\N	\N	\N	\N	\N	\N	\N
+475	3e256b24-5324-4a89-b920-2ea6ca355527	2026-12-26	Férias	2026-11-29 22:17:52.733+00	\N	\N	\N	\N	\N	\N	\N
+476	3e256b24-5324-4a89-b920-2ea6ca355527	2026-12-27	Férias	2026-11-29 22:17:54.455+00	\N	\N	\N	\N	\N	\N	\N
+477	3e256b24-5324-4a89-b920-2ea6ca355527	2026-12-28	Férias	2026-11-29 22:17:55.99+00	\N	\N	\N	\N	\N	\N	\N
+478	3e256b24-5324-4a89-b920-2ea6ca355527	2026-12-29	Férias	2026-11-29 22:17:57.239+00	\N	\N	\N	\N	\N	\N	\N
+479	3e256b24-5324-4a89-b920-2ea6ca355527	2026-12-30	Férias	2026-11-29 22:17:58.466+00	\N	\N	\N	\N	\N	\N	\N
+480	3e256b24-5324-4a89-b920-2ea6ca355527	2026-12-31	Férias	2026-11-29 22:17:59.642+00	\N	\N	\N	\N	\N	\N	\N
+481	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-12-23	Férias	2026-11-29 22:18:01.18+00	\N	\N	\N	\N	\N	\N	\N
+482	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-12-24	Férias	2026-11-29 22:18:02.435+00	\N	\N	\N	\N	\N	\N	\N
+483	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-12-25	Férias	2026-11-29 22:18:03.461+00	\N	\N	\N	\N	\N	\N	\N
+484	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-12-26	Férias	2026-11-29 22:18:04.481+00	\N	\N	\N	\N	\N	\N	\N
+485	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-12-27	Férias	2026-11-29 22:18:05.482+00	\N	\N	\N	\N	\N	\N	\N
+486	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-12-28	Férias	2026-11-29 22:18:06.443+00	\N	\N	\N	\N	\N	\N	\N
+487	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-12-29	Férias	2026-11-29 22:18:07.815+00	\N	\N	\N	\N	\N	\N	\N
+493	1d621888-613a-4a15-b796-3c4120f51af2	2026-12-26	Férias	2026-11-29 22:18:15.611+00	\N	\N	\N	\N	\N	\N	\N
+494	1d621888-613a-4a15-b796-3c4120f51af2	2026-12-25	Férias	2026-11-29 22:18:16.833+00	\N	\N	\N	\N	\N	\N	\N
+495	1d621888-613a-4a15-b796-3c4120f51af2	2026-12-27	Férias	2026-11-29 22:18:17.866+00	\N	\N	\N	\N	\N	\N	\N
+496	1d621888-613a-4a15-b796-3c4120f51af2	2026-12-28	Férias	2026-11-29 22:18:19.078+00	\N	\N	\N	\N	\N	\N	\N
+497	1d621888-613a-4a15-b796-3c4120f51af2	2026-12-29	Férias	2026-11-29 22:18:20.705+00	\N	\N	\N	\N	\N	\N	\N
+498	1d621888-613a-4a15-b796-3c4120f51af2	2026-12-30	Férias	2026-11-29 22:18:22.071+00	\N	\N	\N	\N	\N	\N	\N
+499	1d621888-613a-4a15-b796-3c4120f51af2	2026-12-31	Férias	2026-11-29 22:18:23.109+00	\N	\N	\N	\N	\N	\N	\N
+500	094ba8bc-5b4a-41d6-8859-32c390f723ce	2026-12-23	Férias	2026-11-29 22:18:26.918+00	\N	\N	\N	\N	\N	\N	\N
+501	094ba8bc-5b4a-41d6-8859-32c390f723ce	2026-12-24	Férias	2026-11-29 22:18:27.995+00	\N	\N	\N	\N	\N	\N	\N
+502	094ba8bc-5b4a-41d6-8859-32c390f723ce	2026-12-25	Férias	2026-11-29 22:18:29.2+00	\N	\N	\N	\N	\N	\N	\N
+503	094ba8bc-5b4a-41d6-8859-32c390f723ce	2026-12-26	Férias	2026-11-29 22:18:30.333+00	\N	\N	\N	\N	\N	\N	\N
+504	094ba8bc-5b4a-41d6-8859-32c390f723ce	2026-12-27	Férias	2026-11-29 22:18:31.295+00	\N	\N	\N	\N	\N	\N	\N
+505	094ba8bc-5b4a-41d6-8859-32c390f723ce	2026-12-28	Férias	2026-11-29 22:18:32.889+00	\N	\N	\N	\N	\N	\N	\N
+506	094ba8bc-5b4a-41d6-8859-32c390f723ce	2026-12-29	Férias	2026-11-29 22:18:33.936+00	\N	\N	\N	\N	\N	\N	\N
+507	094ba8bc-5b4a-41d6-8859-32c390f723ce	2026-12-30	Férias	2026-11-29 22:18:35.453+00	\N	\N	\N	\N	\N	\N	\N
+1640	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-12-08	Folga Compensatória	2026-12-05 19:28:25.472+00	\N	\N	\N	\N	\N	\N	\N
+1656	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-12-07	Atraso	2026-12-08 14:30:25.328+00	\N	\N	\N	\N	\N	\N	\N
+1662	3e256b24-5324-4a89-b920-2ea6ca355527	2026-12-13	Atraso	2026-12-14 14:03:03.845+00	\N	\N	\N	\N	\N	\N	\N
+1668	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-12-19	Atraso	2026-12-21 14:22:10.87+00	\N	\N	\N	\N	\N	\N	\N
+508	094ba8bc-5b4a-41d6-8859-32c390f723ce	2026-12-31	Férias	2026-11-29 22:18:36.485+00	\N	\N	\N	\N	\N	\N	\N
+509	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-12-12	Falta Não Justificada	2026-11-29 22:18:59.08+00	\N	\N	\N	\N	\N	\N	\N
+510	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-12-13	Falta Não Justificada	2026-11-29 22:19:00.499+00	\N	\N	\N	\N	\N	\N	\N
+512	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2027-01-01	Férias	2026-11-29 22:19:14.502+00	\N	\N	\N	\N	\N	\N	\N
+513	3e256b24-5324-4a89-b920-2ea6ca355527	2027-01-01	Férias	2026-11-29 22:19:16.428+00	\N	\N	\N	\N	\N	\N	\N
+514	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2027-01-01	Férias	2026-11-29 22:19:17.822+00	\N	\N	\N	\N	\N	\N	\N
+515	1d621888-613a-4a15-b796-3c4120f51af2	2027-01-01	Férias	2026-11-29 22:19:19.131+00	\N	\N	\N	\N	\N	\N	\N
+516	094ba8bc-5b4a-41d6-8859-32c390f723ce	2027-01-01	Férias	2026-11-29 22:19:20.784+00	\N	\N	\N	\N	\N	\N	\N
+517	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-11-26	Trabalhado	2026-11-30 15:42:21.112+00	\N	\N	\N	\N	\N	\N	\N
+519	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-11-27	Atraso	2026-11-30 15:42:26.032+00	\N	\N	\N	\N	\N	\N	\N
+520	3e256b24-5324-4a89-b920-2ea6ca355527	2026-11-27	Atraso	2026-11-30 15:42:45.371+00	\N	\N	\N	\N	\N	\N	\N
+521	3e256b24-5324-4a89-b920-2ea6ca355527	2026-11-28	Atraso	2026-11-30 15:42:52.151+00	\N	\N	\N	\N	\N	\N	\N
+522	3e256b24-5324-4a89-b920-2ea6ca355527	2026-11-29	Atraso	2026-11-30 15:42:54.399+00	\N	\N	\N	\N	\N	\N	\N
+523	094ba8bc-5b4a-41d6-8859-32c390f723ce	2026-11-28	Atraso	2026-11-30 15:43:27.243+00	\N	\N	\N	\N	\N	\N	\N
+511	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-12-14	Folga Fixa Semanal	2026-12-01 20:36:53.878+00	\N	\N	\N	\N	\N	\N	\N
+525	3e256b24-5324-4a89-b920-2ea6ca355527	2026-12-01	Atraso	2026-12-02 13:02:28.355+00	\N	\N	\N	\N	\N	\N	\N
+526	094ba8bc-5b4a-41d6-8859-32c390f723ce	2026-12-05	Trabalhado	2026-12-03 12:43:01.468+00	\N	\N	\N	\N	\N	\N	\N
+528	3e256b24-5324-4a89-b920-2ea6ca355527	2026-12-02	Atraso	2026-12-03 13:36:48.328+00	\N	\N	\N	\N	\N	\N	\N
+529	094ba8bc-5b4a-41d6-8859-32c390f723ce	2026-12-02	Atraso	2026-12-03 13:36:56.825+00	\N	\N	\N	\N	\N	\N	\N
+530	094ba8bc-5b4a-41d6-8859-32c390f723ce	2026-11-30	Atestado	2026-12-04 12:16:52.541+00	\N	\N	\N	\N	\N	\N	\N
+531	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-12-03	Atraso	2026-12-04 13:18:06.719+00	\N	\N	\N	\N	\N	\N	\N
+532	1d621888-613a-4a15-b796-3c4120f51af2	2026-12-03	Atraso	2026-12-04 13:18:18.289+00	\N	\N	\N	\N	\N	\N	\N
+533	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-12-16	Trabalhado	2026-12-04 19:16:51.055+00	\N	\N	\N	\N	\N	\N	\N
+534	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-12-15	Folga Fixa Semanal	2026-12-04 19:16:56.702+00	\N	\N	\N	\N	\N	\N	\N
+535	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-12-17	Folga Fixa Semanal	2026-12-04 19:16:59.917+00	\N	\N	\N	\N	\N	\N	\N
+536	3e256b24-5324-4a89-b920-2ea6ca355527	2026-12-14	Folga Fixa Semanal	2026-12-04 19:18:09.041+00	\N	\N	\N	\N	\N	\N	\N
+537	3e256b24-5324-4a89-b920-2ea6ca355527	2026-12-16	Folga Fixa Semanal	2026-12-04 19:18:16.733+00	\N	\N	\N	\N	\N	\N	\N
+538	3e256b24-5324-4a89-b920-2ea6ca355527	2026-12-17	Trabalhado	2026-12-04 19:18:18.501+00	\N	\N	\N	\N	\N	\N	\N
+539	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-12-16	Folga Fixa Semanal	2026-12-04 19:19:06.957+00	\N	\N	\N	\N	\N	\N	\N
+540	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-12-18	Trabalhado	2026-12-04 19:19:09.229+00	\N	\N	\N	\N	\N	\N	\N
+541	094ba8bc-5b4a-41d6-8859-32c390f723ce	2026-12-01	Folga Fixa Semanal	2026-12-04 19:40:48.863+00	\N	\N	\N	\N	\N	\N	\N
+542	094ba8bc-5b4a-41d6-8859-32c390f723ce	2026-11-25	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+543	094ba8bc-5b4a-41d6-8859-32c390f723ce	2026-11-26	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+544	094ba8bc-5b4a-41d6-8859-32c390f723ce	2026-11-27	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+546	094ba8bc-5b4a-41d6-8859-32c390f723ce	2026-11-29	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+550	094ba8bc-5b4a-41d6-8859-32c390f723ce	2026-12-03	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+551	094ba8bc-5b4a-41d6-8859-32c390f723ce	2026-12-04	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+553	1d621888-613a-4a15-b796-3c4120f51af2	2026-01-02	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+554	1d621888-613a-4a15-b796-3c4120f51af2	2026-01-03	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+555	1d621888-613a-4a15-b796-3c4120f51af2	2026-01-04	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+556	1d621888-613a-4a15-b796-3c4120f51af2	2026-01-05	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+557	1d621888-613a-4a15-b796-3c4120f51af2	2026-01-06	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+558	1d621888-613a-4a15-b796-3c4120f51af2	2026-01-07	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+559	1d621888-613a-4a15-b796-3c4120f51af2	2026-01-08	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+560	1d621888-613a-4a15-b796-3c4120f51af2	2026-01-09	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+561	1d621888-613a-4a15-b796-3c4120f51af2	2026-01-10	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+562	1d621888-613a-4a15-b796-3c4120f51af2	2026-01-11	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+563	1d621888-613a-4a15-b796-3c4120f51af2	2026-01-12	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+564	1d621888-613a-4a15-b796-3c4120f51af2	2026-01-13	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+565	1d621888-613a-4a15-b796-3c4120f51af2	2026-01-14	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+566	1d621888-613a-4a15-b796-3c4120f51af2	2026-01-15	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+567	1d621888-613a-4a15-b796-3c4120f51af2	2026-01-16	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+568	1d621888-613a-4a15-b796-3c4120f51af2	2026-01-17	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+569	1d621888-613a-4a15-b796-3c4120f51af2	2026-01-18	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+570	1d621888-613a-4a15-b796-3c4120f51af2	2026-01-19	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+571	1d621888-613a-4a15-b796-3c4120f51af2	2026-01-20	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+572	1d621888-613a-4a15-b796-3c4120f51af2	2026-01-21	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+573	1d621888-613a-4a15-b796-3c4120f51af2	2026-01-22	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+574	1d621888-613a-4a15-b796-3c4120f51af2	2026-01-23	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+575	1d621888-613a-4a15-b796-3c4120f51af2	2026-01-24	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+576	1d621888-613a-4a15-b796-3c4120f51af2	2026-01-25	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+577	1d621888-613a-4a15-b796-3c4120f51af2	2026-01-26	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+578	1d621888-613a-4a15-b796-3c4120f51af2	2026-01-27	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+579	1d621888-613a-4a15-b796-3c4120f51af2	2026-01-28	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+580	1d621888-613a-4a15-b796-3c4120f51af2	2026-01-29	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+581	1d621888-613a-4a15-b796-3c4120f51af2	2026-01-30	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+582	1d621888-613a-4a15-b796-3c4120f51af2	2026-01-31	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+583	1d621888-613a-4a15-b796-3c4120f51af2	2026-02-01	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+584	1d621888-613a-4a15-b796-3c4120f51af2	2026-02-02	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+585	1d621888-613a-4a15-b796-3c4120f51af2	2026-02-03	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+586	1d621888-613a-4a15-b796-3c4120f51af2	2026-02-04	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+587	1d621888-613a-4a15-b796-3c4120f51af2	2026-02-05	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+588	1d621888-613a-4a15-b796-3c4120f51af2	2026-02-06	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+589	1d621888-613a-4a15-b796-3c4120f51af2	2026-02-07	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+590	1d621888-613a-4a15-b796-3c4120f51af2	2026-02-08	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+591	1d621888-613a-4a15-b796-3c4120f51af2	2026-02-09	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+592	1d621888-613a-4a15-b796-3c4120f51af2	2026-02-10	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+593	1d621888-613a-4a15-b796-3c4120f51af2	2026-02-11	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+594	1d621888-613a-4a15-b796-3c4120f51af2	2026-02-12	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+595	1d621888-613a-4a15-b796-3c4120f51af2	2026-02-13	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+596	1d621888-613a-4a15-b796-3c4120f51af2	2026-02-14	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+597	1d621888-613a-4a15-b796-3c4120f51af2	2026-02-15	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+600	1d621888-613a-4a15-b796-3c4120f51af2	2026-02-18	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+601	1d621888-613a-4a15-b796-3c4120f51af2	2026-02-19	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+602	1d621888-613a-4a15-b796-3c4120f51af2	2026-02-20	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+603	1d621888-613a-4a15-b796-3c4120f51af2	2026-02-21	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+604	1d621888-613a-4a15-b796-3c4120f51af2	2026-02-22	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+605	1d621888-613a-4a15-b796-3c4120f51af2	2026-02-23	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+606	1d621888-613a-4a15-b796-3c4120f51af2	2026-02-24	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+607	1d621888-613a-4a15-b796-3c4120f51af2	2026-02-25	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+608	1d621888-613a-4a15-b796-3c4120f51af2	2026-02-26	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+609	1d621888-613a-4a15-b796-3c4120f51af2	2026-02-27	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+610	1d621888-613a-4a15-b796-3c4120f51af2	2026-02-28	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+611	1d621888-613a-4a15-b796-3c4120f51af2	2026-03-01	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+612	1d621888-613a-4a15-b796-3c4120f51af2	2026-03-02	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+613	1d621888-613a-4a15-b796-3c4120f51af2	2026-03-03	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+614	1d621888-613a-4a15-b796-3c4120f51af2	2026-03-04	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+615	1d621888-613a-4a15-b796-3c4120f51af2	2026-03-05	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+616	1d621888-613a-4a15-b796-3c4120f51af2	2026-03-06	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+617	1d621888-613a-4a15-b796-3c4120f51af2	2026-03-07	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1650	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-12-05	Atraso	2026-12-07 14:53:18.67+00	\N	\N	\N	\N	\N	\N	\N
+1657	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-12-08	Atraso	2026-12-09 13:03:09.653+00	\N	\N	\N	\N	\N	\N	\N
+1663	1d621888-613a-4a15-b796-3c4120f51af2	2026-12-11	Atraso	2026-12-14 14:03:26.222+00	\N	\N	\N	\N	\N	\N	\N
+618	1d621888-613a-4a15-b796-3c4120f51af2	2026-03-08	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+619	1d621888-613a-4a15-b796-3c4120f51af2	2026-03-09	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+620	1d621888-613a-4a15-b796-3c4120f51af2	2026-03-10	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+621	1d621888-613a-4a15-b796-3c4120f51af2	2026-03-11	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+622	1d621888-613a-4a15-b796-3c4120f51af2	2026-03-12	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+623	1d621888-613a-4a15-b796-3c4120f51af2	2026-03-13	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+624	1d621888-613a-4a15-b796-3c4120f51af2	2026-03-14	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+625	1d621888-613a-4a15-b796-3c4120f51af2	2026-03-15	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+626	1d621888-613a-4a15-b796-3c4120f51af2	2026-03-16	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+627	1d621888-613a-4a15-b796-3c4120f51af2	2026-03-17	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+628	1d621888-613a-4a15-b796-3c4120f51af2	2026-03-18	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+629	1d621888-613a-4a15-b796-3c4120f51af2	2026-03-19	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+630	1d621888-613a-4a15-b796-3c4120f51af2	2026-03-20	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+631	1d621888-613a-4a15-b796-3c4120f51af2	2026-03-21	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+632	1d621888-613a-4a15-b796-3c4120f51af2	2026-03-22	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+633	1d621888-613a-4a15-b796-3c4120f51af2	2026-03-23	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+634	1d621888-613a-4a15-b796-3c4120f51af2	2026-03-24	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+635	1d621888-613a-4a15-b796-3c4120f51af2	2026-03-25	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+636	1d621888-613a-4a15-b796-3c4120f51af2	2026-03-26	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+637	1d621888-613a-4a15-b796-3c4120f51af2	2026-03-27	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+638	1d621888-613a-4a15-b796-3c4120f51af2	2026-03-28	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+639	1d621888-613a-4a15-b796-3c4120f51af2	2026-03-29	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+640	1d621888-613a-4a15-b796-3c4120f51af2	2026-03-30	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+641	1d621888-613a-4a15-b796-3c4120f51af2	2026-03-31	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+642	1d621888-613a-4a15-b796-3c4120f51af2	2026-04-01	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+643	1d621888-613a-4a15-b796-3c4120f51af2	2026-04-02	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+645	1d621888-613a-4a15-b796-3c4120f51af2	2026-04-04	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+646	1d621888-613a-4a15-b796-3c4120f51af2	2026-04-05	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+647	1d621888-613a-4a15-b796-3c4120f51af2	2026-04-06	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+648	1d621888-613a-4a15-b796-3c4120f51af2	2026-04-07	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+649	1d621888-613a-4a15-b796-3c4120f51af2	2026-04-08	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+650	1d621888-613a-4a15-b796-3c4120f51af2	2026-04-09	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+651	1d621888-613a-4a15-b796-3c4120f51af2	2026-04-10	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+652	1d621888-613a-4a15-b796-3c4120f51af2	2026-04-11	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+653	1d621888-613a-4a15-b796-3c4120f51af2	2026-04-12	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+654	1d621888-613a-4a15-b796-3c4120f51af2	2026-04-13	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+655	1d621888-613a-4a15-b796-3c4120f51af2	2026-04-14	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+656	1d621888-613a-4a15-b796-3c4120f51af2	2026-04-15	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+657	1d621888-613a-4a15-b796-3c4120f51af2	2026-04-16	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+658	1d621888-613a-4a15-b796-3c4120f51af2	2026-04-17	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+659	1d621888-613a-4a15-b796-3c4120f51af2	2026-04-18	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+660	1d621888-613a-4a15-b796-3c4120f51af2	2026-04-19	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+662	1d621888-613a-4a15-b796-3c4120f51af2	2026-04-21	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+663	1d621888-613a-4a15-b796-3c4120f51af2	2026-04-22	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+664	1d621888-613a-4a15-b796-3c4120f51af2	2026-04-23	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+665	1d621888-613a-4a15-b796-3c4120f51af2	2026-04-24	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+666	1d621888-613a-4a15-b796-3c4120f51af2	2026-04-25	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+667	1d621888-613a-4a15-b796-3c4120f51af2	2026-04-26	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+668	1d621888-613a-4a15-b796-3c4120f51af2	2026-04-27	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+670	1d621888-613a-4a15-b796-3c4120f51af2	2026-04-29	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+671	1d621888-613a-4a15-b796-3c4120f51af2	2026-04-30	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+673	1d621888-613a-4a15-b796-3c4120f51af2	2026-05-02	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+674	1d621888-613a-4a15-b796-3c4120f51af2	2026-05-03	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+675	1d621888-613a-4a15-b796-3c4120f51af2	2026-05-04	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+676	1d621888-613a-4a15-b796-3c4120f51af2	2026-05-05	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+677	1d621888-613a-4a15-b796-3c4120f51af2	2026-05-06	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+678	1d621888-613a-4a15-b796-3c4120f51af2	2026-05-07	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+679	1d621888-613a-4a15-b796-3c4120f51af2	2026-05-08	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+680	1d621888-613a-4a15-b796-3c4120f51af2	2026-05-09	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+681	1d621888-613a-4a15-b796-3c4120f51af2	2026-05-10	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+682	1d621888-613a-4a15-b796-3c4120f51af2	2026-05-11	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+684	1d621888-613a-4a15-b796-3c4120f51af2	2026-05-13	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+685	1d621888-613a-4a15-b796-3c4120f51af2	2026-05-14	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+687	1d621888-613a-4a15-b796-3c4120f51af2	2026-05-16	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+688	1d621888-613a-4a15-b796-3c4120f51af2	2026-05-17	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+690	1d621888-613a-4a15-b796-3c4120f51af2	2026-05-19	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+691	1d621888-613a-4a15-b796-3c4120f51af2	2026-05-20	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+692	1d621888-613a-4a15-b796-3c4120f51af2	2026-05-21	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+693	1d621888-613a-4a15-b796-3c4120f51af2	2026-05-22	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+694	1d621888-613a-4a15-b796-3c4120f51af2	2026-05-23	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+695	1d621888-613a-4a15-b796-3c4120f51af2	2026-05-24	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+696	1d621888-613a-4a15-b796-3c4120f51af2	2026-05-25	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+697	1d621888-613a-4a15-b796-3c4120f51af2	2026-05-26	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+698	1d621888-613a-4a15-b796-3c4120f51af2	2026-05-27	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+699	1d621888-613a-4a15-b796-3c4120f51af2	2026-05-28	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+700	1d621888-613a-4a15-b796-3c4120f51af2	2026-05-29	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+701	1d621888-613a-4a15-b796-3c4120f51af2	2026-05-30	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+702	1d621888-613a-4a15-b796-3c4120f51af2	2026-05-31	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+703	1d621888-613a-4a15-b796-3c4120f51af2	2026-06-01	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+704	1d621888-613a-4a15-b796-3c4120f51af2	2026-06-02	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+705	1d621888-613a-4a15-b796-3c4120f51af2	2026-06-03	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+706	1d621888-613a-4a15-b796-3c4120f51af2	2026-06-04	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+708	1d621888-613a-4a15-b796-3c4120f51af2	2026-06-06	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+709	1d621888-613a-4a15-b796-3c4120f51af2	2026-06-07	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+710	1d621888-613a-4a15-b796-3c4120f51af2	2026-06-08	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+711	1d621888-613a-4a15-b796-3c4120f51af2	2026-06-09	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+712	1d621888-613a-4a15-b796-3c4120f51af2	2026-06-10	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+713	1d621888-613a-4a15-b796-3c4120f51af2	2026-06-11	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+714	1d621888-613a-4a15-b796-3c4120f51af2	2026-06-12	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+715	1d621888-613a-4a15-b796-3c4120f51af2	2026-06-13	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+716	1d621888-613a-4a15-b796-3c4120f51af2	2026-06-14	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+717	1d621888-613a-4a15-b796-3c4120f51af2	2026-06-15	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+718	1d621888-613a-4a15-b796-3c4120f51af2	2026-06-16	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+719	1d621888-613a-4a15-b796-3c4120f51af2	2026-06-17	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+720	1d621888-613a-4a15-b796-3c4120f51af2	2026-06-18	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+721	1d621888-613a-4a15-b796-3c4120f51af2	2026-06-19	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+722	1d621888-613a-4a15-b796-3c4120f51af2	2026-06-20	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+723	1d621888-613a-4a15-b796-3c4120f51af2	2026-06-21	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+724	1d621888-613a-4a15-b796-3c4120f51af2	2026-06-22	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+725	1d621888-613a-4a15-b796-3c4120f51af2	2026-06-23	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+727	1d621888-613a-4a15-b796-3c4120f51af2	2026-06-25	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+728	1d621888-613a-4a15-b796-3c4120f51af2	2026-06-26	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+729	1d621888-613a-4a15-b796-3c4120f51af2	2026-06-27	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+730	1d621888-613a-4a15-b796-3c4120f51af2	2026-06-28	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+731	1d621888-613a-4a15-b796-3c4120f51af2	2026-06-29	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+732	1d621888-613a-4a15-b796-3c4120f51af2	2026-06-30	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+733	1d621888-613a-4a15-b796-3c4120f51af2	2026-07-01	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+734	1d621888-613a-4a15-b796-3c4120f51af2	2026-07-02	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+735	1d621888-613a-4a15-b796-3c4120f51af2	2026-07-03	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+736	1d621888-613a-4a15-b796-3c4120f51af2	2026-07-04	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+737	1d621888-613a-4a15-b796-3c4120f51af2	2026-07-05	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+738	1d621888-613a-4a15-b796-3c4120f51af2	2026-07-06	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+739	1d621888-613a-4a15-b796-3c4120f51af2	2026-07-07	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+740	1d621888-613a-4a15-b796-3c4120f51af2	2026-07-08	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+741	1d621888-613a-4a15-b796-3c4120f51af2	2026-07-09	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+742	1d621888-613a-4a15-b796-3c4120f51af2	2026-07-10	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+743	1d621888-613a-4a15-b796-3c4120f51af2	2026-07-11	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+744	1d621888-613a-4a15-b796-3c4120f51af2	2026-07-12	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+745	1d621888-613a-4a15-b796-3c4120f51af2	2026-07-13	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+746	1d621888-613a-4a15-b796-3c4120f51af2	2026-07-14	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+747	1d621888-613a-4a15-b796-3c4120f51af2	2026-07-15	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+749	1d621888-613a-4a15-b796-3c4120f51af2	2026-07-17	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+750	1d621888-613a-4a15-b796-3c4120f51af2	2026-07-18	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+751	1d621888-613a-4a15-b796-3c4120f51af2	2026-07-19	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+752	1d621888-613a-4a15-b796-3c4120f51af2	2026-07-20	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+753	1d621888-613a-4a15-b796-3c4120f51af2	2026-07-21	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+754	1d621888-613a-4a15-b796-3c4120f51af2	2026-07-22	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+755	1d621888-613a-4a15-b796-3c4120f51af2	2026-07-23	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+756	1d621888-613a-4a15-b796-3c4120f51af2	2026-07-24	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+757	1d621888-613a-4a15-b796-3c4120f51af2	2026-07-25	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+758	1d621888-613a-4a15-b796-3c4120f51af2	2026-07-26	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+759	1d621888-613a-4a15-b796-3c4120f51af2	2026-07-27	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+760	1d621888-613a-4a15-b796-3c4120f51af2	2026-07-28	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+761	1d621888-613a-4a15-b796-3c4120f51af2	2026-07-29	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+762	1d621888-613a-4a15-b796-3c4120f51af2	2026-07-30	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+763	1d621888-613a-4a15-b796-3c4120f51af2	2026-07-31	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+764	1d621888-613a-4a15-b796-3c4120f51af2	2026-08-01	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+765	1d621888-613a-4a15-b796-3c4120f51af2	2026-08-02	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+768	1d621888-613a-4a15-b796-3c4120f51af2	2026-08-05	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+769	1d621888-613a-4a15-b796-3c4120f51af2	2026-08-06	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+770	1d621888-613a-4a15-b796-3c4120f51af2	2026-08-07	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+771	1d621888-613a-4a15-b796-3c4120f51af2	2026-08-08	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+772	1d621888-613a-4a15-b796-3c4120f51af2	2026-08-09	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+773	1d621888-613a-4a15-b796-3c4120f51af2	2026-08-10	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+774	1d621888-613a-4a15-b796-3c4120f51af2	2026-08-11	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+775	1d621888-613a-4a15-b796-3c4120f51af2	2026-08-12	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+776	1d621888-613a-4a15-b796-3c4120f51af2	2026-08-13	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+777	1d621888-613a-4a15-b796-3c4120f51af2	2026-08-14	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+778	1d621888-613a-4a15-b796-3c4120f51af2	2026-08-15	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+779	1d621888-613a-4a15-b796-3c4120f51af2	2026-08-16	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+780	1d621888-613a-4a15-b796-3c4120f51af2	2026-08-17	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+781	1d621888-613a-4a15-b796-3c4120f51af2	2026-08-18	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+782	1d621888-613a-4a15-b796-3c4120f51af2	2026-08-19	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+783	1d621888-613a-4a15-b796-3c4120f51af2	2026-08-20	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+784	1d621888-613a-4a15-b796-3c4120f51af2	2026-08-21	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+785	1d621888-613a-4a15-b796-3c4120f51af2	2026-08-22	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+786	1d621888-613a-4a15-b796-3c4120f51af2	2026-08-23	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+787	1d621888-613a-4a15-b796-3c4120f51af2	2026-08-24	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+788	1d621888-613a-4a15-b796-3c4120f51af2	2026-08-25	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+789	1d621888-613a-4a15-b796-3c4120f51af2	2026-08-26	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+790	1d621888-613a-4a15-b796-3c4120f51af2	2026-08-27	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+791	1d621888-613a-4a15-b796-3c4120f51af2	2026-08-28	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+792	1d621888-613a-4a15-b796-3c4120f51af2	2026-08-29	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+793	1d621888-613a-4a15-b796-3c4120f51af2	2026-08-30	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+794	1d621888-613a-4a15-b796-3c4120f51af2	2026-08-31	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+795	1d621888-613a-4a15-b796-3c4120f51af2	2026-09-01	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+797	1d621888-613a-4a15-b796-3c4120f51af2	2026-09-03	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+798	1d621888-613a-4a15-b796-3c4120f51af2	2026-09-04	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+799	1d621888-613a-4a15-b796-3c4120f51af2	2026-09-05	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+800	1d621888-613a-4a15-b796-3c4120f51af2	2026-09-06	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+804	1d621888-613a-4a15-b796-3c4120f51af2	2026-09-10	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+805	1d621888-613a-4a15-b796-3c4120f51af2	2026-09-11	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+806	1d621888-613a-4a15-b796-3c4120f51af2	2026-09-12	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+807	1d621888-613a-4a15-b796-3c4120f51af2	2026-09-13	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+808	1d621888-613a-4a15-b796-3c4120f51af2	2026-09-14	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+809	1d621888-613a-4a15-b796-3c4120f51af2	2026-09-15	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+810	1d621888-613a-4a15-b796-3c4120f51af2	2026-09-16	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+811	1d621888-613a-4a15-b796-3c4120f51af2	2026-09-17	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+812	1d621888-613a-4a15-b796-3c4120f51af2	2026-09-18	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+813	1d621888-613a-4a15-b796-3c4120f51af2	2026-09-19	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+814	1d621888-613a-4a15-b796-3c4120f51af2	2026-09-20	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+815	1d621888-613a-4a15-b796-3c4120f51af2	2026-09-21	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+816	1d621888-613a-4a15-b796-3c4120f51af2	2026-09-22	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+817	1d621888-613a-4a15-b796-3c4120f51af2	2026-09-23	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+818	1d621888-613a-4a15-b796-3c4120f51af2	2026-09-24	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+820	1d621888-613a-4a15-b796-3c4120f51af2	2026-09-26	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+821	1d621888-613a-4a15-b796-3c4120f51af2	2026-09-27	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+822	1d621888-613a-4a15-b796-3c4120f51af2	2026-09-28	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+824	1d621888-613a-4a15-b796-3c4120f51af2	2026-09-30	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+825	1d621888-613a-4a15-b796-3c4120f51af2	2026-10-01	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+826	1d621888-613a-4a15-b796-3c4120f51af2	2026-10-02	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+828	1d621888-613a-4a15-b796-3c4120f51af2	2026-10-04	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+829	1d621888-613a-4a15-b796-3c4120f51af2	2026-10-05	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+831	1d621888-613a-4a15-b796-3c4120f51af2	2026-10-07	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+832	1d621888-613a-4a15-b796-3c4120f51af2	2026-10-08	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+833	1d621888-613a-4a15-b796-3c4120f51af2	2026-10-09	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+834	1d621888-613a-4a15-b796-3c4120f51af2	2026-10-10	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+835	1d621888-613a-4a15-b796-3c4120f51af2	2026-10-11	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+837	1d621888-613a-4a15-b796-3c4120f51af2	2026-10-13	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+838	1d621888-613a-4a15-b796-3c4120f51af2	2026-10-14	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+839	1d621888-613a-4a15-b796-3c4120f51af2	2026-10-15	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+841	1d621888-613a-4a15-b796-3c4120f51af2	2026-10-17	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+842	1d621888-613a-4a15-b796-3c4120f51af2	2026-10-18	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+843	1d621888-613a-4a15-b796-3c4120f51af2	2026-10-19	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+844	1d621888-613a-4a15-b796-3c4120f51af2	2026-10-20	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+845	1d621888-613a-4a15-b796-3c4120f51af2	2026-10-21	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+846	1d621888-613a-4a15-b796-3c4120f51af2	2026-10-22	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+847	1d621888-613a-4a15-b796-3c4120f51af2	2026-10-23	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+848	1d621888-613a-4a15-b796-3c4120f51af2	2026-10-24	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+849	1d621888-613a-4a15-b796-3c4120f51af2	2026-10-25	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+850	1d621888-613a-4a15-b796-3c4120f51af2	2026-10-26	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+851	1d621888-613a-4a15-b796-3c4120f51af2	2026-10-27	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+852	1d621888-613a-4a15-b796-3c4120f51af2	2026-10-28	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+853	1d621888-613a-4a15-b796-3c4120f51af2	2026-10-29	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+854	1d621888-613a-4a15-b796-3c4120f51af2	2026-10-30	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+855	1d621888-613a-4a15-b796-3c4120f51af2	2026-10-31	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+856	1d621888-613a-4a15-b796-3c4120f51af2	2026-11-01	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+859	1d621888-613a-4a15-b796-3c4120f51af2	2026-11-04	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+860	1d621888-613a-4a15-b796-3c4120f51af2	2026-11-05	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+861	1d621888-613a-4a15-b796-3c4120f51af2	2026-11-06	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+862	1d621888-613a-4a15-b796-3c4120f51af2	2026-11-07	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+863	1d621888-613a-4a15-b796-3c4120f51af2	2026-11-08	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+864	1d621888-613a-4a15-b796-3c4120f51af2	2026-11-09	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+866	1d621888-613a-4a15-b796-3c4120f51af2	2026-11-11	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+867	1d621888-613a-4a15-b796-3c4120f51af2	2026-11-12	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+868	1d621888-613a-4a15-b796-3c4120f51af2	2026-11-13	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+869	1d621888-613a-4a15-b796-3c4120f51af2	2026-11-14	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+870	1d621888-613a-4a15-b796-3c4120f51af2	2026-11-15	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+871	1d621888-613a-4a15-b796-3c4120f51af2	2026-11-16	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+872	1d621888-613a-4a15-b796-3c4120f51af2	2026-11-17	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+873	1d621888-613a-4a15-b796-3c4120f51af2	2026-11-18	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+876	1d621888-613a-4a15-b796-3c4120f51af2	2026-11-21	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+877	1d621888-613a-4a15-b796-3c4120f51af2	2026-11-22	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+878	1d621888-613a-4a15-b796-3c4120f51af2	2026-11-23	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+879	1d621888-613a-4a15-b796-3c4120f51af2	2026-11-24	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+880	1d621888-613a-4a15-b796-3c4120f51af2	2026-11-25	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+882	1d621888-613a-4a15-b796-3c4120f51af2	2026-11-27	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+883	1d621888-613a-4a15-b796-3c4120f51af2	2026-11-28	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+884	1d621888-613a-4a15-b796-3c4120f51af2	2026-11-29	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+885	1d621888-613a-4a15-b796-3c4120f51af2	2026-11-30	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+886	1d621888-613a-4a15-b796-3c4120f51af2	2026-12-01	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+887	1d621888-613a-4a15-b796-3c4120f51af2	2026-12-02	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+889	1d621888-613a-4a15-b796-3c4120f51af2	2026-12-04	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+891	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-01-02	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+892	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-01-03	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+893	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-01-04	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+894	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-01-05	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+895	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-01-06	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+896	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-01-07	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+897	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-01-08	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+898	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-01-09	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+899	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-01-10	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+900	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-01-11	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+901	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-01-12	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+902	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-01-13	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+903	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-01-14	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+904	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-01-15	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+905	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-01-16	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+906	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-01-17	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+907	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-01-18	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+908	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-01-19	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+909	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-01-20	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+910	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-01-21	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+911	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-01-22	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+912	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-01-23	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+913	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-01-24	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+914	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-01-25	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+915	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-01-26	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+916	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-01-27	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+917	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-01-28	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+918	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-01-29	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+919	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-01-30	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+920	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-01-31	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+921	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-02-01	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+922	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-02-02	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+923	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-02-03	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+924	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-02-04	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+925	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-02-05	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+926	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-02-06	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+927	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-02-07	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+928	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-02-08	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+929	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-02-09	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+930	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-02-10	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+932	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-02-12	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+933	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-02-13	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+938	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-02-18	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+939	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-02-19	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+940	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-02-20	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+941	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-02-21	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+942	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-02-22	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+943	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-02-23	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+944	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-02-24	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+945	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-02-25	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+946	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-02-26	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+947	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-02-27	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+948	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-02-28	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+949	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-03-01	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+950	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-03-02	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+951	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-03-03	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+952	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-03-04	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+953	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-03-05	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+954	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-03-06	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+955	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-03-07	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+956	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-03-08	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+957	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-03-09	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+958	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-03-10	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+959	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-03-11	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+960	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-03-12	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+961	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-03-13	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+962	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-03-14	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+964	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-03-16	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+965	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-03-17	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+966	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-03-18	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+967	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-03-19	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+968	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-03-20	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+969	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-03-21	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+970	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-03-22	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+971	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-03-23	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+972	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-03-24	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+973	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-03-25	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+974	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-03-26	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+975	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-03-27	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+976	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-03-28	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+977	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-03-29	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+978	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-03-30	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+979	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-03-31	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+980	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-04-01	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+981	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-04-02	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+982	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-04-03	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+983	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-04-04	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+984	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-04-05	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+985	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-04-06	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+986	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-04-07	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+987	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-04-08	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+988	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-04-09	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+989	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-04-10	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+991	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-04-12	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+992	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-04-13	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+993	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-04-14	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+994	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-04-15	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+995	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-04-16	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+996	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-04-17	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+997	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-04-18	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+998	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-04-19	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+999	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-04-20	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1000	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-04-21	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1002	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-04-23	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1006	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-04-27	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1007	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-04-28	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1008	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-04-29	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1009	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-04-30	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1010	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-05-01	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1011	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-05-02	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1012	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-05-03	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1013	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-05-04	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1014	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-05-05	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1015	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-05-06	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1016	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-05-07	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1017	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-05-08	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1018	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-05-09	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1020	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-05-11	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1021	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-05-12	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1022	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-05-13	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1023	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-05-14	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1024	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-05-15	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1025	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-05-16	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1026	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-05-17	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1028	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-05-19	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1029	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-05-20	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1031	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-05-22	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1032	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-05-23	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1033	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-05-24	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1034	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-05-25	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1035	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-05-26	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1036	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-05-27	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1037	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-05-28	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1038	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-05-29	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1039	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-05-30	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1040	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-05-31	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1041	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-06-01	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1043	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-06-03	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1044	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-06-04	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1047	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-06-07	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1050	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-06-10	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1066	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-06-26	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1067	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-06-27	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1068	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-06-28	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1069	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-06-29	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1071	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-07-01	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1072	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-07-02	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1073	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-07-03	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1076	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-07-06	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1077	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-07-07	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1078	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-07-08	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1079	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-07-09	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1080	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-07-10	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1081	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-07-11	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1082	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-07-12	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1083	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-07-13	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1084	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-07-14	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1085	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-07-15	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1086	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-07-16	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1087	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-07-17	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1088	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-07-18	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1089	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-07-19	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1090	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-07-20	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1091	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-07-21	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1092	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-07-22	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1095	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-07-25	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1096	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-07-26	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1097	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-07-27	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1098	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-07-28	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1099	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-07-29	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1101	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-07-31	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1102	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-08-01	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1103	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-08-02	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1104	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-08-03	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1105	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-08-04	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1106	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-08-05	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1107	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-08-06	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1108	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-08-07	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1109	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-08-08	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1112	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-08-11	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1113	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-08-12	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1114	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-08-13	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1116	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-08-15	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1117	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-08-16	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1118	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-08-17	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1119	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-08-18	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1120	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-08-19	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1121	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-08-20	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1122	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-08-21	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1125	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-08-24	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1127	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-08-26	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1128	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-08-27	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1129	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-08-28	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1130	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-08-29	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1131	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-08-30	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1132	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-08-31	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1133	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-09-01	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1134	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-09-02	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1135	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-09-03	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1136	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-09-04	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1138	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-09-06	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1139	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-09-07	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1140	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-09-08	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1141	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-09-09	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1146	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-09-14	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1148	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-09-16	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1149	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-09-17	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1150	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-09-18	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1151	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-09-19	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1152	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-09-20	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1153	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-09-21	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1154	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-09-22	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1155	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-09-23	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1156	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-09-24	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1157	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-09-25	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1158	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-09-26	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1159	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-09-27	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1160	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-09-28	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1161	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-09-29	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1162	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-09-30	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1164	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-10-02	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1165	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-10-03	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1168	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-10-06	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1169	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-10-07	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1170	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-10-08	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1171	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-10-09	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1174	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-10-12	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1175	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-10-13	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1176	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-10-14	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1177	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-10-15	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1178	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-10-16	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1179	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-10-17	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1180	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-10-18	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1181	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-10-19	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1182	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-10-20	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1183	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-10-21	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1184	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-10-22	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1185	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-10-23	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1186	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-10-24	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1188	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-10-26	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1189	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-10-27	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1190	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-10-28	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1192	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-10-30	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1195	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-11-02	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1197	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-11-04	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1202	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-11-09	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1203	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-11-10	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1204	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-11-11	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1205	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-11-12	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1206	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-11-13	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1208	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-11-15	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1209	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-11-16	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1211	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-11-18	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1212	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-11-19	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1213	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-11-20	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1215	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-11-22	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1216	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-11-23	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1217	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-11-24	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1218	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-11-25	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1222	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-11-29	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1223	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-11-30	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1224	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-12-01	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1225	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-12-02	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1228	3e256b24-5324-4a89-b920-2ea6ca355527	2026-10-15	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1229	3e256b24-5324-4a89-b920-2ea6ca355527	2026-10-16	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1231	3e256b24-5324-4a89-b920-2ea6ca355527	2026-10-18	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1232	3e256b24-5324-4a89-b920-2ea6ca355527	2026-10-19	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1234	3e256b24-5324-4a89-b920-2ea6ca355527	2026-10-21	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1235	3e256b24-5324-4a89-b920-2ea6ca355527	2026-10-22	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1236	3e256b24-5324-4a89-b920-2ea6ca355527	2026-10-23	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1238	3e256b24-5324-4a89-b920-2ea6ca355527	2026-10-25	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1242	3e256b24-5324-4a89-b920-2ea6ca355527	2026-10-29	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1243	3e256b24-5324-4a89-b920-2ea6ca355527	2026-10-30	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1244	3e256b24-5324-4a89-b920-2ea6ca355527	2026-10-31	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1246	3e256b24-5324-4a89-b920-2ea6ca355527	2026-11-02	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1247	3e256b24-5324-4a89-b920-2ea6ca355527	2026-11-03	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1248	3e256b24-5324-4a89-b920-2ea6ca355527	2026-11-04	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1249	3e256b24-5324-4a89-b920-2ea6ca355527	2026-11-05	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1250	3e256b24-5324-4a89-b920-2ea6ca355527	2026-11-06	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1253	3e256b24-5324-4a89-b920-2ea6ca355527	2026-11-09	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1255	3e256b24-5324-4a89-b920-2ea6ca355527	2026-11-11	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1256	3e256b24-5324-4a89-b920-2ea6ca355527	2026-11-12	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1257	3e256b24-5324-4a89-b920-2ea6ca355527	2026-11-13	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1262	3e256b24-5324-4a89-b920-2ea6ca355527	2026-11-18	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1263	3e256b24-5324-4a89-b920-2ea6ca355527	2026-11-19	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1264	3e256b24-5324-4a89-b920-2ea6ca355527	2026-11-20	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1268	3e256b24-5324-4a89-b920-2ea6ca355527	2026-11-24	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1269	3e256b24-5324-4a89-b920-2ea6ca355527	2026-11-25	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1270	3e256b24-5324-4a89-b920-2ea6ca355527	2026-11-26	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1274	3e256b24-5324-4a89-b920-2ea6ca355527	2026-11-30	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1277	3e256b24-5324-4a89-b920-2ea6ca355527	2026-12-03	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1280	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-02-13	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1281	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-02-14	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1282	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-02-15	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1283	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-02-16	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1284	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-02-17	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1285	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-02-18	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1286	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-02-19	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1287	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-02-20	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1288	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-02-21	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1289	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-02-22	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1290	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-02-23	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1291	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-02-24	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1292	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-02-25	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1293	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-02-26	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1294	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-02-27	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1295	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-02-28	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1296	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-03-01	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1297	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-03-02	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1298	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-03-03	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1299	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-03-04	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1300	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-03-05	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1301	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-03-06	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1302	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-03-07	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1304	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-03-09	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1305	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-03-10	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1306	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-03-11	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1307	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-03-12	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1308	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-03-13	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1309	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-03-14	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1310	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-03-15	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1311	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-03-16	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1312	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-03-17	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1313	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-03-18	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1314	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-03-19	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1315	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-03-20	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1316	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-03-21	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1317	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-03-22	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1318	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-03-23	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1319	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-03-24	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1320	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-03-25	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1321	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-03-26	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1322	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-03-27	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1323	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-03-28	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1324	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-03-29	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1325	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-03-30	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1326	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-03-31	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1327	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-04-01	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1328	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-04-02	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1329	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-04-03	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1330	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-04-04	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1331	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-04-05	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1332	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-04-06	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1333	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-04-07	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1334	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-04-08	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1335	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-04-09	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1336	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-04-10	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1337	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-04-11	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1339	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-04-13	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1340	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-04-14	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1341	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-04-15	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1342	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-04-16	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1343	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-04-17	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1344	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-04-18	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1345	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-04-19	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1346	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-04-20	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1347	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-04-21	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1348	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-04-22	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1349	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-04-23	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1350	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-04-24	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1351	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-04-25	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1352	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-04-26	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1353	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-04-27	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1354	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-04-28	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1355	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-04-29	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1357	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-05-01	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1358	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-05-02	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1360	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-05-04	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1361	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-05-05	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1362	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-05-06	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1363	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-05-07	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1364	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-05-08	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1365	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-05-09	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1366	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-05-10	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1367	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-05-11	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1368	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-05-12	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1369	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-05-13	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1370	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-05-14	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1372	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-05-16	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1373	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-05-17	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1374	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-05-18	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1375	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-05-19	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1376	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-05-20	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1377	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-05-21	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1378	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-05-22	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1379	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-05-23	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1380	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-05-24	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1381	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-05-25	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1382	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-05-26	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1384	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-05-28	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1385	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-05-29	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1386	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-05-30	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1387	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-05-31	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1388	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-06-01	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1390	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-06-03	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1391	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-06-04	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1392	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-06-05	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1393	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-06-06	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1394	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-06-07	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1396	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-06-09	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1397	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-06-10	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1398	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-06-11	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1399	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-06-12	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1400	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-06-13	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1402	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-06-15	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1403	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-06-16	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1404	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-06-17	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1405	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-06-18	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1406	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-06-19	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1407	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-06-20	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1409	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-06-22	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1410	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-06-23	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1411	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-06-24	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1412	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-06-25	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1413	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-06-26	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1414	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-06-27	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1416	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-06-29	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1417	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-06-30	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1418	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-07-01	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1419	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-07-02	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1420	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-07-03	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1421	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-07-04	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1423	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-07-06	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1424	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-07-07	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1425	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-07-08	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1426	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-07-09	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1427	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-07-10	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1428	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-07-11	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1429	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-07-12	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1430	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-07-13	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1431	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-07-14	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1432	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-07-15	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1433	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-07-16	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1434	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-07-17	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1435	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-07-18	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1437	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-07-20	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1438	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-07-21	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1439	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-07-22	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1440	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-07-23	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1441	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-07-24	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1442	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-07-25	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1444	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-07-27	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1445	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-07-28	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1448	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-07-31	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1449	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-08-01	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1451	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-08-03	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1452	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-08-04	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1454	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-08-06	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1455	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-08-07	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1456	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-08-08	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1457	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-08-09	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1458	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-08-10	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1459	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-08-11	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1460	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-08-12	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1461	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-08-13	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1462	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-08-14	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1463	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-08-15	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1464	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-08-16	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1465	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-08-17	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1466	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-08-18	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1467	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-08-19	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1468	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-08-20	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1469	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-08-21	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1470	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-08-22	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1471	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-08-23	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1474	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-08-26	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1475	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-08-27	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1476	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-08-28	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1477	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-08-29	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1478	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-08-30	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1479	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-08-31	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1480	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-09-01	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1481	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-09-02	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1482	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-09-03	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1483	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-09-04	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1484	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-09-05	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1485	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-09-06	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1486	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-09-07	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1487	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-09-08	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1488	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-09-09	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1489	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-09-10	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1490	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-09-11	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1491	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-09-12	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1492	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-09-13	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1493	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-09-14	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1497	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-09-18	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1498	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-09-19	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1499	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-09-20	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1500	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-09-21	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1501	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-09-22	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1502	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-09-23	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1504	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-09-25	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1505	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-09-26	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1507	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-09-28	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1508	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-09-29	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1509	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-09-30	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1510	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-10-01	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1511	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-10-02	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1512	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-10-03	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1513	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-10-04	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1514	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-10-05	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1515	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-10-06	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1516	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-10-07	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1517	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-10-08	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1518	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-10-09	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1519	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-10-10	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1520	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-10-11	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1521	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-10-12	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1522	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-10-13	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1523	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-10-14	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1528	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-10-19	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1529	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-10-20	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1530	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-10-21	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1531	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-10-22	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1532	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-10-23	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1533	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-10-24	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1534	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-10-25	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1535	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-10-26	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1536	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-10-27	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1537	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-10-28	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1539	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-10-30	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1540	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-10-31	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1541	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-11-01	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1542	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-11-02	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1543	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-11-03	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1544	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-11-04	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1545	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-11-05	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1546	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-11-06	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1547	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-11-07	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1548	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-11-08	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1549	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-11-09	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1550	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-11-10	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1551	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-11-11	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1552	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-11-12	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1553	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-11-13	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1554	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-11-14	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1556	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-11-16	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1557	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-11-17	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1558	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-11-18	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1559	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-11-19	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1560	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-11-20	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1561	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-11-21	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1562	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-11-22	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1563	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-11-23	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1564	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-11-24	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1565	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-11-25	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1566	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-11-26	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1567	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-11-27	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1568	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-11-28	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1569	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-11-29	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1570	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-11-30	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1571	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-12-01	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1572	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-12-02	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1573	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-12-03	Trabalhado	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1574	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2026-12-04	Folga Fixa Semanal	2026-12-04 19:50:13.745115+00	\N	\N	\N	\N	\N	\N	\N
+1227	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2026-12-04	Trabalhado	2026-12-07 14:53:42.67+00	\N	\N	\N	\N	\N	\N	\N
+1658	3e256b24-5324-4a89-b920-2ea6ca355527	2026-12-09	Atraso	2026-12-10 13:05:47.729+00	\N	\N	\N	\N	\N	\N	\N
+1664	419e79f6-0728-4827-9f41-53df07d3d941	2026-12-12	Falta Não Justificada	2026-12-15 20:43:29.605+00	\N	\N	\N	\N	\N	\N	\N
+1669	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2027-01-02	Trabalhado	2027-01-01 15:50:48.245+00	\N	\N	\N	\N	\N	\N	\N
+1670	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2027-01-03	Trabalhado	2027-01-01 15:50:50.263+00	\N	\N	\N	\N	\N	\N	\N
 \.
 
 
@@ -57861,6 +57909,30 @@ COPY "public"."historico_pagamentos_vt_vr" ("id", "employee_id", "mes_referencia
 55	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	12	2026	\N	\N	2026-11-29 22:21:56.060277+00	\N	19	5
 56	1d621888-613a-4a15-b796-3c4120f51af2	12	2026	\N	\N	2026-11-29 22:21:56.060277+00	\N	16	2
 57	094ba8bc-5b4a-41d6-8859-32c390f723ce	12	2026	\N	\N	2026-11-29 22:21:56.060277+00	\N	18	\N
+\.
+
+
+--
+-- Data for Name: ids_pessoas_usados; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY "public"."ids_pessoas_usados" ("short_id", "profile_id", "usado_em") FROM stdin;
+6736	054e1fc1-7d77-4ae0-addb-13e440f53d6b	2027-01-01 16:44:32.710792+00
+2703	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 16:44:32.710792+00
+1727	d956fdab-0d1c-463c-9cfc-63f42d3645a5	2027-01-01 16:44:32.710792+00
+2836	1d621888-613a-4a15-b796-3c4120f51af2	2027-01-01 16:44:32.710792+00
+2982	3e43c2e5-3604-48ad-807a-bfa38ebdbfff	2027-01-01 16:44:32.710792+00
+9542	3e256b24-5324-4a89-b920-2ea6ca355527	2027-01-01 16:44:32.710792+00
+6943	16ddd940-9f73-4313-ba08-9ee96735181c	2027-01-01 16:44:32.710792+00
+9845	c24dd627-7a1e-407e-9fe0-eefe4d5320c7	2027-01-01 16:44:32.710792+00
+6945	419e79f6-0728-4827-9f41-53df07d3d941	2027-01-01 16:44:32.710792+00
+7295	472e0c54-d84e-4d05-aeff-b45723346f9b	2027-01-01 16:44:32.710792+00
+1968	094ba8bc-5b4a-41d6-8859-32c390f723ce	2027-01-01 16:44:32.710792+00
+3298	8ff1141c-c3aa-44a9-9e73-8891578b7ba2	2027-01-01 16:44:32.710792+00
+1539	88cd6f6d-780c-4069-aada-88391c3c61fd	2027-01-01 16:44:32.710792+00
+0001	b5668aed-dbb4-4d19-918e-c4e62e308487	2026-11-25 21:11:14.827874+00
+0000	b5668aed-dbb4-4d19-918e-c4e62e308487	2026-11-25 21:11:07.094667+00
+1234	97764370-06c6-49e5-a075-a73bdbf4b773	2026-10-26 17:38:47.525406+00
 \.
 
 
@@ -67459,20 +67531,74 @@ ede63231-6efb-4409-9674-475705dd1a69	2026-12-21 13:49:39.708636+00	04a5a69c-bedb
 941f0e78-2e2b-4317-98c7-549c48ae5244	2026-12-21 13:49:39.708636+00	efdfb241-7bdb-4f6d-ad11-9fdd26aade7c	2026-12-21	Estoque MH	2	1d621888-613a-4a15-b796-3c4120f51af2	2026-12-21 13:49:39.544+00
 6f8c8892-5cec-4a02-bb43-84461e813d12	2026-12-21 13:49:39.708636+00	3e5869da-fdde-4b50-93b0-a04d2eb965dd	2026-12-21	Estoque MH	0	1d621888-613a-4a15-b796-3c4120f51af2	2026-12-21 13:49:39.544+00
 9aee8ff6-21bf-4013-91ef-5d317f71abd8	2026-12-21 13:49:39.708636+00	a5f552f1-4392-4c53-977f-08739186fcb5	2026-12-21	Estoque MH	2	1d621888-613a-4a15-b796-3c4120f51af2	2026-12-21 13:49:39.544+00
-22ab59de-c979-425d-8de0-9dc6039796ea	2026-12-31 11:57:14.970322+00	81b9ed64-d226-44d7-810b-6f15b64535d8	2026-12-31	Loja Ahú	0	35cae5eb-f980-4be0-9998-ac8173ed2afc	2026-12-31 12:16:41.789+00
-c98363c6-2316-4814-b8a7-3e7a2ac06c24	2026-12-31 11:57:14.970322+00	9a7e729f-3d23-431a-816a-e047244dca25	2026-12-31	Loja Ahú	4	35cae5eb-f980-4be0-9998-ac8173ed2afc	2026-12-31 12:16:41.789+00
-d9adb43c-7d21-4152-b2e6-7de6a8b3baa0	2026-12-31 11:57:14.970322+00	4c811a80-73ab-4e4a-900d-ba70b3b1b5f5	2026-12-31	Loja Ahú	2	35cae5eb-f980-4be0-9998-ac8173ed2afc	2026-12-31 12:16:41.789+00
-5b19536d-7146-443b-923f-33e32f3dfada	2026-12-31 12:12:16.763564+00	1deec24f-5074-421e-b791-8df4fc7dbc5c	2026-12-31	Loja Ahú	0	35cae5eb-f980-4be0-9998-ac8173ed2afc	2026-12-31 12:16:41.789+00
-7bacb11c-5c9e-47bd-9ecf-79c77cff8345	2026-12-31 12:12:16.763564+00	3a1749e1-5b46-4f95-8ded-0a1d02608f09	2026-12-31	Loja Ahú	0	35cae5eb-f980-4be0-9998-ac8173ed2afc	2026-12-31 12:16:41.789+00
-1d9c69c7-5b4d-47ec-aeae-2219f5839ac8	2026-12-31 12:12:16.763564+00	c8132e9b-d800-488a-ace2-790da252b525	2026-12-31	Loja Ahú	2	35cae5eb-f980-4be0-9998-ac8173ed2afc	2026-12-31 12:16:41.789+00
-de8eddcd-291f-4bd8-bbc3-decc2407d2e5	2026-12-31 12:12:16.763564+00	82b1fb0f-7fce-4600-a9b0-14ccdc406a57	2026-12-31	Loja Ahú	1	35cae5eb-f980-4be0-9998-ac8173ed2afc	2026-12-31 12:16:41.789+00
-b5d95329-3b6a-43da-918d-1ba8a0a9bfba	2026-12-31 12:12:16.763564+00	35084cfe-5a6a-46c3-b545-731b7230c5d5	2026-12-31	Loja Ahú	0	35cae5eb-f980-4be0-9998-ac8173ed2afc	2026-12-31 12:16:41.789+00
-e918f218-90ce-4887-898e-d84c50c04551	2026-12-31 12:16:29.17187+00	b56870ee-e459-428d-b351-477a5c7e4fbf	2026-12-31	Loja Ahú	2	35cae5eb-f980-4be0-9998-ac8173ed2afc	2026-12-31 12:16:41.789+00
-412f6b64-c8ae-4cd5-aecf-03bada7e902a	2026-12-31 12:16:29.17187+00	521f2d74-463c-4737-bb85-c47d39e96845	2026-12-31	Loja Ahú	0	35cae5eb-f980-4be0-9998-ac8173ed2afc	2026-12-31 12:16:41.789+00
-35d8729d-a229-4e7f-b2c7-625d0dd71860	2026-12-31 12:16:29.17187+00	2a2c57f0-7bef-443c-84bb-b403a2c024ec	2026-12-31	Loja Ahú	4	35cae5eb-f980-4be0-9998-ac8173ed2afc	2026-12-31 12:16:41.789+00
-8383d902-85b2-4216-81be-23e8bf27b76a	2026-12-31 12:16:29.17187+00	3c6b8682-0043-4b02-b2da-6c4ed5af0324	2026-12-31	Loja Ahú	3	35cae5eb-f980-4be0-9998-ac8173ed2afc	2026-12-31 12:16:41.789+00
-6654c62e-000c-4f84-abdb-5ca526302ee2	2026-12-31 12:16:29.17187+00	2b89ed2e-7e42-4dbc-89ea-4e972e43f3fa	2026-12-31	Loja Ahú	2	35cae5eb-f980-4be0-9998-ac8173ed2afc	2026-12-31 12:16:41.789+00
-be2fd9d5-93d9-4f70-be23-369b60bf7584	2026-12-31 12:16:29.17187+00	bca30d7c-bcbe-49ca-8c4b-1c9d44908351	2026-12-31	Loja Ahú	2	35cae5eb-f980-4be0-9998-ac8173ed2afc	2026-12-31 12:16:41.789+00
+22ab59de-c979-425d-8de0-9dc6039796ea	2026-12-31 11:57:14.970322+00	81b9ed64-d226-44d7-810b-6f15b64535d8	2026-12-31	Loja Ahú	0	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 18:44:58.841+00
+c98363c6-2316-4814-b8a7-3e7a2ac06c24	2026-12-31 11:57:14.970322+00	9a7e729f-3d23-431a-816a-e047244dca25	2026-12-31	Loja Ahú	4	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 18:44:58.841+00
+d9adb43c-7d21-4152-b2e6-7de6a8b3baa0	2026-12-31 11:57:14.970322+00	4c811a80-73ab-4e4a-900d-ba70b3b1b5f5	2026-12-31	Loja Ahú	2	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 18:44:58.841+00
+5b19536d-7146-443b-923f-33e32f3dfada	2026-12-31 12:12:16.763564+00	1deec24f-5074-421e-b791-8df4fc7dbc5c	2026-12-31	Loja Ahú	0	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 18:44:58.841+00
+7bacb11c-5c9e-47bd-9ecf-79c77cff8345	2026-12-31 12:12:16.763564+00	3a1749e1-5b46-4f95-8ded-0a1d02608f09	2026-12-31	Loja Ahú	0	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 18:44:58.841+00
+1d9c69c7-5b4d-47ec-aeae-2219f5839ac8	2026-12-31 12:12:16.763564+00	c8132e9b-d800-488a-ace2-790da252b525	2026-12-31	Loja Ahú	2	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 18:44:58.841+00
+de8eddcd-291f-4bd8-bbc3-decc2407d2e5	2026-12-31 12:12:16.763564+00	82b1fb0f-7fce-4600-a9b0-14ccdc406a57	2026-12-31	Loja Ahú	1	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 18:44:58.841+00
+b5d95329-3b6a-43da-918d-1ba8a0a9bfba	2026-12-31 12:12:16.763564+00	35084cfe-5a6a-46c3-b545-731b7230c5d5	2026-12-31	Loja Ahú	0	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 18:44:58.841+00
+e918f218-90ce-4887-898e-d84c50c04551	2026-12-31 12:16:29.17187+00	b56870ee-e459-428d-b351-477a5c7e4fbf	2026-12-31	Loja Ahú	2	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 18:44:58.841+00
+412f6b64-c8ae-4cd5-aecf-03bada7e902a	2026-12-31 12:16:29.17187+00	521f2d74-463c-4737-bb85-c47d39e96845	2026-12-31	Loja Ahú	0	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 18:44:58.841+00
+35d8729d-a229-4e7f-b2c7-625d0dd71860	2026-12-31 12:16:29.17187+00	2a2c57f0-7bef-443c-84bb-b403a2c024ec	2026-12-31	Loja Ahú	4	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 18:44:58.841+00
+8383d902-85b2-4216-81be-23e8bf27b76a	2026-12-31 12:16:29.17187+00	3c6b8682-0043-4b02-b2da-6c4ed5af0324	2026-12-31	Loja Ahú	3	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 18:44:58.841+00
+6654c62e-000c-4f84-abdb-5ca526302ee2	2026-12-31 12:16:29.17187+00	2b89ed2e-7e42-4dbc-89ea-4e972e43f3fa	2026-12-31	Loja Ahú	2	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 18:44:58.841+00
+be2fd9d5-93d9-4f70-be23-369b60bf7584	2026-12-31 12:16:29.17187+00	bca30d7c-bcbe-49ca-8c4b-1c9d44908351	2026-12-31	Loja Ahú	2	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 18:44:58.841+00
+aafb9532-b20a-4489-9cc9-a519d00458d5	2027-01-01 18:44:45.142582+00	cb69c0c7-76b7-4215-a8ad-dbdeac02117a	2026-12-31	Loja Ahú	1	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 18:44:58.841+00
+cba9526d-a20f-4360-b4f2-41bdf49b8313	2027-01-01 18:44:45.142582+00	a40de54b-d141-412d-83f5-8e0f1fc7102d	2026-12-31	Loja Ahú	2	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 18:44:58.841+00
+7bc32573-e5ac-4e88-900c-d805e21fd7e4	2027-01-01 18:44:45.142582+00	401a7884-fdcf-4e25-9491-fa69d4eafaa3	2026-12-31	Loja Ahú	1	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 18:44:58.841+00
+7310549a-b382-4f89-84b4-75db3eb44330	2027-01-01 18:44:45.142582+00	df300a01-1ac7-4d10-b0fc-a943418d9870	2026-12-31	Loja Ahú	0	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 18:44:58.841+00
+b2f2b358-1642-4d90-b6f6-9c7906249947	2027-01-01 18:44:45.142582+00	991d2a77-66a8-4811-9ba7-fc60329e3729	2026-12-31	Loja Ahú	1	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 18:44:58.841+00
+1cbfcf2b-2e7d-41fe-8524-efe420f4623d	2027-01-01 18:44:45.142582+00	0601ca6a-bb0b-41eb-abe0-a40319cca32b	2026-12-31	Loja Ahú	1	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 18:44:58.841+00
+2ec62c83-3eed-441b-b743-edccfdfcb2c8	2027-01-01 18:44:45.142582+00	aeaef954-0c1f-4a0d-be7c-2013baecdf2d	2026-12-31	Loja Ahú	1	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 18:44:58.841+00
+f25e88f8-7966-4206-bffd-6adcf1b45153	2027-01-01 18:44:45.142582+00	9c4e5257-2455-43ff-aa09-0811390a02d2	2026-12-31	Loja Ahú	0	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 18:44:58.841+00
+8285ca95-1d17-4cee-909c-05b5d12cd7d6	2027-01-01 18:44:45.142582+00	f1c79b09-1819-49b5-9a1f-8cd77b013be6	2026-12-31	Loja Ahú	1	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 18:44:58.841+00
+f3c90bd8-6483-4664-9efa-226fec288b07	2027-01-01 18:44:45.142582+00	d53928a4-d748-4e75-a4a0-0f86a74b9571	2026-12-31	Loja Ahú	0	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 18:44:58.841+00
+8ad717ce-ec7f-499f-a086-ca3d34832c44	2027-01-01 18:44:45.142582+00	5bdb156e-ac02-4634-bf62-15455ab1eea3	2026-12-31	Loja Ahú	2	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 18:44:58.841+00
+5f8fc345-8734-40ed-9bfe-b39ea8b76a3d	2027-01-01 18:44:45.142582+00	2bb85cf5-b71d-4cdf-ac7b-27256d21851d	2026-12-31	Loja Ahú	2	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 18:44:58.841+00
+82e84f69-40f9-4b26-8205-dfa8e65bafbd	2027-01-01 18:44:45.142582+00	a3f83a8d-f611-4a1c-955b-1ac615348b94	2026-12-31	Loja Ahú	0	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 18:44:58.841+00
+ee7e70f0-443d-4f18-9375-8530804afe3e	2027-01-01 18:44:45.142582+00	2f3eba38-9e08-4fe3-b624-84170b7f5aa1	2026-12-31	Loja Ahú	0	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 18:44:58.841+00
+95c1f9b2-e148-44ed-bea6-a27dd88c4b7d	2027-01-01 18:44:45.142582+00	1a038e1e-65e5-4fa8-80ca-7fd2aa31b56f	2026-12-31	Loja Ahú	2	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 18:44:58.841+00
+526ece7d-7e74-4d85-9011-73fcd3456960	2027-01-01 18:44:45.142582+00	daa9968f-370b-4c09-bc1e-b0a170f3142c	2026-12-31	Loja Ahú	1	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 18:44:58.841+00
+e5d9fd32-02eb-4bfc-a9bf-5792dfd794a1	2027-01-01 18:44:45.142582+00	5c61e89e-5c83-4782-a6e9-5b33f492bb9a	2026-12-31	Loja Ahú	0	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 18:44:58.841+00
+70d7a108-48f2-49aa-9ff2-144c03b759ec	2027-01-01 18:44:45.142582+00	9033a7e0-470a-4c37-bda0-7df170946057	2026-12-31	Loja Ahú	3	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 18:44:58.841+00
+a3ff4f96-fb0e-4614-8a1c-7f2f6abf6c3e	2027-01-01 18:44:45.142582+00	510e66ec-68bd-4c76-88dd-07537ad33418	2026-12-31	Loja Ahú	1	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 18:44:58.841+00
+0948776f-a47d-49f8-bf1d-7e1ca514b7b4	2027-01-01 18:44:45.142582+00	b625208d-0946-407f-aabd-fc2b2c736105	2026-12-31	Loja Ahú	1	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 18:44:58.841+00
+67266223-3614-4c6f-ba67-43120aad9d1f	2027-01-01 18:44:45.142582+00	25ceab99-154c-4cd1-b027-16263db22a03	2026-12-31	Loja Ahú	10	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 18:44:58.841+00
+d726f557-3bb3-4bcd-a0cf-23546023b4f9	2027-01-01 18:44:45.142582+00	36f6247f-610f-4b12-b804-90b1eb419617	2026-12-31	Loja Ahú	0	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 18:44:58.841+00
+949ea444-4046-4ef9-a8a3-65ce586dcea9	2027-01-01 18:44:45.142582+00	eb9ed0b3-2065-4517-a827-7689183db366	2026-12-31	Loja Ahú	2	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 18:44:58.841+00
+6080cc3b-7b2a-4979-9711-11d84e263f46	2027-01-01 18:44:45.142582+00	be9f5716-b9f1-4aa6-ba5d-547815f09e61	2026-12-31	Loja Ahú	2	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 18:44:58.841+00
+f07bc3cf-603c-4419-9d99-fa9b9e7cdd04	2027-01-01 18:44:45.142582+00	dd0a3e04-c365-45f3-b6a8-f7fb08de6e4f	2026-12-31	Loja Ahú	1	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 18:44:58.841+00
+2d81ab0b-c722-4bcf-980d-f83a1d9d1a8f	2027-01-01 18:44:45.142582+00	222d7863-b99f-4749-80fb-dd3f2bb7c28c	2026-12-31	Loja Ahú	1	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 18:44:58.841+00
+445bed85-056e-4da2-bae5-872832e82de6	2027-01-01 18:44:45.142582+00	95d9f130-2433-4f3e-882b-e420e62254e4	2026-12-31	Loja Ahú	0	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 18:44:58.841+00
+91eafed0-869b-4c58-9f63-283f1a04ccb6	2027-01-01 18:44:45.142582+00	2a4a67f1-44b4-4970-b91f-e0cb757f3e71	2026-12-31	Loja Ahú	0	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 18:44:58.841+00
+27ca7f31-0c9c-4a27-b64e-e6d7268d1f97	2027-01-01 18:44:45.142582+00	1b7ba191-0ef1-4f98-80e7-e29266fd64e2	2026-12-31	Loja Ahú	0	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 18:44:58.841+00
+b92fe4c1-acb5-4c90-8593-65be8a7367fd	2027-01-01 18:44:45.142582+00	80cdfb36-780a-46c8-854e-79ff04802ab2	2026-12-31	Loja Ahú	2	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 18:44:58.841+00
+230e30cd-699f-42aa-be2b-c2709da1ae91	2027-01-01 18:44:45.142582+00	16f930db-011d-40e0-ac84-1949c29821fe	2026-12-31	Loja Ahú	1	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 18:44:58.841+00
+77be6b43-9d4f-46bd-b9a1-aeea18fbf149	2027-01-01 18:44:45.142582+00	a28e10c8-33ef-450b-b49e-6c337036c092	2026-12-31	Loja Ahú	0	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 18:44:58.841+00
+26dbe3bc-cc91-4b13-8baf-5f9916e6b89c	2027-01-01 18:44:45.142582+00	a7c7aecc-e360-4afa-a3d7-eeafffd9248b	2026-12-31	Loja Ahú	1	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 18:44:58.841+00
+e063fc02-1a4c-404c-8063-31d59e48bb37	2027-01-01 18:44:45.142582+00	1fca9f85-323c-4656-9b0a-a4e0cf74083e	2026-12-31	Loja Ahú	0	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 18:44:58.841+00
+3694ef38-0b27-45a8-9da2-0174bef4ff89	2027-01-01 18:44:45.142582+00	65c3990f-be54-4b38-adbe-f19cc8950013	2026-12-31	Loja Ahú	0	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 18:44:58.841+00
+ede0d630-e8fd-42c1-8e81-c32c7a312cb0	2027-01-01 18:44:45.142582+00	9e53ddd5-2168-411d-8c7b-03a419c1e158	2026-12-31	Loja Ahú	3	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 18:44:58.842+00
+47392137-db7c-437f-a97e-e19147f11054	2027-01-01 18:44:45.142582+00	e128a46c-38f5-484f-8ee0-d78c6da749f5	2026-12-31	Loja Ahú	1	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 18:44:58.842+00
+373e914a-e4d1-482c-bc99-7fd9127759ed	2027-01-01 18:44:45.142582+00	ad8f9a85-62de-4875-9cd6-b831d9ff8887	2026-12-31	Loja Ahú	2	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 18:44:58.842+00
+46d88c1f-f1df-4667-979a-51674195cc36	2027-01-01 18:44:45.142582+00	55519e38-a952-4223-a0a9-4d36d53adb54	2026-12-31	Loja Ahú	2	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 18:44:58.842+00
+9943b996-0299-43c1-834c-9cc2493cba31	2027-01-01 18:44:45.142582+00	397d3931-4847-4f37-b9d5-561901a20aa0	2026-12-31	Loja Ahú	0	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 18:44:58.842+00
+62033f1f-e63b-4096-8dea-ea59c0140b92	2027-01-01 18:44:45.142582+00	0e526aad-5e3d-4d01-83c4-0cb754af9f33	2026-12-31	Loja Ahú	0	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 18:44:58.842+00
+2ab2b119-81f0-48ab-a76d-7888657a7249	2027-01-01 18:44:45.142582+00	1da7ddfd-5b9f-4e51-9256-fa2bd0034ef3	2026-12-31	Loja Ahú	0	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 18:44:58.842+00
+2ad76cc5-d99c-4e34-a968-add95d178179	2027-01-01 18:44:45.142582+00	cfda70c4-3730-4fad-8c5e-82ef55c4ee7f	2026-12-31	Loja Ahú	0	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 18:44:58.842+00
+c43541af-5cc9-4a93-ba7b-2d67245e9010	2027-01-01 18:44:45.142582+00	02cfebe2-4de3-4c77-a73e-903b185d54a6	2026-12-31	Loja Ahú	0	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 18:44:58.842+00
+828b220c-0f0b-4608-bf09-431d35a8c8fc	2027-01-01 18:44:45.142582+00	96abcb52-14df-4ad2-b433-2aee0669ee30	2026-12-31	Loja Ahú	1	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 18:44:58.842+00
+70aa66ed-0b2b-43aa-b119-ce46fead102e	2027-01-01 18:44:45.142582+00	03b764ae-765a-45cd-b897-da245f712055	2026-12-31	Loja Ahú	1	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 18:44:58.842+00
+7761bcc7-44e2-40ba-8734-d34e1c7caacf	2027-01-01 18:44:45.142582+00	75efd75a-2265-49dc-8b10-ee0332a12025	2026-12-31	Loja Ahú	1	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 18:44:58.842+00
+314da4de-7e9a-4b58-9228-566da4f9f020	2027-01-01 18:44:45.142582+00	a1b5529d-9572-4c4f-a2bd-b1b2b79bb7f7	2026-12-31	Loja Ahú	1	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 18:44:58.842+00
+f5d60b74-857a-4b71-8e5e-23c56bbd09e4	2027-01-01 18:44:45.142582+00	9be978f0-4961-40b6-b4eb-c75fe6798110	2026-12-31	Loja Ahú	1	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 18:44:58.842+00
+72ce26f0-4abe-48c1-8a76-4afc23b3573c	2027-01-01 18:44:45.142582+00	6c1388ea-5eda-4f92-804d-9dc6f4452579	2026-12-31	Loja Ahú	1	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 18:44:58.842+00
+69fe5d01-6b02-4764-be68-3ca243a5b2e7	2027-01-01 18:44:45.142582+00	04a5a69c-bedb-495f-bf98-9faf1291b284	2026-12-31	Loja Ahú	1	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 18:44:58.842+00
+8596ee39-a07e-4460-aa75-8e7b06a4a976	2027-01-01 18:44:45.142582+00	efdfb241-7bdb-4f6d-ad11-9fdd26aade7c	2026-12-31	Loja Ahú	1	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 18:44:58.842+00
+26488da8-7d5d-418a-85d8-e146ee9b64e8	2027-01-01 18:44:45.142582+00	3e5869da-fdde-4b50-93b0-a04d2eb965dd	2026-12-31	Loja Ahú	3	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 18:44:58.842+00
+c9d493f6-1f32-4428-83da-a0b01a88a0ed	2027-01-01 18:44:45.142582+00	a5f552f1-4392-4c53-977f-08739186fcb5	2026-12-31	Loja Ahú	0	35cae5eb-f980-4be0-9998-ac8173ed2afc	2027-01-01 18:44:58.842+00
 \.
 
 
@@ -71775,6 +71901,10 @@ COPY "public"."producao_realizada_historico" ("id", "producao_id", "acao", "alte
 1511	789	criado	{"id": 789, "tara": 0.487, "codigo": "CHO301226-3", "cliente": null, "destino": null, "user_id": "d956fdab-0d1c-463c-9cfc-63f42d3645a5", "validade": "2027-03-30", "embalagem": null, "created_at": "2026-12-30T18:19:01.739821+00:00", "peso_bruto": 3.996, "produto_id": "72ac28da-e68e-4d23-b8a0-482289ac834e", "quantidade": null, "data_entrada": null, "peso_liquido": 3.51, "data_producao": "2026-12-30", "status_revisao": "none", "categoria_producao": "Gelato", "revisao_observacao": null, "data_ordem_producao": null, "quantidade_embalagem": null, "ordem_producao_item_id": null, "transferencia_cubas_id": null, "importado_automaticamente": false}	d956fdab-0d1c-463c-9cfc-63f42d3645a5	Marina	2026-12-30 18:19:01.739821+00
 1512	790	criado	{"id": 790, "tara": 0.468, "codigo": "CAF301226-1", "cliente": null, "destino": null, "user_id": "d956fdab-0d1c-463c-9cfc-63f42d3645a5", "validade": "2027-03-30", "embalagem": null, "created_at": "2026-12-30T18:19:13.770366+00:00", "peso_bruto": 3.666, "produto_id": "e15149ef-a5c4-4274-a138-0a7dc20c1b3f", "quantidade": null, "data_entrada": null, "peso_liquido": 3.2, "data_producao": "2026-12-30", "status_revisao": "none", "categoria_producao": "Gelato", "revisao_observacao": null, "data_ordem_producao": null, "quantidade_embalagem": null, "ordem_producao_item_id": null, "transferencia_cubas_id": null, "importado_automaticamente": false}	d956fdab-0d1c-463c-9cfc-63f42d3645a5	Marina	2026-12-30 18:19:13.770366+00
 1513	791	criado	{"id": 791, "tara": 0.457, "codigo": "CAF301226-2", "cliente": null, "destino": null, "user_id": "d956fdab-0d1c-463c-9cfc-63f42d3645a5", "validade": "2027-03-30", "embalagem": null, "created_at": "2026-12-30T18:19:25.268082+00:00", "peso_bruto": 3.646, "produto_id": "e15149ef-a5c4-4274-a138-0a7dc20c1b3f", "quantidade": null, "data_entrada": null, "peso_liquido": 3.19, "data_producao": "2026-12-30", "status_revisao": "none", "categoria_producao": "Gelato", "revisao_observacao": null, "data_ordem_producao": null, "quantidade_embalagem": null, "ordem_producao_item_id": null, "transferencia_cubas_id": null, "importado_automaticamente": false}	d956fdab-0d1c-463c-9cfc-63f42d3645a5	Marina	2026-12-30 18:19:25.268082+00
+1516	794	criado	{"id": 794, "tara": 0.508, "codigo": "CHO221226-1", "cliente": null, "destino": null, "user_id": "d956fdab-0d1c-463c-9cfc-63f42d3645a5", "validade": "2027-03-22", "embalagem": null, "created_at": "2027-01-01T15:28:27.608242+00:00", "peso_bruto": 3.3, "produto_id": "72ac28da-e68e-4d23-b8a0-482289ac834e", "quantidade": null, "data_entrada": null, "peso_liquido": 2.79, "data_producao": "2026-12-22", "status_revisao": "none", "categoria_producao": "Gelato", "revisao_observacao": null, "data_ordem_producao": null, "quantidade_embalagem": null, "ordem_producao_item_id": null, "transferencia_cubas_id": null, "importado_automaticamente": false}	d956fdab-0d1c-463c-9cfc-63f42d3645a5	Marina	2027-01-01 15:28:27.608242+00
+1517	795	criado	{"id": 795, "tara": 0.501, "codigo": "CHO221226-2", "cliente": null, "destino": null, "user_id": "d956fdab-0d1c-463c-9cfc-63f42d3645a5", "validade": "2027-03-22", "embalagem": null, "created_at": "2027-01-01T15:28:43.521908+00:00", "peso_bruto": 3.89, "produto_id": "72ac28da-e68e-4d23-b8a0-482289ac834e", "quantidade": null, "data_entrada": null, "peso_liquido": 3.39, "data_producao": "2026-12-22", "status_revisao": "none", "categoria_producao": "Gelato", "revisao_observacao": null, "data_ordem_producao": null, "quantidade_embalagem": null, "ordem_producao_item_id": null, "transferencia_cubas_id": null, "importado_automaticamente": false}	d956fdab-0d1c-463c-9cfc-63f42d3645a5	Marina	2027-01-01 15:28:43.521908+00
+1518	796	criado	{"id": 796, "tara": 0.475, "codigo": "CHO221226-3", "cliente": null, "destino": null, "user_id": "d956fdab-0d1c-463c-9cfc-63f42d3645a5", "validade": "2027-03-22", "embalagem": null, "created_at": "2027-01-01T15:28:53.62052+00:00", "peso_bruto": 3.572, "produto_id": "72ac28da-e68e-4d23-b8a0-482289ac834e", "quantidade": null, "data_entrada": null, "peso_liquido": 3.1, "data_producao": "2026-12-22", "status_revisao": "none", "categoria_producao": "Gelato", "revisao_observacao": null, "data_ordem_producao": null, "quantidade_embalagem": null, "ordem_producao_item_id": null, "transferencia_cubas_id": null, "importado_automaticamente": false}	d956fdab-0d1c-463c-9cfc-63f42d3645a5	Marina	2027-01-01 15:28:53.62052+00
+1519	797	criado	{"id": 797, "tara": 0.363, "codigo": "CHO221226-4", "cliente": null, "destino": null, "user_id": "d956fdab-0d1c-463c-9cfc-63f42d3645a5", "validade": "2027-03-22", "embalagem": null, "created_at": "2027-01-01T15:29:06.28322+00:00", "peso_bruto": 3.692, "produto_id": "72ac28da-e68e-4d23-b8a0-482289ac834e", "quantidade": null, "data_entrada": null, "peso_liquido": 3.33, "data_producao": "2026-12-22", "status_revisao": "none", "categoria_producao": "Gelato", "revisao_observacao": null, "data_ordem_producao": null, "quantidade_embalagem": null, "ordem_producao_item_id": null, "transferencia_cubas_id": null, "importado_automaticamente": false}	d956fdab-0d1c-463c-9cfc-63f42d3645a5	Marina	2027-01-01 15:29:06.28322+00
 \.
 
 
@@ -71865,6 +71995,22 @@ c5ce6ff6-3542-489f-b51c-1a83fe5fcca6	ahu	sandwich	Frango	6	2026-12-16 14:50:43.5
 fa5e3908-9841-499d-9fea-bf5b6225e338	batel	sandwich	Mortadela	3	2026-02-06 20:02:17.92+00
 c2669277-edb8-420a-8773-8c5b2b081391	altoxv	sandwich	Frango	1	2026-12-09 15:06:51.922+00
 85826a42-a656-4c1a-a641-29c93f588216	altoxv	sandwich	Mortadela	0	2026-10-26 20:00:43.151+00
+\.
+
+
+--
+-- Data for Name: seguranca_backup_policies; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY "public"."seguranca_backup_policies" ("salvo_em", "tabela", "regra", "tipo", "papeis", "comando", "usando", "conferindo") FROM stdin;
+2027-01-01 16:44:53.890963+00	audit_logs	Permitir leitura de logs para usuarios autenticados	PERMISSIVE	{public}	SELECT	(auth.role() = 'authenticated'::text)	\N
+2027-01-01 16:44:53.890963+00	profiles	Allow read access to profiles for all authenticated users	PERMISSIVE	{authenticated}	SELECT	true	\N
+2027-01-01 16:44:53.890963+00	profiles	Allow update access to own profile	PERMISSIVE	{authenticated}	UPDATE	(auth.uid() = id)	\N
+2027-01-01 16:44:53.890963+00	profiles	Permitir edição (UPDATE) para todos os usuários autenticados	PERMISSIVE	{authenticated}	UPDATE	true	true
+2027-01-01 16:44:53.890963+00	profiles	Permitir exclusão (DELETE) para todos os usuários autenticado	PERMISSIVE	{authenticated}	DELETE	true	\N
+2027-01-01 16:44:53.890963+00	profiles	Permitir inserção (INSERT) para todos os usuários autenticad	PERMISSIVE	{authenticated}	INSERT	\N	true
+2027-01-01 16:44:53.890963+00	profiles	Permitir leitura (SELECT) para todos os usuários autenticados	PERMISSIVE	{authenticated}	SELECT	true	\N
+2027-01-01 16:44:53.890963+00	profiles	Permitir leitura publica dos perfis	PERMISSIVE	{public}	SELECT	true	\N
 \.
 
 
@@ -71986,7 +72132,7 @@ COPY "storage"."s3_multipart_uploads_parts" ("id", "upload_id", "size", "part_nu
 -- Name: refresh_tokens_id_seq; Type: SEQUENCE SET; Schema: auth; Owner: supabase_auth_admin
 --
 
-SELECT pg_catalog.setval('"auth"."refresh_tokens_id_seq"', 9230, true);
+SELECT pg_catalog.setval('"auth"."refresh_tokens_id_seq"', 9237, true);
 
 
 --
@@ -72042,7 +72188,7 @@ SELECT pg_catalog.setval('"public"."fim_semana_escala_id_seq"', 41, true);
 -- Name: frequencia_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('"public"."frequencia_id_seq"', 1668, true);
+SELECT pg_catalog.setval('"public"."frequencia_id_seq"', 1687, true);
 
 
 --
@@ -72119,14 +72265,14 @@ SELECT pg_catalog.setval('"public"."pluggy_conexoes_id_seq"', 1, true);
 -- Name: producao_realizada_historico_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('"public"."producao_realizada_historico_id_seq"', 1515, true);
+SELECT pg_catalog.setval('"public"."producao_realizada_historico_id_seq"', 1519, true);
 
 
 --
 -- Name: producao_realizada_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('"public"."producao_realizada_id_seq"', 793, true);
+SELECT pg_catalog.setval('"public"."producao_realizada_id_seq"', 797, true);
 
 
 --
@@ -72154,6 +72300,6 @@ SELECT pg_catalog.setval('"public"."transferencias_cubas_id_seq"', 69, true);
 -- PostgreSQL database dump complete
 --
 
--- \unrestrict FHg7z0VLogyipcXMlIrRj650C2XUqfekglvOG4yeOnBgmszpFkSgcSaKZfCcyFK
+-- \unrestrict EJN9jPXO99jylA3Dyo1mdlUXunI9aEqPp2bVyfM9gP2IS3COIEI9znZAbP9p64Z
 
 RESET ALL;

@@ -184,6 +184,20 @@ $$;
 ALTER FUNCTION "public"."concluir_transferencia_cubas"("p_transferencia_id" bigint, "p_cubas_ids" bigint[]) OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."eh_admin"() RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  SELECT EXISTS (
+    SELECT 1 FROM public.profiles
+    WHERE id = auth.uid() AND is_admin = true AND ativo IS NOT FALSE
+  );
+$$;
+
+
+ALTER FUNCTION "public"."eh_admin"() OWNER TO "postgres";
+
+
 CREATE OR REPLACE FUNCTION "public"."handle_deleted_profile"() RETURNS "trigger"
     LANGUAGE "plpgsql" SECURITY DEFINER
     AS $$
@@ -214,6 +228,91 @@ $$;
 
 
 ALTER FUNCTION "public"."handle_new_user"() OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."id_pessoa_livre"("p_short_id" "text") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  SELECT NOT EXISTS (SELECT 1 FROM public.ids_pessoas_usados u WHERE u.short_id = btrim(p_short_id));
+$$;
+
+
+ALTER FUNCTION "public"."id_pessoa_livre"("p_short_id" "text") OWNER TO "postgres";
+
+SET default_tablespace = '';
+
+SET default_table_access_method = "heap";
+
+
+CREATE TABLE IF NOT EXISTS "public"."profiles" (
+    "id" "uuid" NOT NULL,
+    "email" "text" NOT NULL,
+    "name" "text" NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "timezone"('utc'::"text", "now"()) NOT NULL,
+    "short_id" "text",
+    "is_admin" boolean DEFAULT false,
+    "controlar_frequencia" boolean DEFAULT true,
+    "folgas_fixas" "text" DEFAULT ''::"text",
+    "ativo" boolean DEFAULT true,
+    "data_registro" "date",
+    "passagens_urbs" integer DEFAULT 0,
+    "passagens_metrocard" integer DEFAULT 0,
+    "data_demissao" "date",
+    "cpf" "text",
+    "rg" "text",
+    "cargo" "text",
+    "telefone" "text",
+    "endereco" "text",
+    "sexo" "text",
+    "data_nascimento" "date",
+    "cidade_nascimento" "text",
+    "estado_civil" "text",
+    "dependentes" integer,
+    "ctps" "text",
+    "unidade_registrada" "text",
+    "chaves" integer,
+    "uniformes" integer,
+    "total_vales" numeric DEFAULT 0,
+    "rules_confirmed_at" timestamp with time zone,
+    "is_lider" boolean DEFAULT false,
+    "nome_completo" "text",
+    "cnpj_registrado" "text"
+);
+
+
+ALTER TABLE "public"."profiles" OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."listar_pessoas_admin"() RETURNS SETOF "public"."profiles"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+BEGIN
+  IF NOT public.eh_admin() THEN
+    RAISE EXCEPTION 'Somente administradores podem ver o cadastro completo.' USING ERRCODE = 'insufficient_privilege';
+  END IF;
+  RETURN QUERY SELECT * FROM public.profiles;
+END;
+$$;
+
+
+ALTER FUNCTION "public"."listar_pessoas_admin"() OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."proximo_id_pessoa"() RETURNS "text"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  SELECT n::text
+  FROM generate_series(1000, 9999) AS n
+  WHERE NOT EXISTS (SELECT 1 FROM public.ids_pessoas_usados u WHERE u.short_id = n::text)
+  ORDER BY n
+  LIMIT 1;
+$$;
+
+
+ALTER FUNCTION "public"."proximo_id_pessoa"() OWNER TO "postgres";
 
 
 CREATE OR REPLACE FUNCTION "public"."registrar_historico_producao_realizada"() RETURNS "trigger"
@@ -403,11 +502,14 @@ ALTER FUNCTION "public"."update_total_vales"() OWNER TO "postgres";
 
 CREATE OR REPLACE FUNCTION "public"."update_user_password"("target_user_id" "uuid", "new_password" "text") RETURNS "void"
     LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
     AS $$
 BEGIN
-  -- Criptografa a nova senha e atualiza no registro do usuário específico
+  IF NOT public.eh_admin() THEN
+    RAISE EXCEPTION 'Somente administradores podem trocar senhas.' USING ERRCODE = 'insufficient_privilege';
+  END IF;
   UPDATE auth.users
-  SET encrypted_password = crypt(new_password, gen_salt('bf')),
+  SET encrypted_password = extensions.crypt(new_password, extensions.gen_salt('bf')),
       updated_at = now()
   WHERE id = target_user_id;
 END;
@@ -416,9 +518,43 @@ $$;
 
 ALTER FUNCTION "public"."update_user_password"("target_user_id" "uuid", "new_password" "text") OWNER TO "postgres";
 
-SET default_tablespace = '';
 
-SET default_table_access_method = "heap";
+CREATE OR REPLACE FUNCTION "public"."validar_id_pessoa"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $_$
+DECLARE
+  dono uuid;
+BEGIN
+  NEW.short_id := NULLIF(btrim(NEW.short_id), '');
+
+  IF NEW.short_id IS NULL THEN
+    RETURN NEW;
+  END IF;
+  IF TG_OP = 'UPDATE' AND NEW.short_id IS NOT DISTINCT FROM btrim(OLD.short_id) THEN
+    RETURN NEW;
+  END IF;
+
+  IF NEW.short_id !~ '^[0-9]{4}$' THEN
+    RAISE EXCEPTION 'O ID precisa ter exatamente 4 dígitos.' USING ERRCODE = 'check_violation';
+  END IF;
+
+  INSERT INTO public.ids_pessoas_usados (short_id, profile_id)
+  VALUES (NEW.short_id, NEW.id)
+  ON CONFLICT (short_id) DO NOTHING;
+
+  SELECT profile_id INTO dono FROM public.ids_pessoas_usados WHERE short_id = NEW.short_id;
+  IF dono IS DISTINCT FROM NEW.id THEN
+    RAISE EXCEPTION 'O ID % já foi usado por outra pessoa e não pode ser repetido.', NEW.short_id
+      USING ERRCODE = 'unique_violation';
+  END IF;
+
+  RETURN NEW;
+END;
+$_$;
+
+
+ALTER FUNCTION "public"."validar_id_pessoa"() OWNER TO "postgres";
 
 
 CREATE TABLE IF NOT EXISTS "public"."Checklist" (
@@ -980,7 +1116,11 @@ CREATE TABLE IF NOT EXISTS "public"."frequencia" (
     "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "observacao" "text",
     "observacao_by" "uuid",
-    "observacao_at" timestamp with time zone
+    "observacao_at" timestamp with time zone,
+    "hora_entrada" time without time zone,
+    "hora_saida_intervalo" time without time zone,
+    "hora_retorno_intervalo" time without time zone,
+    "hora_saida" time without time zone
 );
 
 
@@ -1096,6 +1236,16 @@ ALTER SEQUENCE "public"."historico_pagamentos_vt_vr_id_seq" OWNER TO "postgres";
 
 ALTER SEQUENCE "public"."historico_pagamentos_vt_vr_id_seq" OWNED BY "public"."historico_pagamentos_vt_vr"."id";
 
+
+
+CREATE TABLE IF NOT EXISTS "public"."ids_pessoas_usados" (
+    "short_id" "text" NOT NULL,
+    "profile_id" "uuid",
+    "usado_em" timestamp with time zone DEFAULT "now"() NOT NULL
+);
+
+
+ALTER TABLE "public"."ids_pessoas_usados" OWNER TO "postgres";
 
 
 CREATE TABLE IF NOT EXISTS "public"."inventario_insumos" (
@@ -1465,43 +1615,6 @@ CREATE TABLE IF NOT EXISTS "public"."produtos_vale" (
 ALTER TABLE "public"."produtos_vale" OWNER TO "postgres";
 
 
-CREATE TABLE IF NOT EXISTS "public"."profiles" (
-    "id" "uuid" NOT NULL,
-    "email" "text" NOT NULL,
-    "name" "text" NOT NULL,
-    "updated_at" timestamp with time zone DEFAULT "timezone"('utc'::"text", "now"()) NOT NULL,
-    "short_id" "text",
-    "is_admin" boolean DEFAULT false,
-    "controlar_frequencia" boolean DEFAULT true,
-    "folgas_fixas" "text" DEFAULT ''::"text",
-    "ativo" boolean DEFAULT true,
-    "data_registro" "date",
-    "passagens_urbs" integer DEFAULT 0,
-    "passagens_metrocard" integer DEFAULT 0,
-    "data_demissao" "date",
-    "cpf" "text",
-    "rg" "text",
-    "cargo" "text",
-    "telefone" "text",
-    "endereco" "text",
-    "sexo" "text",
-    "data_nascimento" "date",
-    "cidade_nascimento" "text",
-    "estado_civil" "text",
-    "dependentes" integer,
-    "ctps" "text",
-    "unidade_registrada" "text",
-    "chaves" integer,
-    "uniformes" integer,
-    "total_vales" numeric DEFAULT 0,
-    "rules_confirmed_at" timestamp with time zone,
-    "is_lider" boolean DEFAULT false
-);
-
-
-ALTER TABLE "public"."profiles" OWNER TO "postgres";
-
-
 CREATE TABLE IF NOT EXISTS "public"."salgados_inventory" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
     "unit" "text" NOT NULL,
@@ -1513,6 +1626,21 @@ CREATE TABLE IF NOT EXISTS "public"."salgados_inventory" (
 
 
 ALTER TABLE "public"."salgados_inventory" OWNER TO "postgres";
+
+
+CREATE TABLE IF NOT EXISTS "public"."seguranca_backup_policies" (
+    "salvo_em" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "tabela" "text",
+    "regra" "text",
+    "tipo" "text",
+    "papeis" "text",
+    "comando" "text",
+    "usando" "text",
+    "conferindo" "text"
+);
+
+
+ALTER TABLE "public"."seguranca_backup_policies" OWNER TO "postgres";
 
 
 CREATE TABLE IF NOT EXISTS "public"."tarefas_lojas" (
@@ -1769,6 +1897,11 @@ ALTER TABLE ONLY "public"."historico_pagamentos_vt_vr"
 
 
 
+ALTER TABLE ONLY "public"."ids_pessoas_usados"
+    ADD CONSTRAINT "ids_pessoas_usados_pkey" PRIMARY KEY ("short_id");
+
+
+
 ALTER TABLE ONLY "public"."inventario_insumos"
     ADD CONSTRAINT "inventario_insumos_insumo_id_unidade_data_inventario_key" UNIQUE ("insumo_id", "unidade", "data_inventario");
 
@@ -2005,6 +2138,10 @@ CREATE OR REPLACE TRIGGER "trg_audit_vales" AFTER INSERT OR DELETE OR UPDATE ON 
 
 
 CREATE OR REPLACE TRIGGER "trg_audit_vouchers" AFTER INSERT OR DELETE OR UPDATE ON "public"."Vouchers" FOR EACH ROW EXECUTE FUNCTION "public"."audit_log_trigger"();
+
+
+
+CREATE OR REPLACE TRIGGER "trg_validar_id_pessoa" BEFORE INSERT OR UPDATE OF "short_id" ON "public"."profiles" FOR EACH ROW EXECUTE FUNCTION "public"."validar_id_pessoa"();
 
 
 
@@ -2348,10 +2485,6 @@ CREATE POLICY "Allow read access to authenticated users" ON "public"."conciliaca
 
 
 
-CREATE POLICY "Allow read access to profiles for all authenticated users" ON "public"."profiles" FOR SELECT TO "authenticated" USING (true);
-
-
-
 CREATE POLICY "Allow read cards" ON "public"."cardsahu" FOR SELECT TO "authenticated", "anon" USING (true);
 
 
@@ -2369,10 +2502,6 @@ CREATE POLICY "Allow read historico_colaborador" ON "public"."historico_colabora
 
 
 CREATE POLICY "Allow update access to authenticated users" ON "public"."conciliacao_vendas" FOR UPDATE TO "authenticated" USING (true);
-
-
-
-CREATE POLICY "Allow update access to own profile" ON "public"."profiles" FOR UPDATE TO "authenticated" USING (("auth"."uid"() = "id"));
 
 
 
@@ -2469,6 +2598,10 @@ CREATE POLICY "Enable update for authenticated users only" ON "public"."clientes
 
 
 CREATE POLICY "Ler histórico de produção realizada" ON "public"."producao_realizada_historico" FOR SELECT TO "authenticated" USING (true);
+
+
+
+CREATE POLICY "Logados leem as colunas liberadas" ON "public"."profiles" FOR SELECT TO "authenticated" USING (true);
 
 
 
@@ -2592,10 +2725,6 @@ CREATE POLICY "Permitir deleção tarefas_lojas_concluidas" ON "public"."tarefas
 
 
 
-CREATE POLICY "Permitir edição (UPDATE) para todos os usuários autenticados" ON "public"."profiles" FOR UPDATE TO "authenticated" USING (true) WITH CHECK (true);
-
-
-
 CREATE POLICY "Permitir edição para usuários logados" ON "public"."Vales" FOR UPDATE TO "authenticated" USING (true);
 
 
@@ -2605,10 +2734,6 @@ CREATE POLICY "Permitir exclusao para usuarios autenticados" ON "public"."invent
 
 
 CREATE POLICY "Permitir exclusao para usuarios autenticados" ON "public"."movimentacoes_estoque" FOR DELETE TO "authenticated" USING (true);
-
-
-
-CREATE POLICY "Permitir exclusão (DELETE) para todos os usuários autenticado" ON "public"."profiles" FOR DELETE TO "authenticated" USING (true);
 
 
 
@@ -2669,10 +2794,6 @@ CREATE POLICY "Permitir insercao para usuarios autenticados" ON "public"."invent
 
 
 CREATE POLICY "Permitir insercao para usuarios autenticados" ON "public"."movimentacoes_estoque" FOR INSERT TO "authenticated" WITH CHECK (true);
-
-
-
-CREATE POLICY "Permitir inserção (INSERT) para todos os usuários autenticad" ON "public"."profiles" FOR INSERT TO "authenticated" WITH CHECK (true);
 
 
 
@@ -2740,19 +2861,11 @@ CREATE POLICY "Permitir inserção tarefas_lojas_concluidas" ON "public"."tarefa
 
 
 
-CREATE POLICY "Permitir leitura (SELECT) para todos os usuários autenticados" ON "public"."profiles" FOR SELECT TO "authenticated" USING (true);
-
-
-
 CREATE POLICY "Permitir leitura de categorias para autenticados" ON "public"."onboarding_categories" FOR SELECT TO "authenticated" USING (true);
 
 
 
 CREATE POLICY "Permitir leitura de conclusões para autenticados" ON "public"."onboarding_completions" FOR SELECT TO "authenticated" USING (true);
-
-
-
-CREATE POLICY "Permitir leitura de logs para usuarios autenticados" ON "public"."audit_logs" FOR SELECT USING (("auth"."role"() = 'authenticated'::"text"));
 
 
 
@@ -2816,10 +2929,6 @@ CREATE POLICY "Permitir leitura para usuários logados" ON "public"."Vales" FOR 
 
 
 
-CREATE POLICY "Permitir leitura publica dos perfis" ON "public"."profiles" FOR SELECT USING (true);
-
-
-
 CREATE POLICY "Permitir leitura pública" ON "public"."notificacao_lojas" FOR SELECT USING (true);
 
 
@@ -2841,6 +2950,22 @@ CREATE POLICY "Permitir tudo para admin" ON "public"."notificacao_lojas" TO "aut
 
 
 CREATE POLICY "Permitir tudo para usuários autenticados" ON "public"."pedidos_food_service" TO "authenticated" USING (true) WITH CHECK (true);
+
+
+
+CREATE POLICY "Só admins cadastram pessoas" ON "public"."profiles" FOR INSERT TO "authenticated" WITH CHECK ("public"."eh_admin"());
+
+
+
+CREATE POLICY "Só admins editam pessoas" ON "public"."profiles" FOR UPDATE TO "authenticated" USING ("public"."eh_admin"()) WITH CHECK ("public"."eh_admin"());
+
+
+
+CREATE POLICY "Só admins excluem pessoas" ON "public"."profiles" FOR DELETE TO "authenticated" USING ("public"."eh_admin"());
+
+
+
+CREATE POLICY "Só admins leem os logs" ON "public"."audit_logs" FOR SELECT TO "authenticated" USING ("public"."eh_admin"());
 
 
 
@@ -2936,6 +3061,9 @@ ALTER TABLE "public"."historico_crm" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE "public"."historico_pagamentos_vt_vr" ENABLE ROW LEVEL SECURITY;
 
 
+ALTER TABLE "public"."ids_pessoas_usados" ENABLE ROW LEVEL SECURITY;
+
+
 ALTER TABLE "public"."inventario_insumos" ENABLE ROW LEVEL SECURITY;
 
 
@@ -2985,6 +3113,9 @@ ALTER TABLE "public"."produtos_vale" ENABLE ROW LEVEL SECURITY;
 
 
 ALTER TABLE "public"."profiles" ENABLE ROW LEVEL SECURITY;
+
+
+ALTER TABLE "public"."seguranca_backup_policies" ENABLE ROW LEVEL SECURITY;
 
 
 ALTER TABLE "public"."tarefas_lojas" ENABLE ROW LEVEL SECURITY;
@@ -3270,6 +3401,12 @@ GRANT ALL ON FUNCTION "public"."concluir_transferencia_cubas"("p_transferencia_i
 
 
 
+REVOKE ALL ON FUNCTION "public"."eh_admin"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."eh_admin"() TO "authenticated";
+GRANT ALL ON FUNCTION "public"."eh_admin"() TO "service_role";
+
+
+
 GRANT ALL ON FUNCTION "public"."handle_deleted_profile"() TO "anon";
 GRANT ALL ON FUNCTION "public"."handle_deleted_profile"() TO "authenticated";
 GRANT ALL ON FUNCTION "public"."handle_deleted_profile"() TO "service_role";
@@ -3279,6 +3416,89 @@ GRANT ALL ON FUNCTION "public"."handle_deleted_profile"() TO "service_role";
 GRANT ALL ON FUNCTION "public"."handle_new_user"() TO "anon";
 GRANT ALL ON FUNCTION "public"."handle_new_user"() TO "authenticated";
 GRANT ALL ON FUNCTION "public"."handle_new_user"() TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."id_pessoa_livre"("p_short_id" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."id_pessoa_livre"("p_short_id" "text") TO "authenticated";
+GRANT ALL ON FUNCTION "public"."id_pessoa_livre"("p_short_id" "text") TO "service_role";
+
+
+
+GRANT SELECT,INSERT,REFERENCES,DELETE,TRIGGER,TRUNCATE,UPDATE ON TABLE "public"."profiles" TO "service_role";
+GRANT INSERT,DELETE,UPDATE ON TABLE "public"."profiles" TO "authenticated";
+
+
+
+GRANT SELECT("id") ON TABLE "public"."profiles" TO "authenticated";
+
+
+
+GRANT SELECT("email") ON TABLE "public"."profiles" TO "authenticated";
+
+
+
+GRANT SELECT("name") ON TABLE "public"."profiles" TO "authenticated";
+
+
+
+GRANT SELECT("updated_at") ON TABLE "public"."profiles" TO "authenticated";
+
+
+
+GRANT SELECT("short_id") ON TABLE "public"."profiles" TO "authenticated";
+
+
+
+GRANT SELECT("is_admin") ON TABLE "public"."profiles" TO "authenticated";
+
+
+
+GRANT SELECT("controlar_frequencia") ON TABLE "public"."profiles" TO "authenticated";
+
+
+
+GRANT SELECT("folgas_fixas") ON TABLE "public"."profiles" TO "authenticated";
+
+
+
+GRANT SELECT("ativo") ON TABLE "public"."profiles" TO "authenticated";
+
+
+
+GRANT SELECT("data_registro") ON TABLE "public"."profiles" TO "authenticated";
+
+
+
+GRANT SELECT("passagens_urbs") ON TABLE "public"."profiles" TO "authenticated";
+
+
+
+GRANT SELECT("passagens_metrocard") ON TABLE "public"."profiles" TO "authenticated";
+
+
+
+GRANT SELECT("cargo") ON TABLE "public"."profiles" TO "authenticated";
+
+
+
+GRANT SELECT("unidade_registrada") ON TABLE "public"."profiles" TO "authenticated";
+
+
+
+GRANT SELECT("is_lider") ON TABLE "public"."profiles" TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."listar_pessoas_admin"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."listar_pessoas_admin"() TO "authenticated";
+GRANT ALL ON FUNCTION "public"."listar_pessoas_admin"() TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."proximo_id_pessoa"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."proximo_id_pessoa"() TO "authenticated";
+GRANT ALL ON FUNCTION "public"."proximo_id_pessoa"() TO "service_role";
 
 
 
@@ -3301,9 +3521,14 @@ GRANT ALL ON FUNCTION "public"."update_total_vales"() TO "service_role";
 
 
 
-GRANT ALL ON FUNCTION "public"."update_user_password"("target_user_id" "uuid", "new_password" "text") TO "anon";
+REVOKE ALL ON FUNCTION "public"."update_user_password"("target_user_id" "uuid", "new_password" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."update_user_password"("target_user_id" "uuid", "new_password" "text") TO "authenticated";
 GRANT ALL ON FUNCTION "public"."update_user_password"("target_user_id" "uuid", "new_password" "text") TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."validar_id_pessoa"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."validar_id_pessoa"() TO "service_role";
 
 
 
@@ -3379,9 +3604,8 @@ GRANT SELECT,INSERT,REFERENCES,DELETE,TRIGGER,TRUNCATE,UPDATE ON TABLE "public".
 
 
 
-GRANT SELECT,INSERT,REFERENCES,DELETE,TRIGGER,TRUNCATE,UPDATE ON TABLE "public"."audit_logs" TO "anon";
-GRANT SELECT,INSERT,REFERENCES,DELETE,TRIGGER,TRUNCATE,UPDATE ON TABLE "public"."audit_logs" TO "authenticated";
 GRANT SELECT,INSERT,REFERENCES,DELETE,TRIGGER,TRUNCATE,UPDATE ON TABLE "public"."audit_logs" TO "service_role";
+GRANT SELECT ON TABLE "public"."audit_logs" TO "authenticated";
 
 
 
@@ -3589,6 +3813,10 @@ GRANT ALL ON SEQUENCE "public"."historico_pagamentos_vt_vr_id_seq" TO "service_r
 
 
 
+GRANT SELECT,INSERT,REFERENCES,DELETE,TRIGGER,TRUNCATE,UPDATE ON TABLE "public"."ids_pessoas_usados" TO "service_role";
+
+
+
 GRANT SELECT,INSERT,REFERENCES,DELETE,TRIGGER,TRUNCATE,UPDATE ON TABLE "public"."inventario_insumos" TO "anon";
 GRANT SELECT,INSERT,REFERENCES,DELETE,TRIGGER,TRUNCATE,UPDATE ON TABLE "public"."inventario_insumos" TO "authenticated";
 GRANT SELECT,INSERT,REFERENCES,DELETE,TRIGGER,TRUNCATE,UPDATE ON TABLE "public"."inventario_insumos" TO "service_role";
@@ -3739,15 +3967,13 @@ GRANT SELECT,INSERT,REFERENCES,DELETE,TRIGGER,TRUNCATE,UPDATE ON TABLE "public".
 
 
 
-GRANT SELECT,INSERT,REFERENCES,DELETE,TRIGGER,TRUNCATE,UPDATE ON TABLE "public"."profiles" TO "anon";
-GRANT SELECT,INSERT,REFERENCES,DELETE,TRIGGER,TRUNCATE,UPDATE ON TABLE "public"."profiles" TO "authenticated";
-GRANT SELECT,INSERT,REFERENCES,DELETE,TRIGGER,TRUNCATE,UPDATE ON TABLE "public"."profiles" TO "service_role";
-
-
-
 GRANT SELECT,INSERT,REFERENCES,DELETE,TRIGGER,TRUNCATE,UPDATE ON TABLE "public"."salgados_inventory" TO "anon";
 GRANT SELECT,INSERT,REFERENCES,DELETE,TRIGGER,TRUNCATE,UPDATE ON TABLE "public"."salgados_inventory" TO "authenticated";
 GRANT SELECT,INSERT,REFERENCES,DELETE,TRIGGER,TRUNCATE,UPDATE ON TABLE "public"."salgados_inventory" TO "service_role";
+
+
+
+GRANT SELECT,INSERT,REFERENCES,DELETE,TRIGGER,TRUNCATE,UPDATE ON TABLE "public"."seguranca_backup_policies" TO "service_role";
 
 
 
